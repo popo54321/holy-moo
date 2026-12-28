@@ -8,6 +8,8 @@
 import { search, searchIndex, type SearchIndex, type SearchOptions } from '../../core/text/search.ts'
 import { DEITIES, DEITY_IDS, deitiesOf } from '../../sections/pray/deities.ts'
 import { COUNTRIES, COUNTRY_TABLE } from '../../sections/pray/countries.ts'
+import { alsoCalled } from '../../proto/shelf/provinces.ts'
+import { isNew } from '../../proto/proto.ts'
 import { PRAY_WISHES, type Place, type PlaceKind, type PrayWish } from '../../sections/pray/types.ts'
 
 /** How people say what they want to ask for. */
@@ -145,7 +147,7 @@ export function placeIndex(places: readonly Place[], options: SearchOptions = {}
     ...PRAY_WISHES.map((id) => ({ id: `wish:${id}`, words: list(WISH_WORDS[id]) })),
     ...COUNTRIES.map((id) => ({ id: `country:${id}`, words: list(COUNTRY_TABLE[id].words) })),
     ...(Object.keys(KIND_WORDS) as PlaceKind[]).map((id) => ({ id: `kind:${id}`, words: list(KIND_WORDS[id]!) })),
-    ...[...areaWords].map((a) => ({ id: `area:${a.toLowerCase()}`, words: [a] })),
+    ...[...areaWords].map((a) => ({ id: `area:${a.toLowerCase()}`, words: isNew() ? [a, ...alsoCalled(a).filter((x) => x !== a.toLowerCase())] : [a] })),
   ]
   return { index: searchIndex(entries, { ...options, known: [...ASKING_TH, ...(options.known ?? [])] }), of }
 }
@@ -162,12 +164,15 @@ const kindOf = (facet: string) => facet.slice(0, facet.indexOf(':')) as Facet
 
 /** One index a list: the app's own places and the world's are searched apart. */
 const made = new WeakMap<readonly Place[], PlaceIndex>()
+/** The prototype's new version knows the everyday names of the provinces too, so it keeps its own. */
+const madeNew = new WeakMap<readonly Place[], PlaceIndex>()
 
 /** The places a query is about, best first. An empty query: all of them. */
 export function searchPlaces(places: readonly Place[], query: string, given?: PlaceIndex): PlacesFound {
   if (!query.trim()) return { found: [...places] }
-  if (!given && !made.has(places)) made.set(places, placeIndex(places))
-  const { index, of } = given ?? made.get(places)!
+  const kept = isNew() ? madeNew : made
+  if (!given && !kept.has(places)) kept.set(places, placeIndex(places))
+  const { index, of } = given ?? kept.get(places)!
   const asked = tidy(query)
   // "temples", ขอพรที่ไหนดี: nothing chosen yet, so everything.
   if (!asked.trim() || onlyAsking(asked)) return { found: [...places] }

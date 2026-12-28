@@ -18,6 +18,8 @@ import { Cow } from '../../mascot/Cow.tsx'
 import DateOnlyNote, { DateOnlyLine } from '../../people/DateOnlyNote.tsx'
 import type { DayView } from '../today/DayTabs.tsx'
 import { SectionPicture } from './pictures.tsx'
+import { lazyPage } from '../../core/ui/lazyPage.ts'
+import { isNew } from '../../proto/proto.ts'
 import './home.css'
 import { HOME_PAGE_WORDS as W } from './words.ts'
 import type { HomeNeed } from './words.types.ts'
@@ -26,6 +28,8 @@ import type { HomeNeed } from './words.types.ts'
 const YourDay = lazy(() => import('../today/YourDay.tsx'))
 // The season (New Year, the clash year, Songkran) brings the festivals' calendars, so it loads after the page too.
 const SeasonCard = lazy(() => import('./SeasonCard.tsx'))
+// The prototype: Home and Today are one page.
+const OneToday = lazyPage(() => import('../../proto/day/OneToday.tsx'))
 
 /** What people come with, and the page that answers it. */
 const NEEDS: readonly { id: HomeNeed; tab: string; icon: string }[] = [
@@ -74,7 +78,11 @@ function Links({ links, onGo }: { links: HomeLink[]; onGo: (tab: string) => void
   )
 }
 
-export default function HomePage({ sections, more, onGo }: Props) {
+export default function HomePage(props: Props) {
+  return isNew() ? <OneToday go={props.onGo} start="mine" /> : <HomeNow {...props} />
+}
+
+function HomeNow({ sections, more, onGo }: Props) {
   const [lang] = useLang()
   const w = pick(W, lang)
   const { people, person, index, view } = usePersonChart()

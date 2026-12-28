@@ -28,6 +28,10 @@ import { COMPASS_WORDS } from './words.ts'
 import type { CompassWords } from './words.types.ts'
 import './compass.css'
 import { AskAi } from '../../shared/askai/AskAi.tsx'
+import { isNew } from '../../proto/proto.ts'
+import { DirectionField } from '../../proto/shelf/DirectionField.tsx'
+import { ShelfNotice } from '../../proto/shelf/ListParts.tsx'
+import { SHELF_NEW_WORDS } from '../../proto/shelf/words.ts'
 
 /** A bearing as people read it: "180°", "172.5°". */
 const deg = (n: number) => `${Math.round(n * 10) / 10}°`
@@ -51,7 +55,10 @@ function FindCard({ stance, setStance, onUse, win, condo }: { condo: boolean; st
   const [lang] = useLang()
   const w = useWords(COMPASS_WORDS)
   const c = useCompass(win)
-  const [typing, setTyping] = useState(false)
+  const nw = useWords(SHELF_NEW_WORDS).sides
+  // The new version offers the names of the directions at once, and none is chosen for the reader.
+  const [typing, setTyping] = useState(isNew)
+  const [picked, setPicked] = useState(false)
   const [typed, setTyped] = useState(180)
   const titleId = useId()
   const failed = c.status === 'none' || c.status === 'denied' || c.status === 'relative'
@@ -121,26 +128,54 @@ function FindCard({ stance, setStance, onUse, win, condo }: { condo: boolean; st
       )}
       {showTyping && (
         <div className="compass-typed">
-          <h4>{w.typeTitle}</h4>
-          <ChoiceList label={w.typedIsLabel} options={STANCES.map((id) => ({ id, label: w.typedIs[id] }))} value={stance} onChange={setStance} />
-          <label className="compass-field">
-            <span>{w.degreesLabel}</span>
-            <NumberInput min={0} max={359.5} step={0.5} size={7} value={typed} onValue={setTyped} />
-            <span className="small muted">{w.degreesHelp}</span>
-          </label>
-          <label className="compass-field">
-            <span>{w.pickLabel}</span>
-            <select value={typedM.index} onChange={(e) => setTyped(mountains[Number(e.target.value)].centre)}>
-              {mountains.map((m) => (
-                <option key={m.index} value={m.index}>
-                  {w.mountainOption(m.dir, m.slice, m.zh, deg(m.from), deg(m.to))}
-                </option>
-              ))}
-            </select>
-          </label>
-          <p>{w.typedGives(mountainOf(typedFacing, lang).dir, deg(typedFacing), mountainOf(sittingFrom(typedFacing), lang).dir)}</p>
+          <h4>{isNew() ? nw.pickTitle : w.typeTitle}</h4>
+          <ChoiceList label={isNew() ? nw.which : w.typedIsLabel} options={STANCES.map((id) => ({ id, label: w.typedIs[id] }))} value={stance} onChange={setStance} />
+          {isNew() ? (
+            <>
+              <DirectionField label={w.typedIs[stance]} value={picked ? typed : undefined} onChange={(v) => {
+                setPicked(v !== undefined)
+                if (v !== undefined) setTyped(v)
+              }} />
+              <Fold title={nw.exact}>
+                <label className="compass-field">
+                  <span>{w.degreesLabel}</span>
+                  <NumberInput min={0} max={359.5} step={0.5} size={7} value={typed} onValue={(v) => { setTyped(v); setPicked(true) }} />
+                  <span className="small muted">{w.degreesHelp}</span>
+                </label>
+                <label className="compass-field">
+                  <span>{w.pickLabel}</span>
+                  <select value={typedM.index} onChange={(e) => { setTyped(mountains[Number(e.target.value)].centre); setPicked(true) }}>
+                    {mountains.map((m) => (
+                      <option key={m.index} value={m.index}>
+                        {w.mountainOption(m.dir, m.slice, m.zh, deg(m.from), deg(m.to))}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+              </Fold>
+            </>
+          ) : (
+            <>
+              <label className="compass-field">
+                <span>{w.degreesLabel}</span>
+                <NumberInput min={0} max={359.5} step={0.5} size={7} value={typed} onValue={setTyped} />
+                <span className="small muted">{w.degreesHelp}</span>
+              </label>
+              <label className="compass-field">
+                <span>{w.pickLabel}</span>
+                <select value={typedM.index} onChange={(e) => setTyped(mountains[Number(e.target.value)].centre)}>
+                  {mountains.map((m) => (
+                    <option key={m.index} value={m.index}>
+                      {w.mountainOption(m.dir, m.slice, m.zh, deg(m.from), deg(m.to))}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            </>
+          )}
+          {(!isNew() || picked) && <p>{w.typedGives(mountainOf(typedFacing, lang).dir, deg(typedFacing), mountainOf(sittingFrom(typedFacing), lang).dir)}</p>}
           <p className="btn-row">
-            <button type="button" className={failed || c.status === 'idle' ? 'btn' : 'btn secondary'} onClick={() => onUse(roundHalf(typedFacing))}>
+            <button type="button" className={failed || c.status === 'idle' ? 'btn' : 'btn secondary'} disabled={isNew() && !picked} onClick={() => onUse(roundHalf(typedFacing))}>
               {w.useThis}
             </button>
           </p>
@@ -277,7 +312,7 @@ export default function CompassPage({ go, win }: TabProps & { win?: CompassWindo
   const sections = useMemo(() => (answer ? houseSections(answer, w.homeName, lang, chart ?? null) : []), [answer, w.homeName, lang, chart])
   return (
     <div className="shelf-page compass-page" data-ask-in={answer ? `${(condo ? w.answerTitleCondo : w.answerTitle)(answer.facing.dir, deg(answer.facingDeg))} · ${summary}` : undefined}>
-      <ShelfIntro pose="compass" cowAlt={w.cowAlt} title={w.title} notice={w.notice}>
+      <ShelfIntro pose="compass" cowAlt={w.cowAlt} title={w.title} notice={w.notice} noticeBelow>
         <p>{w.intro}</p>
         {!lens.has('flyingstars') && <p className="small">{w.lensNote(lensLabel(lens.lens, lang))}</p>}
       </ShelfIntro>
@@ -338,6 +373,7 @@ export default function CompassPage({ go, win }: TabProps & { win?: CompassWindo
           <p key={p}>{p}</p>
         ))}
       </Fold>
+      {isNew() && <ShelfNotice>{w.notice}</ShelfNotice>}
     </div>
   )
 }

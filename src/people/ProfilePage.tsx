@@ -15,6 +15,9 @@ import './people.css'
 import { PROFILE_WORDS as W } from './profileWords.ts'
 import { TraditionPicker } from '../shared/agree/AgreeBlock.tsx'
 import { useLens } from '../shared/lens/lens.ts'
+import { isNew } from '../proto/proto.ts'
+import AddPerson from '../proto/day/AddPerson.tsx'
+import { addSecond, useAdding } from '../proto/day/people.ts'
 
 const PILLAR_TH: Record<string, string> = { year: 'ปี', month: 'เดือน', day: 'วัน', hour: 'ยาม' }
 const ELEMENT_EN: Record<string, string> = { Wood: 'wood', Fire: 'fire', Earth: 'earth', Metal: 'metal', Water: 'water' }
@@ -37,6 +40,7 @@ export default function ProfilePage({ onRead }: { onRead: () => void }) {
   const count = useMemo(() => birthCount(form, lang), [form, lang])
   const label = personLabel(person, result.index, lang)
   const [msg, setMsg] = useState(justOpened)
+  const { adding } = useAdding()
 
   const onAnswer = (a: FileAnswer) => {
     setMsg(a)
@@ -46,12 +50,14 @@ export default function ProfilePage({ onRead }: { onRead: () => void }) {
   }
 
   const c = result.chart
+  // The prototype: a blank form of its own, so that nobody types over the person being read.
+  if (adding && isNew()) return <div className="profile-page"><AddPerson adding={adding} /></div>
   return (
     <div className="profile-page">
       <section className="card people-bar">
         <div className="people-list">
           <PersonSelect value={person.id} onChange={setActive} lang={lang} chips />
-          <button className="person-chip add" onClick={() => addPerson()}>
+          <button className="person-chip add" onClick={() => (isNew() ? addSecond('people') : addPerson())}>
             {w.addPerson}
           </button>
         </div>

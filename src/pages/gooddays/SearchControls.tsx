@@ -26,42 +26,48 @@ interface Props {
   who: PersonView | null
   /** The second person's choice, when the page has more than one saved person. */
   second?: ReactNode
+  /** Only what the new version (src/proto/ask) doesn't hold in the open: the order, the town and the waking hours. */
+  rest?: boolean
   lang: Lang
 }
 
 /** What to search for: the purpose, the dates, which days, the order, whose hours, and the person's chart. */
-export default function SearchControls({ search, set, span, place, placeName, who, second, lang }: Props) {
+export default function SearchControls({ search, set, span, place, placeName, who, second, rest, lang }: Props) {
   const { placeChoice, town } = search
   const w = pick(W, lang)
   const home = useHomeTown()
   return (
     <div className="controls">
-      <label>
-        {w.whatFor}
-        <select value={search.purposeId} onChange={(e) => set({ purposeId: e.target.value })}>
-          <PurposeOptions />
-        </select>
-      </label>
-      <DateField label={w.from} value={search.from} onChange={(from) => set({ from })} />
-      <label>
-        {w.daysToSearch} <input
-          type="text"
-          inputMode="numeric"
-          pattern="[0-9]*"
-          size={5}
-          value={search.daysText}
-          onChange={(e) => set({ daysText: e.target.value.replace(/\D/g, '').slice(0, 4) })}
-          onBlur={() => set({ daysText: String(span) })}
-        />
-      </label>
-      <label>
-        {w.whichDays}
-        <select value={search.when} onChange={(e) => set({ when: e.target.value as When })}>
-          <option value="all">{w.anyDay}</option>
-          <option value="weekdays">{w.weekdaysOnly}</option>
-          <option value="weekends">{w.weekendsOnly}</option>
-        </select>
-      </label>
+      {!rest && (
+        <>
+          <label>
+            {w.whatFor}
+            <select value={search.purposeId} onChange={(e) => set({ purposeId: e.target.value })}>
+              <PurposeOptions />
+            </select>
+          </label>
+          <DateField label={w.from} value={search.from} onChange={(from) => set({ from })} />
+          <label>
+            {w.daysToSearch} <input
+              type="text"
+              inputMode="numeric"
+              pattern="[0-9]*"
+              size={5}
+              value={search.daysText}
+              onChange={(e) => set({ daysText: e.target.value.replace(/\D/g, '').slice(0, 4) })}
+              onBlur={() => set({ daysText: String(span) })}
+            />
+          </label>
+          <label>
+            {w.whichDays}
+            <select value={search.when} onChange={(e) => set({ when: e.target.value as When })}>
+              <option value="all">{w.anyDay}</option>
+              <option value="weekdays">{w.weekdaysOnly}</option>
+              <option value="weekends">{w.weekendsOnly}</option>
+            </select>
+          </label>
+        </>
+      )}
       <label>
         {w.sortBy}
         <select value={search.sortBy} onChange={(e) => set({ sortBy: e.target.value as SortBy })}>
@@ -115,10 +121,12 @@ export default function SearchControls({ search, set, span, place, placeName, wh
       <label className="check">
         <input type="checkbox" checked={search.daytime} onChange={(e) => set({ daytime: e.target.checked })} /> {w.wakingHoursOnly}
       </label>
-      <label className="check">
-        <input type="checkbox" checked={search.useChart} disabled={!who} onChange={(e) => set({ useChart: e.target.checked })} /> {w.useMyChart}
-        {who ? w.born(who.name, `${shortDate(who.person.form.date, lang)}${who.chart.input.time ? ` ${who.person.form.time}` : ''}`) : ''}
-      </label>
+      {!rest && (
+        <label className="check">
+          <input type="checkbox" checked={search.useChart} disabled={!who} onChange={(e) => set({ useChart: e.target.checked })} /> {w.useMyChart}
+          {who ? w.born(who.name, `${shortDate(who.person.form.date, lang)}${who.chart.input.time ? ` ${who.person.form.time}` : ''}`) : ''}
+        </label>
+      )}
       {second}
     </div>
   )

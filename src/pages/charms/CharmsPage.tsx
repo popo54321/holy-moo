@@ -1,6 +1,6 @@
 // Charms (ROADMAP step 13): real charms and amulets (J34, CharmFinder.tsx), lucky stones and gems,
 // and a maker for your own lucky bracelet (J2, BraceletMaker.tsx). The data is in src/sections/charms.
-import { useLayoutEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { useLang } from '../../i18n/lang.ts'
 import { useBoth, useWords } from '../../core/text/t.ts'
 import { STONES } from '../../sections/charms/data.ts'
@@ -29,6 +29,15 @@ import { useFolds } from '../shelf/useFolds.ts'
 import { ShelfResults } from '../shelf/ShelfResults.tsx'
 import { keepTyped } from '../shelf/keepTyped.ts'
 import { ORIGIN_NAMES, originsIn } from '../../systems/regions.ts'
+import { ShelfSearch } from '../shelf/Shelf.tsx'
+import { setLastOpened } from '../shelf/lastOpened.ts'
+import { CHARM_USES, type CharmUse } from '../../sections/charms/charmTypes.ts'
+import { PageTabs } from '../../proto/PageTabs.tsx'
+import { isNew } from '../../proto/proto.ts'
+import { ShelfNotice, TopicGrid } from '../../proto/shelf/ListParts.tsx'
+import { SHELF_NEW_WORDS } from '../../proto/shelf/words.ts'
+
+const USE_ICON: Record<CharmUse, string> = { love: '💗', money: '💰', work: '💼', health: '🩺', calm: '🌿', protection: '🛡️', study: '📚', luck: '🍀', travel: '🧳' }
 
 function StoneDetail({ s, onBack }: { s: Stone; onBack: () => void }) {
   const [lang] = useLang()
@@ -82,6 +91,10 @@ const GUIDE = 'guide'
 export default function CharmsPage({ go }: Partial<TabProps>) {
   const [lang] = useLang()
   const w = useWords(CHARMS_WORDS)
+  const nw = useWords(SHELF_NEW_WORDS).charms
+  // What "Find mine" looks for, apart from the lists' own filters.
+  const [mine, setMine] = useState<FinderFilters>(FINDER_START)
+  useEffect(() => () => setLastOpened(null), [])
   const t = useBoth()
   const [shelf, setShelf] = useState<'charms' | 'stones' | 'maker'>('charms')
   // The charms' own filters live here, so opening a charm keeps them (J34).
@@ -113,6 +126,7 @@ export default function CharmsPage({ go }: Partial<TabProps>) {
   const left = useRef(0)
   const show = (id: string | null) => {
     if (id && !open) left.current = window.scrollY
+    if (id && id !== GUIDE) setLastOpened(id)
     setOpen(id)
   }
   useLayoutEffect(() => {
@@ -147,6 +161,98 @@ export default function CharmsPage({ go }: Partial<TabProps>) {
   const card = (s: Stone) => (
     <ShelfCard key={s.id} title={t(s.names)} sub={[...(s.origins ? [s.origins.map((x) => names[x]).join(', ')] : []), s.colours.map((c) => w.colours[c]).join(', ')].join(' · ')} text={t(s.saidToHelp)} tags={s.wishes.map((x) => w.wish[x])} onOpen={() => show(s.id)} />
   )
+  if (isNew()) {
+    const stoneResults = (l: readonly Stone[], away: readonly Stone[], key: string, off = false) => (
+      <ShelfResults
+        query={query} meant={found.meant} outside={off} shown={l} rest={away} peopleOf={stonePeople} folds={folds} foldId="stones" listKey={key}
+        cards={(x, frame) => frame(x.map(card))}
+        offers={COMMON_STONES.flatMap((id) => STONES.filter((s) => s.id === id)).map((s) => ({ id: s.id, label: t(s.names) }))} tip={w.searchTip} onOpen={show}
+        onReset={reset}
+      />
+    )
+    const finderOf = (part: 'tab' | 'list', filters: FinderFilters, onFilters: (f: FinderFilters) => void) => (
+      <CharmFinder part={part} filters={filters} onFilters={onFilters} tradition={charmsOf} onTradition={setCharmsOf} onOpen={show} onGuide={() => show(GUIDE)} folds={folds} origins={charmOrigins} query={query} onQuery={setQuery} />
+    )
+    const charmsFound = searchBoth(CHARMS, world.charms, query, charmPeople)
+    const n = (x: { own: readonly unknown[]; world: readonly unknown[] }) => x.own.length + x.world.length
+    // A list that only guesses at the word gives way to one that has it.
+    const showStones = n(found) > 0 && !(found.meant && n(charmsFound) > 0 && !charmsFound.meant)
+    const showCharms = !showStones || (n(charmsFound) > 0 && !(charmsFound.meant && !found.meant))
+    const forMine = sortWorld<Stone>(STONES, world.stones, tradition, (l, of) => filterStones(l, mine.use === 'travel' ? null : mine.use, null, of), stonePeople)
+    return (
+      <div className="shelf-page charms-page">
+        <ShelfIntro pose="bracelet" cowAlt={w.cowAlt} title={w.title} notice={w.notice} noticeBelow>
+          <p>{w.intro}</p>
+        </ShelfIntro>
+        <ShelfSearch label={w.search} hint={w.searchHint.charms} value={query} onChange={setQuery} />
+        {query.trim() ? (
+          <div className="shelf-found">
+            {showCharms && showStones && <h3>{w.charms}</h3>}
+            {showCharms && finderOf('list', finder, setFinder)}
+            {showStones && <h3>{w.stones}</h3>}
+            {showStones && stoneResults(stones, rest, 'found', outside)}
+          </div>
+        ) : (
+          <PageTabs
+            page="charms"
+            label={nw.tabs}
+            tabs={[
+              {
+                id: 'find',
+                label: nw.find,
+                isNew: true,
+                body: () => (
+                  <>
+                    <TopicGrid id="charms-find-title" title={nw.findTitle} options={CHARM_USES.map((id) => ({ id, icon: USE_ICON[id], label: w.use[id], count: 1, countLabel: '' }))} value={mine.use} onChange={(use) => setMine({ ...mine, use })} most={mine.use ? 4 : 9} />
+                    {mine.use ? (
+                      <>
+                        <Pills<'worn' | 'home'> label={nw.where} options={(['worn', 'home'] as const).map((id) => ({ id, label: w.kept[id] }))} value={mine.kept} onChange={(kept) => setMine({ ...mine, kept })} />
+                        <h3>
+                          {w.charms}: {w.use[mine.use]}
+                        </h3>
+                        {finderOf('list', mine, setMine)}
+                        {mine.use !== 'travel' && mine.kept !== 'home' && (
+                          <>
+                            <h3>
+                              {w.stones}: {w.use[mine.use]}
+                            </h3>
+                            {stoneResults(forMine.shown, forMine.rest, `mine-${mine.use}`)}
+                          </>
+                        )}
+                      </>
+                    ) : (
+                      <p className="muted">{nw.findNote}</p>
+                    )}
+                  </>
+                ),
+              },
+              { id: 'charms', label: nw.charms, body: () => finderOf('tab', finder, setFinder) },
+              {
+                id: 'stones',
+                label: nw.stones,
+                body: () => (
+                  <>
+                    <p>{w.stonesIntro}</p>
+                    <ShelfAdjust shown={stones.length} total={Math.max(STONES.length, stones.length)} on={[filterLabel(tradition, names, lang), wish && w.wish[wish], colour && w.colours[colour]].filter((x): x is string => !!x)} onClear={clear}>
+                      <div className="shelf-filters">
+                        <OriginPicker pills label={w.tradition} options={stoneOrigins} names={names} value={tradition} onChange={setTradition} />
+                        <Pills label={w.forWhat} options={CHARM_WISHES.map((id) => ({ id, label: w.wish[id] }))} value={wish} onChange={setWish} />
+                        <Pills label={w.colour} options={STONE_COLOURS.map((id) => ({ id, label: w.colours[id] }))} value={colour} onChange={setColour} />
+                      </div>
+                    </ShelfAdjust>
+                    {stoneResults(stones, rest, `${tradition}|${wish}|${colour}`)}
+                    <LensNote options={stoneOrigins} filter={tradition} names={names} onAll={() => setTradition(null)} lang={lang} />
+                  </>
+                ),
+              },
+              { id: 'maker', label: nw.maker, body: () => <BraceletMaker choices={maker} onChoices={setMaker} onOpen={show} /> },
+            ]}
+          />
+        )}
+        <ShelfNotice>{w.notice}</ShelfNotice>
+      </div>
+    )
+  }
   return (
     <div className="shelf-page charms-page">
       <ShelfIntro pose="bracelet" cowAlt={w.cowAlt} title={w.title} notice={w.notice}>

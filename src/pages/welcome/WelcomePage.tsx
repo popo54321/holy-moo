@@ -19,6 +19,8 @@ import '../../people/people.css'
 import './welcome.css'
 import { ChooseTraditions } from './ChooseTraditions.tsx'
 import { WELCOME_WORDS } from './words.ts'
+import { isNew } from '../../proto/proto.ts'
+import { ChooseMain } from '../../proto/day/ChooseMain.tsx'
 
 /** Why the time zone or map position typed by hand can't be used, in the reader's words. */
 function placeProblem(form: FormState): string | undefined {
@@ -60,6 +62,7 @@ export default function WelcomePage({ answer, onAnswer }: Props) {
     onAnswer(null)
     startWith(form, given)
   }
+  if (choosing && isNew()) return <ChooseMain onBack={() => setChoosing(false)} onDone={begin} />
   if (choosing) return <ChooseTraditions onBack={() => setChoosing(false)} onDone={begin} />
   return (
     <div className="welcome">

@@ -11,6 +11,9 @@ import { CowFace } from '../mascot/Cow.tsx'
 import { useDialog } from '../shared/sheet/useDialog.ts'
 import { initialOf } from './initial.ts'
 import { APP_WORDS } from './words.ts'
+import { isNew } from '../proto/proto.ts'
+import { addSecond } from '../proto/day/people.ts'
+import { DAY_WORDS } from '../proto/day/words.ts'
 
 export default function PersonAvatar({ onEdit, withName = false }: { onEdit: () => void; withName?: boolean }) {
   const [lang] = useLang()
@@ -68,6 +71,18 @@ export default function PersonAvatar({ onEdit, withName = false }: { onEdit: () 
               ))}
             </div>
             <div className="moo-sheet-actions">
+              {isNew() && (
+                <button
+                  type="button"
+                  className="btn secondary"
+                  onClick={() => {
+                    setOpen(false)
+                    addSecond()
+                  }}
+                >
+                  + {pick(DAY_WORDS, lang).addPerson}
+                </button>
+              )}
               <button
                 type="button"
                 className="btn secondary"

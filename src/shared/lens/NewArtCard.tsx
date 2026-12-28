@@ -10,11 +10,14 @@ import { cultureName } from './lensLabel.ts'
 import { setLens, useLens, withArt, withoutArt } from './lens.ts'
 import { answerNewArts, useNewArt } from './newArts.ts'
 import { NEW_ART_WORDS } from './newArtWords.ts'
+import { Mark } from '../../proto/Mark.tsx'
+import { DAY_WORDS } from '../../proto/day/words.ts'
 
 /** How many lines of what an art is good at the card shows. */
 const LINES = 3
 
-export default function NewArtCard() {
+/** `moved`: in the prototype it stands under "What to see" and no longer on Home. */
+export default function NewArtCard({ moved }: { moved?: boolean } = {}) {
   const [lang] = useLang()
   const art = useNewArt()
   const { chosen, lens, combine, arts } = useLens()
@@ -34,6 +37,7 @@ export default function NewArtCard() {
       <h3 id="new-art-title">
         <span aria-hidden="true">🌏 </span>
         {w.title(info.name)}
+        {moved && <Mark kind="moved">{pick(DAY_WORDS, lang).fromHome}</Mark>}
       </h3>
       <p>{included ? w.included(culture) : w.off(culture)}</p>
       <p>

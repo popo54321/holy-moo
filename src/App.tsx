@@ -10,7 +10,7 @@ import { lensArts, useLens } from './shared/lens/lens.ts'
 import ArtsReady from './shared/arts/ArtsReady.tsx'
 import { useLang, pick, tr } from './i18n/lang.ts'
 import { useYears } from './i18n/years.ts'
-import { HOME, TABS, tabOf } from './app/tabs.tsx'
+import { HOME, tabOf, tabsNow } from './app/tabs.tsx'
 import { APP_WORDS as UI_WORDS } from './app/words.ts'
 import Arrived from './app/Arrived.tsx'
 import BottomBar from './app/BottomBar.tsx'
@@ -24,6 +24,9 @@ import { backStep, closeNewestPanel, depthOf, depthState, matchPanels, openPanel
 import { isNative } from './install/native.ts'
 import { CowFace } from './mascot/Cow.tsx'
 import { lazyPage } from './core/ui/lazyPage.ts'
+import { isNew } from './proto/proto.ts'
+import { AddedNote, WhoNow } from './proto/day/AddPerson.tsx'
+import { forgetAdding } from './proto/day/people.ts'
 
 const WelcomePage = lazyPage(() => import('./pages/welcome/WelcomePage.tsx'))
 
@@ -66,6 +69,8 @@ export default function App() {
   const tabNow = useRef(tab)
   useEffect(() => {
     tabNow.current = tab
+    // The prototype's blank form for one more person belongs to this visit of Birth details.
+    if (tab !== 'people') forgetAdding()
   }, [tab])
   useEffect(() => {
     const known = depthOf(history.state)
@@ -98,7 +103,7 @@ export default function App() {
     }
   }, [])
   const choose = (id: string) => {
-    if (!TABS.some((t) => t.id === id)) return
+    if (!tabsNow().some((t) => t.id === id)) return
     if (id !== tabNow.current) {
       depth.current += 1
       // From an open panel, the new screen takes the place of the panel's entry.
@@ -164,7 +169,7 @@ export default function App() {
       <Suspense fallback={<Loading />}>
         <ArtsReady arts={chosen}>
           {UNNAMED.includes(tab) && <h2 className="said-only">{tr(current.label, lang)}</h2>}
-          <current.Page go={choose} tabs={TABS} />
+          <current.Page go={choose} tabs={tabsNow()} />
           <Arrived begunRef={begun} />
         </ArtsReady>
       </Suspense>
@@ -180,6 +185,7 @@ export default function App() {
     <>
       <SavedNotes tab={locked ? 'people' : tab} />
       {!locked && answer && <FileNote answer={answer} />}
+      {!locked && isNew() && <AddedNote />}
     </>
   )
   if (locked)
@@ -205,11 +211,11 @@ export default function App() {
         <button type="button" className="skip-link" onClick={() => mainRef.current?.focus()}>
           {w.skipToPage}
         </button>
-        <SideBar tab={tab} tabs={TABS} go={choose} />
+        <SideBar tab={tab} tabs={tabsNow()} go={choose} />
         <div className="app-main">
           <main key={mainKey} ref={mainRef} tabIndex={-1} className={`page-${tab}`}>
             <LensWelcome />
-            <SubTabs tab={tab} tabs={TABS} go={choose} />
+            <SubTabs tab={tab} tabs={tabsNow()} go={choose} />
             {notes}
             <div className="page-body">{page}</div>
           </main>
@@ -235,9 +241,10 @@ export default function App() {
           <LensSwitch />
         </div>
       </header>
+      {isNew() && <WhoNow />}
       <main key={mainKey} ref={mainRef} tabIndex={-1} className={`page-${tab}`}>
         <LensWelcome />
-        <SubTabs tab={tab} tabs={TABS} go={choose} />
+        <SubTabs tab={tab} tabs={tabsNow()} go={choose} />
         {notes}
         {page}
       </main>

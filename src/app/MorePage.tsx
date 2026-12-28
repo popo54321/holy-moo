@@ -4,8 +4,14 @@ import { pick, tr, useLang } from '../i18n/lang.ts'
 import type { TabProps } from '../sections/types.ts'
 import { moreTabs } from './places.ts'
 import { APP_WORDS } from './words.ts'
+import { isNew } from '../proto/proto.ts'
+import MoreList from '../proto/day/MoreList.tsx'
 
-export default function MorePage({ go, tabs }: TabProps) {
+export default function MorePage(props: TabProps) {
+  return isNew() ? <MoreList {...props} /> : <MoreNow {...props} />
+}
+
+function MoreNow({ go, tabs }: TabProps) {
   const [lang] = useLang()
   const w = pick(APP_WORDS, lang)
   const ids = moreTabs(tabs.map((t) => t.id))

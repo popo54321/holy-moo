@@ -1,0 +1,136 @@
+/* The prototype's page for today, More, "What to see" and people (src/proto/day/). */
+.day-page { grid-template-columns: minmax(0, 1fr); }
+.day-main, .day-side { display: grid; gap: 1rem; align-content: start; min-width: 0; }
+.day-main > *, .day-side > * { margin: 0; min-width: 0; }
+.layout-computer .day-page { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 1.25rem; align-items: start; }
+.layout-computer .day-side { position: static; }
+.day-page .moo-hero { gap: 0.6rem; }
+.day-page .moo-hero-head { gap: 0.7rem; }
+.day-page .moo-hero-cow { width: 3.6rem; }
+.day-page .moo-hello { font-size: 0.95rem; }
+.day-page .moo-hero-head h2 { font-size: 1.2rem; }
+.day-page .day-tabs { margin-bottom: 0.2rem; }
+
+.day-mine { grid-template-columns: minmax(0, 1fr); gap: 0.6rem; }
+.day-page .moo-hero, .day-page .moo-hero-text { grid-template-columns: minmax(0, 1fr); }
+.day-mine .own-lead { font-size: 1.02rem; }
+/* Money, work and love take a line each: the name and the mark, then the words after them. */
+.day-mine > .day-own { gap: 0.4rem; }
+.day-mine > .day-own .own-rows { gap: 0.35rem; }
+.day-mine > .day-own .own-row { display: block; padding-left: 0.55rem; font-size: 0.95rem; line-height: 1.45; }
+.day-mine > .day-own .own-level { margin: 0 0.35rem 0 0.2rem; }
+
+.day-wear { padding: 0.6rem 0.7rem; border: 2px solid var(--moo-gold); border-radius: 16px; background: var(--card); }
+.day-wear-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.2rem 0.6rem; margin-bottom: 0.3rem; }
+.day-wear .pic-open .btn { min-height: 2.75rem; padding: 0.2rem 0.8rem; font-size: 0.9rem; white-space: nowrap; }
+.day-wear h3 { flex: 1 1 8rem; min-width: 0; margin: 0; font-size: 1.02rem; color: var(--heading); }
+.day-wear ul { display: grid; gap: 0.3rem; margin: 0; padding: 0; list-style: none; }
+.day-wear li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.6rem; align-items: center; line-height: 1.3; overflow-wrap: anywhere; }
+.day-wear li > :last-child { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 0.6rem; }
+.day-wear > p { margin: 0.45rem 0 0; }
+.day-spot { width: 1.5rem; height: 1.5rem; border: 2px solid var(--card); border-radius: 50%; box-shadow: 0 0 0 1px rgb(0 0 0 / 0.35); }
+.day-avoid { display: flex; flex-wrap: wrap; align-items: center; gap: 0.1rem 0.6rem; font-size: 0.92rem; }
+
+.day-rows { gap: 0.45rem 1.4rem; }
+.day-rows .yd-row { grid-template-columns: minmax(0, 6.4rem) minmax(0, 1fr); }
+.day-links { display: flex; flex-wrap: wrap; gap: 0 1.2rem; }
+.day-links .link { min-height: 2.75rem; }
+.day-mine > .pic-open, .day-mine .pic-open { margin: 0; }
+.day-mine > .pic-open .btn { width: 100%; min-height: 2.75rem; padding-block: 0.35rem; }
+.day-mine > .proto-others { margin: 0; }
+.day-more { border-top: 2px dashed var(--moo-pink-mid); }
+.day-more > summary { display: flex; flex-wrap: wrap; align-items: center; gap: 0 0.5rem; min-height: 3rem; list-style: none; cursor: pointer; }
+.day-more > summary::-webkit-details-marker { display: none; }
+.day-more > summary::before { content: '▸'; color: var(--accent); }
+.day-more[open] > summary::before { content: '▾'; }
+.day-more > :not(summary) { margin-block: 0.6rem; }
+.day-sub > summary { min-height: 2.75rem; padding: 0.6rem 0; cursor: pointer; }
+.yd-colours-all .luck-card { margin: 0 0 0.6rem; padding: 0.8rem; box-shadow: none; }
+.day-looking { margin: 0; padding: 0.4rem 0.7rem; border-radius: 12px; background: #fff3dc; color: #4d3606; }
+
+/* What's on your mind: an icon beside two short lines, two to a row. */
+.day-minds h2 { margin: 0 0 0.5rem; }
+.day-minds > div { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; }
+.day-mind { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; align-content: start; gap: 0.1rem 0.4rem; min-height: 3.6rem; padding: 0.45rem 0.55rem; border: 2px solid var(--moo-pink-mid); border-radius: 16px; background: var(--card); color: var(--text); text-align: left; overflow-wrap: anywhere; }
+.day-mind strong { font-family: var(--display); font-weight: 500; line-height: 1.3; color: var(--heading); }
+.day-mind .small { grid-column: 1 / -1; font-size: 0.78rem; line-height: 1.4; }
+.day-mind-icon { font-size: 1.25rem; line-height: 1.2; }
+.day-mind:hover { border-color: var(--accent); background: #fff5f8; }
+.day-mind:focus-visible, .day-page-row:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.day-side .moo-app .link { min-height: 2.75rem; }
+
+.day-main-now { border: 2px solid var(--moo-pink-mid); }
+.day-main-now p { margin: 0.2rem 0 0.6rem; }
+.day-buttons { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+.day-buttons .btn, .day-buttons .link { min-height: 2.75rem; padding-block: 0.35rem; }
+.day-ask { display: grid; gap: 0.45rem; }
+.day-ask p, .day-ask h3 { margin: 0; }
+.day-chips { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.4rem; }
+.day-chips.four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (min-width: 700px) { .day-chips.four { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.day-chips .person-chip { padding-inline: 0.4rem; text-align: center; }
+.day-rough { display: grid; gap: 0.8rem; margin-top: 0.7rem; }
+.day-rough .day-ask { padding: 0.6rem 0.7rem; border: 1px dashed var(--moo-pink-mid); border-radius: 14px; }
+
+/* What to see: the main tradition on top. */
+.day-main-row { padding: 0.6rem 0.8rem; border: 2px solid var(--accent); border-radius: 14px; background: var(--moo-pink); }
+.day-main-row > div:first-child { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; }
+.day-main-row p { margin: 0; }
+.day-main-row .small { display: block; }
+.day-main-row .btn { flex: 0 0 auto; min-height: 2.75rem; padding-block: 0.35rem; background: var(--card); }
+.day-pick { margin-top: 0.5rem; }
+.day-pick .lens-chips { margin-bottom: 0; }
+.day-others-title { margin: 0.5rem 0 0; }
+.day-others-title + p { margin: 0; }
+.day-new-art .card { margin: 0; }
+/* One pick, not ticks. */
+.day-one .lens-tick { border-radius: 50%; }
+.day-several { justify-self: start; min-height: 2.75rem; }
+
+/* People. */
+.day-who { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 0.8rem; margin: -0.4rem 0 0.8rem; padding: 0 0.9rem; min-height: 2.75rem; border-radius: 14px; background: var(--moo-gold-soft); font-weight: 600; }
+.day-who .link { min-height: 2.75rem; font-weight: 400; }
+.day-added { display: grid; gap: 0.4rem; }
+.day-added p { margin: 0; }
+.day-add { display: grid; gap: 1rem; margin: 0; }
+.day-add > * { margin: 0; min-width: 0; }
+.day-add-go { display: grid; grid-template-columns: 1fr auto; gap: 0.5rem; }
+.day-add-go .btn { min-height: 3rem; }
+
+/* More: every page in groups, two to a row. */
+.day-more-page { display: grid; gap: 0.8rem; container: more / inline-size; }
+.day-more-page > * { margin: 0; min-width: 0; }
+.day-more-page p:empty { display: none; }
+.day-search { display: flex; align-items: center; gap: 0.4rem; }
+.day-search label { flex: 1 1 auto; min-width: 0; }
+.day-search input { width: 100%; min-height: 3rem; padding-inline: 1rem; border: 2px solid var(--moo-pink-mid); border-radius: 999px; background: var(--card); }
+.day-more-page h3 { display: flex; flex-wrap: wrap; align-items: center; gap: 0.1rem 0.5rem; margin: 0 0 0.35rem; font-size: 1.05rem; color: var(--heading); }
+.day-more-page h3 .moo-tile-picture { width: 2.2rem; height: 2.2rem; }
+.day-more-page section > p { margin: 0 0 0.4rem; }
+.day-pages { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10.2rem), 1fr)); gap: 0.45rem; margin: 0; padding: 0; list-style: none; }
+/* No hole at the end of a row (Po, 22 December 2026): with two to a row, an odd last one takes the whole of it. */
+@container more (min-width: 21.2rem) and (max-width: 33rem) { .day-pages > :last-child:nth-child(odd) { grid-column: 1 / -1; } }
+.day-page-row { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 0 0.4rem; width: 100%; height: 100%; min-height: 3.4rem; align-content: start; padding: 0.4rem 0.55rem; border: 1px solid var(--border); border-radius: 14px; background: var(--card); color: var(--text); text-align: left; overflow-wrap: anywhere; }
+.day-page-row b { line-height: 1.3; font-size: 0.95rem; }
+.day-page-row .small { grid-column: 1 / -1; font-size: 0.76rem; line-height: 1.4; }
+.day-page-icon { font-size: 1.15rem; line-height: 1.3; }
+.day-page-row:hover { border-color: var(--accent); background: #fff5f8; }
+.day-top .day-pages { grid-template-columns: minmax(0, 1fr); }
+.day-top .day-page-row { border: 2px solid var(--moo-pink-mid); background: var(--moo-pink); }
+.day-more-page .moo-cultures { margin-top: 0.6rem; }
+.side-group p { margin: 0.4rem 0 0 0.9rem; font-size: 0.8rem; font-weight: 600; color: var(--muted); }
+.day-side .btn-row { --btn-least: 8rem; }
+.day-side .moo-app { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 0.5rem; }
+.day-side .moo-app > * { width: auto; min-width: 0; }
+.day-side .moo-app > :only-child { grid-column: 1 / -1; }
+.day-minds .proto-mark { vertical-align: 0.15em; }
+.day-rows .day-merit { display: block; }
+.day-merit dt, .day-merit dd { display: inline; }
+.day-merit dt { margin-right: 0.5rem; }
+.day-bar-pages > summary { padding: 0.5rem 0.7rem; border: 2px solid var(--moo-pink-mid); border-radius: 14px; background: var(--card); cursor: pointer; list-style: none; }
+.day-bar-pages > summary::-webkit-details-marker { display: none; }
+.day-bar-pages > summary h3 { margin: 0; }
+.day-bar-pages > summary h3::after { content: '▾'; margin-left: auto; color: var(--accent); }
+.day-bar-pages[open] > summary h3::after { content: '▴'; }
+.day-bar-pages[open] > summary { margin-bottom: 0.5rem; }
+.layout-computer .day-pages { grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); }

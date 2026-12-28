@@ -4,6 +4,7 @@
 // days and the month's Thai good days), Together (Compatibility) and More (everything else). The home page belongs to
 // no place.
 import type { AppWords } from './words.types.ts'
+import { isNew } from '../proto/proto.ts'
 
 type PlaceId = 'today' | 'me' | 'calendar' | 'together' | 'more'
 
@@ -28,13 +29,18 @@ export const PLACES: readonly Place[] = [
   { id: 'more', icon: '☰', label: 'placeMore', tabs: ['more', ...MORE_ORDER] },
 ]
 
+/** The prototype: Home and Today are one page, so both light up Today, and its button opens #home. */
+const NEW_PLACES: readonly Place[] = PLACES.map((p) => (p.id === 'today' ? { ...p, tabs: ['home', 'today'] } : p.id === 'more' ? { ...p, tabs: [...p.tabs, 'ask'] } : p))
+/** The places of the version on screen. */
+export const places = (): readonly Place[] => (isNew() ? NEW_PLACES : PLACES)
+
 /** The labels of the tabs at the top of a place with more than one tab. Readings and Year ahead keep their own tab names. */
 export const SUB_LABELS: Readonly<Record<string, keyof AppWords>> = { calendar: 'subCalendar', gooddays: 'subGoodDays', monthdays: 'subMonthDays' }
 
 /** The place a tab sits in: the home page has none, and a tab no place names (a new section's) goes under More. */
 export function placeOf(tab: string): Place | null {
-  if (tab === 'home') return null
-  return PLACES.find((p) => p.tabs.includes(tab)) ?? PLACES[PLACES.length - 1]
+  if (tab === 'home' && !isNew()) return null
+  return places().find((p) => p.tabs.includes(tab)) ?? PLACES[PLACES.length - 1]
 }
 
 /** The tabs the More page lists, from the ids given: those under More, in MORE_ORDER, then any others (new sections) in the order given. */

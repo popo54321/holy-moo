@@ -96,7 +96,7 @@ export default function NamesPage({ go }: TabProps) {
         </p>
       )}
       <Elsewhere part={part} typed={value} />
-      <Sources sources={SOURCES[part]} />
+      <Sources closed sources={SOURCES[part]} />
     </div>
   )
 }

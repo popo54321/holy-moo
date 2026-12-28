@@ -3,7 +3,7 @@
 // card of main results, with each art's full reading one tap away; then lucky colours,
 // life periods and the small arts (เลข ๗ ตัว, the Maya day), each folded up. With several cultures
 // a row of links jumps to each; "Using your elements" sits under the Chinese card (ROADMAP J47).
-import { useEffect, useMemo, useState, type ReactNode } from 'react'
+import { useEffect, useState } from 'react'
 import { Chips } from '../../shared/answer/Chips.tsx'
 import DateOnlyNote from '../../people/DateOnlyNote.tsx'
 import { personLabel } from '../../people/people.ts'
@@ -13,23 +13,20 @@ import { LifeGlance } from './LifeGlance.tsx'
 import SubjectView from './SubjectView.tsx'
 import SystemsPage from './SystemsPage.tsx'
 import FamilyPage from './FamilyPage.tsx'
-import GroupPage from './GroupPage.tsx'
+import { CultureReadings, Lucky, type ReadingProps } from './parts.tsx'
+import { isNew } from '../../proto/proto.ts'
+import ReadNew from '../../proto/read/ReadNew.tsx'
 import { groupHeadId } from '../../reading/headIds.ts'
-import { CULTURE_EXTRA, isWide, lensArts, lensCultures, useLens, wholeCultures, wholeFamily } from '../../shared/lens/lens.ts'
+import { CULTURE_EXTRA, isWide, lensCultures, useLens, wholeCultures, wholeFamily } from '../../shared/lens/lens.ts'
 import { FAMILIES, familyArts, familyInfo, familyOf, groupInfo, groupOfArt, groupText, useGroupChoice, type FamilyId, type FamilyInfo, type GroupId } from '../../systems/groups.ts'
 import { tr, pick, useLang } from '../../i18n/lang.ts'
 import { ElementGuideCard } from '../../planner/ElementGuide.tsx'
-import { luckyArts, personLuck } from '../../lucky/forPerson.ts'
-import { LuckList } from '../../lucky/LuckView.tsx'
 import { hasLifePeriods } from '../../lifeperiods/lifePeriods.ts'
-import { systemText } from '../../systems/systems.ts'
 import { shortDate } from '../../i18n/dates.ts'
-import { thaiList } from '../../i18n/thai.ts'
 import LifePeriodsView from '../../lifeperiods/LifePeriodsView.tsx'
 import { AdjustRow, ChoiceList } from '../../shared/answer/AdjustRow.tsx'
 import { Fold } from '../../shared/answer/Fold.tsx'
 import type { ArtId } from '../../arts/ids.ts'
-import type { ChartResult } from '../../chart/engine/chart.ts'
 import type { Lens, LensView } from '../../shared/lens/lens.ts'
 import '../../chart/chart.css'
 import '../../people/people.css'
@@ -40,11 +37,15 @@ import type { SubjectId } from '../../systems/subjects.types.ts'
 import { SUBJECT_WORDS } from '../../systems/subjectWords.ts'
 import { clearReadingAsk, peekReadingAsk } from './handoff.ts'
 import { goTo } from '../../core/ui/goTo.ts'
-import { AskAi } from '../../shared/askai/AskAi.tsx'
 
 const MORE_ID = 'read-more-about'
 
-export default function ReadPage({ onEdit }: { onEdit: () => void }) {
+/** Today's page, or the new arrangement of it (prototype). */
+export default function ReadPage(props: { onEdit: () => void }) {
+  return isNew() ? <ReadNew {...props} /> : <ReadToday {...props} />
+}
+
+function ReadToday({ onEdit }: { onEdit: () => void }) {
   const result = usePersonChart()
   const { person, index } = result
   const [choice, choose, clearFocus] = useGroupChoice()
@@ -277,35 +278,6 @@ function pageArts(lens: LensView, family: FamilyInfo | null, culture: GroupId | 
   return [...new Set([...lens.arts, ...extra])]
 }
 
-/** Lucky colours and numbers, art by art, worked out only once the fold is opened. */
-function Lucky({ chart, arts }: { chart: ChartResult; arts: readonly ArtId[] }) {
-  const [lang] = useLang()
-  const w = pick(W, lang)
-  const key = arts.join(',')
-  const list = useMemo(() => personLuck(chart, key.split(',') as ArtId[]), [chart, key])
-  // The arts shown that have no such colours, by name.
-  const without = arts.filter((a) => !luckyArts(arts).includes(a)).map((a) => systemText(a, lang).name)
-  return (
-    <div className="lucky-page" data-ask data-ask-in={w.luckyTitle}>
-      {list.length > 0 && <p className="small muted">{w.luckyNote(list.length)}</p>}
-      <LuckList list={list} chart={chart} ask />
-      {without.length > 0 && <p className="small muted">{w.noLuckyIn(lang === 'th' ? thaiList(without) : without.join(', '), without.length === 1)}</p>}
-      {list.length > 1 && <AskAi whole="all" title={w.luckyTitle} />}
-    </div>
-  )
-}
-
-/** What every reading below is given, whichever cultures show. */
-interface ReadingProps {
-  chart: ChartResult
-  name?: string
-  personId: string
-  /** An art to open and scroll to once. */
-  focus: ArtId | null
-  onFocused: () => void
-  elements: ReactNode
-}
-
 /** The readings for a chosen family, culture or single art. */
 function LensReadings({ lens, arts, culture, ...rest }: ReadingProps & { lens: Lens; arts: ArtId[]; culture: GroupId | 'all' }) {
   const fam = wholeFamily(lens)
@@ -315,13 +287,4 @@ function LensReadings({ lens, arts, culture, ...rest }: ReadingProps & { lens: L
   }
   // One culture, or each culture of a mix such as Thai and Western.
   return lensCultures(lens).map((one) => <CultureReadings key={`${lens}:${one}`} lens={lens} one={one} arts={arts} {...rest} />)
-}
-
-function CultureReadings({ lens, one, arts, ...rest }: ReadingProps & { lens: Lens; one: GroupId; arts: ArtId[] }) {
-  const own = arts.filter((a) => groupOfArt(a) === one)
-  // An art read in this culture's way too, though it sits with another (numerology under Thai). A mix
-  // that holds that art itself shows it once, under its own culture.
-  const inChoice = lensArts(lens)
-  const extra = lens.startsWith('art:') ? [] : (CULTURE_EXTRA[one] ?? []).filter((a) => !inChoice.includes(a))
-  return <GroupPage group={groupInfo(one)} only={own} extra={extra} {...rest} />
 }

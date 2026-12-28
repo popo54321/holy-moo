@@ -1,7 +1,7 @@
 // The bar fixed to the bottom of the screen (ROADMAP J17): Today, Me, Calendar, Together
 // and More. Each button opens its place's first tab; the place of the open tab is marked.
 import { pick, useLang } from '../i18n/lang.ts'
-import { PLACES, placeOf } from './places.ts'
+import { placeOf, places } from './places.ts'
 import { APP_WORDS } from './words.ts'
 
 export default function BottomBar({ tab, go }: { tab: string; go: (tab: string) => void }) {
@@ -11,7 +11,7 @@ export default function BottomBar({ tab, go }: { tab: string; go: (tab: string) 
   return (
     <nav className="bottom-bar" aria-label={w.mainSections}>
       <ul>
-        {PLACES.map((p) => (
+        {places().map((p) => (
           <li key={p.id}>
             <button type="button" aria-current={here === p.id ? 'page' : undefined} onClick={() => go(p.tabs[0])}>
               <span className="bottom-bar-icon" aria-hidden="true">

@@ -1,0 +1,57 @@
+/* The prototype's own parts of Readings, Year ahead, Compatibility and the Calendar. */
+.proto-subjects h3 { margin: 0 0 0.6rem; }
+.proto-subject-chips { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.45rem; }
+.proto-subject-chips .person-chip { min-width: 0; min-height: 2.75rem; padding-inline: 0.4rem; }
+.proto-further h3 { margin: 0 0 0.3rem; }
+.proto-further .btn { min-height: 2.75rem; display: inline-flex; align-items: center; text-align: center; white-space: normal; max-width: 100%; }
+.proto-how { margin: 0.6rem 0; }
+.proto-how > summary { display: flex; align-items: center; gap: 0.35rem; min-height: 2.75rem; cursor: pointer; color: var(--accent); font-size: 0.95rem; list-style: none; }
+.proto-how > summary::before { content: '▸'; }
+.proto-how[open] > summary::before { content: '▾'; }
+.proto-how > summary::-webkit-details-marker { display: none; }
+.proto-to { min-height: 2.75rem; text-align: start; }
+.proto-other { margin-bottom: 0.6rem; }
+.proto-family > .read-origin { margin: 0.4rem 0 0; }
+.layout-computer .proto-subject-chips { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.proto-match-who p { margin: 0 0 0.4rem; }
+.proto-match-who .proto-label { margin: 0.6rem 0 0.35rem; font-weight: 600; }
+.proto-row { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.proto-row .person-chip { min-height: 2.75rem; max-width: 100%; }
+.proto-score { border-top: 1px solid var(--border); padding-top: 0.6rem; }
+.proto-score .mt-sub { font-size: 0.95rem; }
+.proto-more-of { margin-top: 0.7rem; }
+.proto-more-of > .fold-body > * + * { margin-top: 0.7rem; }
+.proto-more-of .mt-why-card { border: 0; padding: 0; box-shadow: none; background: none; }
+.proto-notime { margin: 0.7rem 0; }
+.proto-notime p { margin: 0.2rem 0; }
+.proto-notime a { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--accent); font-weight: 600; }
+.mt-days-title { margin: 0.9rem 0 0; font-size: 1.05rem; }
+/* The lotus stands beside the number, so neither a festival's name nor large text can push it out. */
+.proto-holy { font-size: 0.95rem; line-height: 1.1; }
+.proto-tally { margin: 0.5rem 0; padding: 0.6rem 0.8rem; border-radius: 12px; background: var(--moo-gold-soft); color: var(--text); }
+.proto-tally p { margin: 0; }
+.proto-tally p + p { margin-top: 0.2rem; }
+.proto-holy-list { margin: 0.8rem 0; }
+.proto-holy-list h4 { margin: 0 0 0.4rem; }
+.proto-past { color: var(--muted); border-style: dashed; }
+.proto-dates { margin: 0.2rem 0; }
+.mg-month .plan-nav.proto-nav { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; }
+.mg-month .plan-nav.proto-nav > .btn { flex: none; min-width: 2.75rem; padding-inline: 0; order: 0; }
+.mg-month .plan-nav.proto-nav > select { flex: 1 1 5.6rem; order: 0; width: auto; min-width: 0; min-height: 2.75rem; }
+.mg-month .plan-nav.proto-nav > .btn:nth-of-type(n + 3) { order: 1; flex: 1 1 100%; padding-inline: 1rem; }
+/* The fold's line already says the title. */
+.proto-later > .fold-body > .shelf-part > h3:first-child { display: none; }
+@media screen and (min-width: 1100px) {
+  /* Room for two months beside each other. */
+  .proto-v-new .ya-months { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+  .proto-v-new .ya-month[open] { grid-column: 1 / -1; }
+}
+/* The narrowest phones: whole words in the tabs, and the picture over the word on the subject buttons. */
+@media (max-width: 359px) {
+  .read-page > .proto-tabs button, .birth-page > .proto-tabs button { padding-inline: 0.1rem; font-size: 0.8rem; }
+  .proto-subject-chips .person-chip { display: grid; justify-items: center; padding: 0.25rem 0.1rem; line-height: 1.3; }
+}
+.proto-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); gap: 0.5rem; }
+.proto-two .btn { justify-content: center; margin: 0; padding-inline: 0.7rem; line-height: 1.35; }
+.proto-v-new .mg-link { min-height: 2.75rem; }
+.proto-v-new .plan-month summary:not(.proto-how > summary), .proto-v-new .ya-months details details > summary, .proto-v-new .mt-now + details > summary { min-height: 2.75rem; padding-block: 0.6rem; }

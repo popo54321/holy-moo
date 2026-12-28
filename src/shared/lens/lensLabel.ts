@@ -6,7 +6,7 @@ import { familyInfo } from '../../systems/groups.ts'
 import { ORIGIN_NAMES, type OriginId } from '../../systems/regions.ts'
 import { systemText } from '../../systems/systems.ts'
 import { getFollowed } from './customs.ts'
-import { broughtBy, getLensState, holdsFirstNine, isWide, mixParts, shownOrigins, wholeFamily, type CultureFilter, type Lens } from './lens.ts'
+import { broughtBy, getLensState, holdsFirstNine, isWide, lensCultures, mixParts, shownOrigins, wholeFamily, type CultureFilter, type Lens } from './lens.ts'
 import { LENS_WORDS } from './words.ts'
 
 /** A culture's or any other people's name in the reader's language. */
@@ -28,6 +28,14 @@ export function shortLensLabel(lens: Lens, lang: Lang): string {
   const names = lens.startsWith('mix:') && !holdsFirstNine(lens) ? mixNames(lens, lang, (a) => shortPart(a, lang)) : []
   if (names.length > 2 && !wholeFamily(lens)) return pick(LENS_WORDS, lang).andMore(names[0], names.length - 1)
   return names.length && !wholeFamily(lens) ? names.join(' + ') : lensLabel(lens, lang)
+}
+
+/** The prototype's header button: the main tradition first, then the other one or how many more ("Thai + 2 more"). */
+export function mainLensLabel(lens: Lens, main: CultureId, lang: Lang): string {
+  const others = lensCultures(lens).filter((c) => c !== main)
+  if (!others.length) return shortLensLabel(lens, lang)
+  const name = cultureName(main, lang)
+  return others.length === 1 ? `${name} + ${cultureName(others[0], lang)}` : pick(LENS_WORDS, lang).andMore(name, others.length)
 }
 
 /** A choice's name in the reader's language: "Everything", "East Asian", "Thai", an art's name, or the parts of a mix ("Thai + Western"). */

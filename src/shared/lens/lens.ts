@@ -240,6 +240,18 @@ export function toggled(lens: Lens, tap: `region:${RegionId}` | `culture:${Cultu
   return tickedLens(next) ?? lens
 }
 
+/**
+ * A tap in the prototype's panel: with everything chosen it takes off just the thing tapped, or puts it back, where
+ * today's panel starts again from that one alone.
+ */
+export function tapped(lens: Lens, tap: Parameters<typeof toggled>[1]): Lens {
+  if (!isWide(lens)) return toggled(lens, tap)
+  const arts = tap.startsWith('region:') ? regionCultures(tap.slice(7) as RegionId).flatMap(allArtsIn) : tap.startsWith('culture:') ? allArtsIn(tap.slice(8) as CultureId) : [tap.slice(4) as ArtId]
+  const now = lensArts(lens)
+  const off = arts.every((a) => now.includes(a))
+  return tickedLens(off ? now.filter((a) => !arts.includes(a)) : [...now, ...arts.filter((a) => !now.includes(a))]) ?? lens
+}
+
 /** Several cultures ticked at once, each as a tap in the panel would add it: with its later arts. */
 export const pickedLens = (cultures: readonly CultureId[]): Lens => cultures.reduce<Lens>((lens, c) => toggled(lens, `culture:${c}`), EVERYTHING)
 

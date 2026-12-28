@@ -105,13 +105,15 @@ interface FinderProps {
   onQuery: (q: string) => void
   /** The way to the stones, when the search finds some. */
   other?: ReactNode
+  /** The new version, whose search box stands over every tab: the list with its filters, or the list alone. */
+  part?: 'tab' | 'list'
 }
 
 const peopleOf = (c: Charm) => c.origins
 /** Offered when a search finds nothing. */
 const COMMON = ['buddha-amulet', 'pixiu', 'yue-lao-thread', 'maneki-neko', 'omamori', 'nazar']
 
-export function CharmFinder({ filters, onFilters, tradition, onTradition, onOpen, onGuide, folds, origins, query, onQuery, other }: FinderProps) {
+export function CharmFinder({ filters, onFilters, tradition, onTradition, onOpen, onGuide, folds, origins, query, onQuery, other, part }: FinderProps) {
   const [lang] = useLang()
   const w = useWords(CHARMS_WORDS)
   const t = useBoth()
@@ -131,9 +133,18 @@ export function CharmFinder({ filters, onFilters, tradition, onTradition, onOpen
   const card = (c: Charm) => (
     <ShelfCard key={c.id} title={t(c.names)} sub={[c.origins.map((x) => names[x]).join(', '), w.kept[c.kept]].join(' · ')} text={t(c.what)} tags={c.uses.map((x) => w.use[x])} onOpen={() => onOpen(c.id)} />
   )
+  const note = <LensNote options={origins} filter={tradition} names={names} onAll={() => onTradition(null)} lang={lang} />
+  const results = (
+    <ShelfResults
+      query={query} meant={found.meant} outside={outside} shown={list} rest={rest} peopleOf={peopleOf} folds={folds} listKey={`${filters.use}|${filters.kept}|${tradition}`} cards={(l, frame) => frame(l.map(card))}
+      offers={COMMON.flatMap((id) => CHARMS.filter((c) => c.id === id)).map((c) => ({ id: c.id, label: t(c.names) }))} tip={w.searchTip} onOpen={onOpen}
+      onReset={reset} other={other}
+    />
+  )
+  if (part === 'list') return results
   return (
     <>
-      <SearchBox shelf="charms" query={query} onQuery={onQuery} />
+      {!part && <SearchBox shelf="charms" query={query} onQuery={onQuery} />}
       <button type="button" className="btn secondary charm-guide" onClick={onGuide}>
         🛡️ {w.openGuide}
       </button>
@@ -144,12 +155,9 @@ export function CharmFinder({ filters, onFilters, tradition, onTradition, onOpen
           <Pills<'worn' | 'home'> label={w.whereKept} options={(['worn', 'home'] as const).map((id) => ({ id, label: w.kept[id] }))} value={filters.kept} onChange={(kept) => onFilters({ ...filters, kept })} />
         </div>
       </ShelfAdjust>
-      <LensNote options={origins} filter={tradition} names={names} onAll={() => onTradition(null)} lang={lang} />
-      <ShelfResults
-        query={query} meant={found.meant} outside={outside} shown={list} rest={rest} peopleOf={peopleOf} folds={folds} cards={(l, frame) => frame(l.map(card))}
-        offers={COMMON.flatMap((id) => CHARMS.filter((c) => c.id === id)).map((c) => ({ id: c.id, label: t(c.names) }))} tip={w.searchTip} onOpen={onOpen}
-        onReset={reset} other={other}
-      />
+      {!part && note}
+      {results}
+      {part && note}
     </>
   )
 }

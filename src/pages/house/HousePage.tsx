@@ -14,7 +14,7 @@ import { type HouseTip, type HouseTopic } from '../../sections/house/types.ts'
 import type { TabProps } from '../../sections/types.ts'
 import { Lines, OriginPicker, Part, Picker, ShelfAdjust, ShelfCard, ShelfDetail, ShelfIntro, ShelfList, Sources } from '../shelf/Shelf.tsx'
 import { useOpenEntry } from '../shelf/useOpenEntry.ts'
-import { Directions, MovingDay } from './Directions.tsx'
+import { Directions, DirectionsFirst, MovingDay, UsingDirections } from './Directions.tsx'
 import { openGoodDay } from './links.ts'
 import { openNames } from '../names/handoff.ts'
 import { filterTips, shownTraditions, startTraditions, ownFirst, tipTopics } from './filters.ts'
@@ -26,6 +26,16 @@ import { useFolds } from '../shelf/useFolds.ts'
 import { WorldFold } from '../shelf/WorldFold.tsx'
 import { HOUSE_WORDS } from './words.ts'
 import './house.css'
+import { Suspense } from 'react'
+import { lazyPage } from '../../core/ui/lazyPage.ts'
+import { Loading } from '../../shared/Loading.tsx'
+import { PageTabs } from '../../proto/PageTabs.tsx'
+import { isNew } from '../../proto/proto.ts'
+import { ShelfNotice, ShortShelf } from '../../proto/shelf/ListParts.tsx'
+import { useTabs } from '../../proto/shelf/useTabs.ts'
+import { SHELF_NEW_WORDS } from '../../proto/shelf/words.ts'
+
+const MyHomes = lazyPage(() => import('../../proto/shelf/MyHomes.tsx'))
 
 function TipDetail({ tip, onBack, go }: { tip: HouseTip; onBack: () => void; go: (tab: string) => void }) {
   const w = useWords(HOUSE_WORDS)
@@ -63,6 +73,8 @@ function TipDetail({ tip, onBack, go }: { tip: HouseTip; onBack: () => void; go:
 }
 
 export default function HousePage({ go }: TabProps) {
+  const nw = useWords(SHELF_NEW_WORDS).house
+  const [tabKey, openTab] = useTabs('house')
   const [lang] = useLang()
   const w = useWords(HOUSE_WORDS)
   const t = useBoth()
@@ -92,6 +104,92 @@ export default function HousePage({ go }: TabProps) {
   const tips = filterTips(all, tradition, shownTopic)
   const rest = restOf(TIPS, world, tips, (l) => filterTips(l, null, shownTopic), (x) => [x.tradition])
   const card = (x: HouseTip) => <ShelfCard key={x.id} title={t(x.names)} sub={`${w.traditions[x.tradition]} · ${w.topics[x.topic]}`} text={t(x.summary)} tags={[]} onOpen={() => show(x.id)} />
+  if (isNew()) {
+    const tabs = (
+      <PageTabs
+        key={tabKey}
+        page="house"
+        label={nw.tabs}
+        tabs={[
+          { id: 'using', label: nw.using, body: () => <div className="house-cards"><UsingDirections /></div> },
+          {
+            id: 'homes',
+            label: nw.homes,
+            isNew: true,
+            body: () => (
+              <>
+                <p className="small muted">{w.houseChartNote}</p>
+                <Suspense fallback={<Loading />}>
+                  <MyHomes />
+                </Suspense>
+              </>
+            ),
+          },
+          {
+            id: 'tips',
+            label: nw.tips,
+            body: () => (
+              <>
+                <ShelfAdjust shown={tips.length} total={all.length} on={[filterLabel(tradition, w.traditions, lang), shownTopic && w.topics[shownTopic]].filter((x): x is string => !!x)} onClear={() => { setTradition(null); setTopic(null) }}>
+                  <div className="shelf-filters">
+                    <OriginPicker pills label={w.tradition} options={traditions} names={w.traditions} value={tradition} onChange={setTradition} />
+                    <Picker label={w.topic} options={topics.map((id) => ({ id, label: w.topics[id] }))} value={shownTopic} onChange={setTopic} />
+                  </div>
+                </ShelfAdjust>
+                {!tradition && <LensNote options={traditions} filter={tradition} names={w.traditions} onAll={() => setTradition(null)} none={w.noneYet} lang={lang} />}
+                {tips.length > 0 ? (
+                  <ShortShelf items={tips} resetKey={`${tradition}|${shownTopic}`}>
+                    {(l) => <div className="shelf-cards">{l.map(card)}</div>}
+                  </ShortShelf>
+                ) : (
+                  <ShelfList shown={0} onReset={() => { setTradition(null); setTopic(null) }}>
+                    {null}
+                  </ShelfList>
+                )}
+                <WorldFold entries={rest} peopleOf={(x) => [x.tradition]} folds={folds}>
+                  {(l) => <div className="shelf-cards">{l.map(card)}</div>}
+                </WorldFold>
+              </>
+            ),
+          },
+          {
+            id: 'moving',
+            label: nw.moving,
+            body: () => (
+              <>
+                <div className="house-cards">
+                  <MovingDay go={go} />
+                </div>
+                <p className="house-number">
+                  <button type="button" className="link-btn" onClick={() => openNames(go, 'house')}>
+                    🔢 {w.numberLink}
+                  </button>
+                </p>
+              </>
+            ),
+          },
+        ]}
+      />
+    )
+    return (
+      <div className="shelf-page house-page">
+        <ShelfIntro pose="house" cowAlt={w.cowAlt} title={w.title} notice={w.notice} noticeBelow>
+          <p>
+            {w.intro}
+            {(['indian', 'japanese', 'korean'] as const).filter((x) => traditions.includes(x)).map((x) => ` ${w.introMore[x]}`)}
+          </p>
+        </ShelfIntro>
+        <div className="house-cards">
+          <DirectionsFirst go={go} onHomes={() => {
+            openTab('homes')
+            requestAnimationFrame(() => document.getElementById('panel-house')?.scrollIntoView({ block: 'start' }))
+          }} />
+        </div>
+        {tabs}
+        <ShelfNotice>{w.notice}</ShelfNotice>
+      </div>
+    )
+  }
   return (
     <div className="shelf-page house-page">
       <ShelfIntro pose="house" cowAlt={w.cowAlt} title={w.title} notice={w.notice}>

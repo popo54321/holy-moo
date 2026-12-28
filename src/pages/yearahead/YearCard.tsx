@@ -18,6 +18,8 @@ import { yearOnly } from '../../yearahead/yearAhead.ts'
 import { monthWord } from './monthWord.ts'
 import { YEARAHEAD_PAGE_WORDS as W } from './words.ts'
 import { YearGraph } from './YearGraph.tsx'
+import { mainFirst } from '../../proto/main.ts'
+import { isNew } from '../../proto/proto.ts'
 
 /** Short month names. */
 const SHORT = { en: SHORT_MONTHS_EN, th: SHORT_MONTHS_TH }
@@ -37,15 +39,15 @@ function MonthsLine({ head, months, lang }: { head: string; months: YaMonth[]; l
 }
 
 /** Several arts, each on its own: one art's graph at a time, the reader's own tradition first, and under it every art's good and hard months. */
-function EachArt({ ya, arts, lang }: { ya: YearAhead; arts: ArtId[]; lang: Lang }) {
+export function EachArt({ ya, arts, lang, lead }: { ya: YearAhead; arts: ArtId[]; lang: Lang; /** Its graph already stands above this (prototype). */ lead?: ArtId }) {
   const w = pick(YA_WORDS, lang)
   const p = pick(W, lang)
   const [own] = useTradition()
   const [picked, setPicked] = useState<ArtId | null>(null)
   const name = (art: ArtId) => w.art[art]?.name ?? art
   const toneOf = (m: YaMonth, art: ArtId) => m.arts.find((x) => x.art === art)?.tone ?? 'neutral'
-  const rated = arts.filter((art) => ya.months.some((m) => toneOf(m, art) !== 'neutral'))
-  const art = picked && rated.includes(picked) ? picked : (rated.find((a) => ART_BASE[a].tradition === own) ?? rated[0])
+  const rated = arts.filter((art) => art !== lead && ya.months.some((m) => toneOf(m, art) !== 'neutral'))
+  const art = picked && rated.includes(picked) ? picked : (mainFirst(rated) ?? rated.find((a) => ART_BASE[a].tradition === own) ?? rated[0])
   return (
     <>
       <h3>{p.eachArtsYear}</h3>
@@ -104,7 +106,7 @@ function EachArt({ ya, arts, lang }: { ya: YearAhead; arts: ArtId[]; lang: Lang 
 }
 
 /** The year in one card: the twelve months as a graph (one answer, or one art at a time), the best and hardest months, the next date and Print my year. */
-export function YearCard({ ya, one, arts, lang, onPrint }: { ya: YearAhead; one: boolean; arts: ArtId[]; lang: Lang; onPrint: () => void }) {
+export function YearCard({ ya, one, arts, lang, onPrint, title }: { ya: YearAhead; one: boolean; arts: ArtId[]; lang: Lang; onPrint: () => void; /** A title of its own over the graph (prototype). */ title?: string }) {
   const w = pick(YA_WORDS, lang)
   const p = pick(W, lang)
   const [today] = useState(() => todayIso())
@@ -118,10 +120,11 @@ export function YearCard({ ya, one, arts, lang, onPrint }: { ya: YearAhead; one:
     <div className="card ya-year">
       {one ? (
         <>
-          {!rated && !whole && <p>{p.notRated}</p>}
+          {/* The new version (prototype) doesn't speak of months when there are none. */}
+          {!rated && !whole && !(isNew() && !ya.months.some((m) => m.arts.length)) && <p>{p.notRated}</p>}
           {rated && (
             <>
-              <h3>{p.yearGraph}</h3>
+              <h3>{title ?? p.yearGraph}</h3>
               <p className="small muted ya-graph-tap">{p.tapGraph}</p>
               <YearGraph months={ya.months.map((m) => ({ month: m, tone: m.tone, word: monthWord(m, lang) }))} lang={lang} />
             </>

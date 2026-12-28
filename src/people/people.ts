@@ -170,6 +170,19 @@ export function startWith(form: FormState, given: readonly Given[] = []): void {
   else append({ id: newId(), ...fill })
 }
 
+/** One more person, from the prototype's own form (src/proto/day/AddPerson.tsx): the one being read stays the one being read. */
+export function addBeside(form: FormState, given: readonly Given[] = []): string {
+  const p: Person = {
+    id: newId(),
+    form: { ...form, timeUnknown: form.timeUnknown || !form.time },
+    updated: now(),
+    dateOnly: stillAssumed(true, isGiven('sex', form, given), isGiven('place', form, given)),
+    ...(isExample(form) ? { confirmed: true } : {}),
+  }
+  store.change((s) => ({ ...s, people: [...s.people, p] }))
+  return p.id
+}
+
 const append = (p: Person) => store.change((s) => ({ ...s, people: [...s.people, p], activeId: p.id }))
 
 export function addPerson(form: FormState = NEW_FORM): string {

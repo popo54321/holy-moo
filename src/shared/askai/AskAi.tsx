@@ -14,6 +14,8 @@ import { askText, birthLine } from './askText.ts'
 import { SendText } from './SendText.tsx'
 import { sectionText } from './sectionText.ts'
 import { ASK_AI_WORDS } from './words.ts'
+import { AskNew } from '../../proto/shelf/AskNew.tsx'
+import { isNew } from '../../proto/proto.ts'
 import './askai.css'
 
 interface Props {
@@ -52,7 +54,10 @@ function Panel({ title, body, within, people }: { title: string; body: string; w
   )
 }
 
-export function AskAi({ title, people, whole }: Props) {
+/** In the prototype's new version the part goes into the one button at the foot of the page (src/proto/shelf/). */
+export const AskAi = (p: Props) => (isNew() ? <AskNew {...p} /> : <AskHere {...p} />)
+
+function AskHere({ title, people, whole }: Props) {
   const w = useWords(ASK_AI_WORDS)
   const [lang] = useLang()
   const all = usePeople()

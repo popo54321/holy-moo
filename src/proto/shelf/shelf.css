@@ -1,0 +1,78 @@
+/* The new version of the list pages (src/proto/shelf/): the small top, the topics, the search results under the box. */
+.ask-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.3rem 0.5rem; margin: 1.6rem 0 0.4rem; padding: 0 1rem; }
+.ask-foot-part { width: 100%; min-width: 0; min-height: 2.75rem; padding: 0.5rem 0.7rem; border: 2px solid var(--moo-pink-mid); border-radius: 12px; background: var(--card); color: var(--text); font: inherit; }
+@media print { .ask-foot { display: none; } }
+
+/* The small top: the cow, the title and "About this page" on one line. */
+.shelf-intro.shelf-top { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 0.2rem 0.7rem; padding: 0.45rem 0.9rem; }
+.shelf-top .shelf-cow { width: 44px; height: auto; }
+.shelf-top h2 { flex: 1 1 5rem; margin: 0; font-size: 1.3rem; }
+.shelf-top-more { min-height: 2.75rem; padding: 0.3rem 0; font: inherit; font-size: 0.9rem; }
+.shelf-top-text { flex: 1 0 100%; padding-bottom: 0.4rem; }
+.shelf-top .shelf-notice { flex: 1 0 100%; margin: 0 0 0.35rem; }
+.shelf-page .shelf-notice-end { margin: 0; }
+
+/* The topics as a grid, whole on a phone: nothing slides sideways. */
+.topic-grid { display: grid; gap: 0.4rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.topic-grid .shelf-topic { min-height: 2.75rem; padding: 0.3rem 0.6rem; }
+.topic-grid .shelf-topic.plain, .topic-grid .topic-more { grid-template-columns: minmax(0, 1fr); }
+.topic-grid .shelf-topic-all, .topic-grid .topic-more { text-align: center; }
+.topic-grid .topic-more { border-style: dashed; color: var(--accent); }
+.topic-grid-box h3 { margin: 0 0 0.4rem; font-size: 1.1rem; }
+@media (min-width: 700px) { .topic-grid { grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr)); } }
+
+/* What a search finds stands right under the box; the page is long enough for the box to reach the top. */
+.shelf-search { scroll-margin-top: 0.6rem; }
+.proto-root .shelf-search { scroll-margin-top: 7.4rem; }
+.shelf-found { display: grid; gap: 1rem; align-content: start; }
+.shelf-found > * { min-width: 0; margin: 0; }
+@media (max-width: 1023px) { .shelf-found { min-height: 72vh; } }
+.shelf-count { margin: 0; }
+
+.proto-panel { display: grid; gap: 1rem; min-width: 0; }
+.shelf-page .proto-panel > * { min-width: 0; margin: 0; }
+.shelf-page .proto-tabs { margin: 0; }
+.shelf-line-btn { justify-self: start; min-height: 2.75rem; }
+
+/* The same dream again: a line and a way to the diary. */
+.dream-again { display: flex; flex-wrap: wrap; align-items: center; gap: 0.1rem 0.6rem; padding: 0.5rem 0.9rem; }
+.dream-again .link { min-height: 2.75rem; margin-inline-start: auto; }
+.proto-v-new .shelf-detail header p { margin-bottom: 0; }
+.shelf-sources ul { margin: 0; padding-inline-start: 1.2rem; }
+.topic-grid .shelf-topic-count:empty { display: none; }
+.topic-grid .shelf-topic:has(.shelf-topic-count:empty) .shelf-topic-icon { grid-row: auto; }
+.shelf-page .proto-panel h3 { margin: 0; }
+
+.holy-line { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 0.8rem; padding: 0.6rem 0.9rem; }
+.holy-line .link { min-height: 2.75rem; }
+.new-year-card { display: grid; gap: 0.4rem; }
+.new-year-card > * { margin: 0; }
+.proto-missing { display: grid; gap: 0.3rem; border: 2px dashed var(--moo-pink-mid); }
+.proto-missing p { margin: 0; }
+.chant-fold > .fold-body > * { margin-block: 0 0.6rem; }
+@media (max-width: 699px) { .topic-grid > :last-child:nth-child(odd) { grid-column: 1 / -1; } }
+.new-year-links { display: flex; flex-wrap: wrap; gap: 0 1.1rem; }
+.new-year-links .link { min-height: 2.75rem; text-align: start; }
+
+/* A direction by name, with the degrees beside it. */
+.direction-field { display: grid; gap: 0.3rem; min-width: 0; margin: 0.4rem 0; }
+.direction-field p { margin: 0; }
+.direction-field > label { font-weight: 600; }
+.direction-row { display: flex; flex-wrap: wrap; align-items: end; gap: 0.5rem; }
+.direction-row select { flex: 1 1 10rem; min-width: 0; min-height: 2.75rem; padding: 0.4rem 0.6rem; border: 2px solid var(--moo-pink-mid); border-radius: 12px; background: var(--card); color: var(--text); font: inherit; }
+.direction-row select[aria-invalid='true'] { border-color: #a3241f; }
+.direction-row .direction-deg { display: flex; flex-direction: row; align-items: center; gap: 0.4rem; min-height: 2.75rem; }
+.direction-row .direction-deg input { width: 4.5rem; min-height: 2.75rem; padding: 0.4rem; border: 2px solid var(--moo-pink-mid); border-radius: 12px; background: var(--card); color: var(--text); font: inherit; text-align: center; box-sizing: border-box; }
+.fs-form .controls .direction-field { flex: 1 1 100%; }
+.house-page .house-dirs-lists ul { padding-left: 1.1rem; }
+.house-page #panel-house { scroll-margin-top: 7.4rem; }
+
+/* About the arts: an article whose headings open its parts. */
+.learn-more { min-height: 2.75rem; }
+.learn-main { margin: 0 0 0.6rem; }
+.learn-folded { display: grid; gap: 0.6rem; }
+.learn-folded > * { margin: 0; }
+.learn-folded .fold-body > :last-child { margin-bottom: 0; }
+.fs-homes { overflow-wrap: anywhere; }
+.shelf-area { scroll-margin-block: 7.4rem 45vh; }
+.shelf-page .proto-panel section > h3 { margin-bottom: 0.5rem; }

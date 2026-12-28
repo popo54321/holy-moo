@@ -37,6 +37,15 @@ import { useInSteps } from '../../shared/useInSteps.ts'
 import { useFolds } from '../shelf/useFolds.ts'
 import { WorldFold } from '../shelf/WorldFold.tsx'
 import { originsIn, type OriginId } from '../../systems/regions.ts'
+import { shownOrigins, startFilter } from '../../shared/lens/lens.ts'
+import { useMain } from '../../proto/main.ts'
+import { PageTabs } from '../../proto/PageTabs.tsx'
+import { isNew } from '../../proto/proto.ts'
+import { newYearNear, nextHolyDay } from '../../proto/shelf/holyDay.ts'
+import { HolyLine, NewYearCard } from '../../proto/shelf/HolyLine.tsx'
+import { ShelfNotice, ShortShelf } from '../../proto/shelf/ListParts.tsx'
+import { useTabs } from '../../proto/shelf/useTabs.ts'
+import { SHELF_NEW_WORDS } from '../../proto/shelf/words.ts'
 
 /** A picture for each of the first six; any other people gets the plain one. */
 const CULTURE_ICON: Partial<Record<OriginId, string>> = { thai: '🪷', chinese: '🏮', indian: '🪔', japanese: '⛩️', korean: '🥮', western: '🕯️' }
@@ -132,7 +141,7 @@ function Dates({ f, dates, year }: { f: Festival; dates: readonly FestivalDate[]
   )
 }
 
-function FestivalDetail({ f, year, onBack, go }: { f: Festival; year: number; onBack: () => void; go: (tab: string) => void }) {
+function FestivalDetail({ f, year, onBack, go }: { f: Festival; year: number; /** Left out in a tab of its own. */ onBack?: () => void; go: (tab: string) => void }) {
   const [lang] = useLang()
   const w = useWords(FESTIVAL_WORDS)
   const t = useBoth()
@@ -213,6 +222,9 @@ function useDated(found: readonly Festival[], now: number, shown: number): { rea
 }
 
 export default function FestivalsPage({ go }: TabProps) {
+  const nw = useWords(SHELF_NEW_WORDS).festivals
+  const main = useMain()
+  const [tabKey, openTab] = useTabs('festivals')
   const [lang] = useLang()
   const w = useWords(FESTIVAL_WORDS)
   const t = useBoth()
@@ -271,6 +283,162 @@ export default function FestivalsPage({ go }: TabProps) {
     />
   )
   const adding = (kind === 'monthly' ? monthly : yearly).map(({ f, all }) => ({ f, dates: all.filter((d) => !isOver(d, today)) }))
+  if (isNew()) {
+    const openOn = (id: string, y: number) => {
+      setYear(y)
+      show(id)
+    }
+    const withId = (l: readonly Dated[]) => l.map((x) => ({ ...x, id: x.f.id }))
+    const wanPhra = festivalById('wan-phra')!
+    const thai = shownOrigins().includes('thai')
+    // The holy days and what is coming don't follow the year and the kind picked for the whole-year list.
+    const ahead = ready ? yearAhead(all, today, { culture, kind: null }) : []
+    // New Year's Day is everybody's, but stands in the Western list alone: without that one it joins the list of what is coming.
+    const eve = festivalById('western-new-year')!
+    const withNewYear = (l: readonly Dated[]) => (!ready || culture !== startFilter(origins) || l.some((x) => x.f === eve) ? [...l] : [...l, ...yearAhead([eve], today)].sort((a, b) => daysBetween(b.date.start, a.date.start)))
+    const near = newYearNear(today)
+    // Among several traditions the main one's festivals come first, so that its next one isn't lost between the others'.
+    const coming = (near ? ahead : withNewYear(ahead)).filter((x) => kindOf(x.f) !== 'monthly')
+    const [ofMain, ofOthers] = [coming.filter((x) => x.f.origins.includes(main.culture)), coming.filter((x) => !x.f.origins.includes(main.culture))]
+    const split = culture === startFilter(origins) && main.others.length > 0 && ofMain.length > 0 && ofOthers.length > 0
+    const others = ahead.filter((x) => kindOf(x.f) === 'monthly' && x.f.id !== 'wan-phra')
+    const otherDays = others.length > 0 && (
+      <section>
+        <h3>{w.monthlyTitle}</h3>
+        <p className="small muted">{w.monthlyNote}</p>
+        <div className="shelf-cards">{others.map(card)}</div>
+      </section>
+    )
+    const holyDay = <FestivalDetail f={wanPhra} year={(nextHolyDay(today)?.day ?? today).year} go={go} />
+    return (
+      <div className="shelf-page festivals-page">
+        <ShelfIntro pose="lantern" cowAlt={w.cowAlt} title={w.title} notice={w.notice} noticeBelow>
+          <p>{w.intro}</p>
+        </ShelfIntro>
+        <PageTabs
+          key={tabKey}
+          page="festivals"
+          label={nw.tabs}
+          tabs={[
+            {
+              id: 'soon',
+              label: nw.soon,
+              body: () => (
+                <>
+                  {next.length > 0 && (
+                    <div className="festival-nexts">
+                      {next.map((n) => (
+                        <button key={n.f.id} className="festival-next" onClick={() => openOn(n.f.id, (n.date.main ?? n.date.start).year)}>
+                          {iconOf(n.f.origins[0])} {w.nextUp(t(n.f.names), n.days)}
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                  {thai && <HolyLine onOpen={() => openTab('holy')} />}
+                  {near && <NewYearCard onEntry={openOn} go={go} />}
+                  {ready ? (
+                    (split ? [ofMain, ofOthers] : [coming]).map((part, i) => (
+                      <section key={i}>
+                        {split && <h3>{i ? nw.fromOthers : nw.fromMain(main.name)}</h3>}
+                        <ShortShelf items={withId(part)} resetKey={culture ?? ''} first={split ? 3 : 5}>
+                          {(l) => <div className="shelf-cards">{l.map(card)}</div>}
+                        </ShortShelf>
+                      </section>
+                    ))
+                  ) : (
+                    <Loading />
+                  )}
+                </>
+              ),
+            },
+            {
+              id: 'holy',
+              label: thai ? nw.holy : w.kinds.monthly,
+              body: () => (
+                <>
+                  {!thai && otherDays}
+                  {holyDay}
+                  {thai && otherDays}
+                </>
+              ),
+            },
+            {
+              id: 'year',
+              label: nw.year,
+              body: () => (
+                <>
+                  <AdjustRow
+                    className="shelf-adjust"
+                    title={w.adjustTitle}
+                    summary={[!ready ? w.yearName(year) : thisYear ? w.shownAhead(list.length) : w.shownShort(list.length, w.yearName(year)), filterLabel(culture, w.cultures, lang), kind && w.kinds[kind]].filter(Boolean).join(' · ')}
+                  >
+                    <div className="shelf-filters">
+                      <YearSwitch
+                        year={year}
+                        onChange={(y) => {
+                          setYear(y)
+                          setListYear(y)
+                        }}
+                      />
+                      <OriginPicker pills label={w.culture} options={origins} names={w.cultures} icon={iconOf} value={culture} onChange={setCulture} />
+                      <Pills label={w.kind} options={KINDS.map((id) => ({ id, label: w.kinds[id] }))} value={kind} onChange={setKind} />
+                    </div>
+                  </AdjustRow>
+                  {!ready ? (
+                    <Loading />
+                  ) : (
+                    <>
+                      {yearly.length > 0 ? (
+                        <ShortShelf items={withId(thisYear && kind !== 'shrine' && kind !== 'monthly' ? withNewYear(yearly) : yearly)} resetKey={`${year}|${culture}|${kind}`} first={8}>
+                          {(l) => <div className="shelf-cards">{l.map(card)}</div>}
+                        </ShortShelf>
+                      ) : (
+                        !monthly.length && (
+                          <ShelfList
+                            shown={0}
+                            onReset={() => {
+                              setCulture(null)
+                              setKind(null)
+                            }}
+                          >
+                            {null}
+                          </ShelfList>
+                        )
+                      )}
+                      {kind === 'monthly' && monthly.length > 0 && (
+                        <section>
+                          <h3>{w.monthlyTitle}</h3>
+                          <p className="small muted">{w.monthlyNote}</p>
+                          <div className="shelf-cards">{monthly.map(card)}</div>
+                        </section>
+                      )}
+                      {kind !== 'monthly' && monthly.length > 0 && (
+                        <button type="button" className="btn secondary shelf-line-btn" onClick={() => openTab('holy')}>
+                          {w.monthlyTitle} ({monthly.length})
+                        </button>
+                      )}
+                      {past.length > 0 && (
+                        <details className="festival-past">
+                          <summary>{w.passedTitle(past.length)}</summary>
+                          <div className="shelf-cards">{past.map(card)}</div>
+                        </details>
+                      )}
+                      <WorldFold entries={rest} peopleOf={(x) => x.f.origins} folds={folds}>
+                        {(l) => <div className="shelf-cards">{l.map(card)}</div>}
+                      </WorldFold>
+                      <AddToCalendar list={adding} file={`festivals-${year}${culture ? `-${culture}` : ''}`} />
+                      {!kind && adding.length > 0 && monthly.length > 0 && <p className="small muted">{w.addNoteMonthly}</p>}
+                    </>
+                  )}
+                </>
+              ),
+            },
+          ]}
+        />
+        <ShelfNotice>{w.notice}</ShelfNotice>
+      </div>
+    )
+  }
   return (
     <div className="shelf-page festivals-page">
       <ShelfIntro pose="lantern" cowAlt={w.cowAlt} title={w.title} notice={w.notice}>

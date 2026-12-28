@@ -26,7 +26,7 @@ export function Row({ icon, label, children, cls }: { icon: string; label: strin
 }
 
 /** Today's festival or holy day, for the cultures in the choice; its data loads after the card. */
-export function HolyToday({ iso, when, lens }: { iso: string; when: When; lens: DayAsk['lens']['lens'] }) {
+export function HolyToday({ iso, when, lens, festivalsOnly }: { iso: string; when: When; lens: DayAsk['lens']['lens']; /** The prototype's My day has a line of its own for วันพระ. */ festivalsOnly?: boolean }) {
   const w = useWords(YOUR_DAY_WORDS)
   const followed = useFollowed()
   const [on, setOn] = useState<{ festivals: { id: string; name: { en: string; th?: string } }[]; wanPhra: boolean } | null>(null)
@@ -40,7 +40,7 @@ export function HolyToday({ iso, when, lens }: { iso: string; when: When; lens: 
       live = false
     }
   }, [iso, lens, followed])
-  if (!on || (!on.festivals.length && !on.wanPhra)) return null
+  if (!on || (!on.festivals.length && (festivalsOnly || !on.wanPhra))) return null
   return (
     <Row icon="🪷" label={sayOn(when, w.todayIs)}>
       {on.festivals.map((f) => (
@@ -48,7 +48,7 @@ export function HolyToday({ iso, when, lens }: { iso: string; when: When; lens: 
           {tr(f.name)}
         </a>
       ))}
-      {on.wanPhra && <span className="yd-line">{w.wanPhra}</span>}
+      {on.wanPhra && !festivalsOnly && <span className="yd-line">{w.wanPhra}</span>}
     </Row>
   )
 }

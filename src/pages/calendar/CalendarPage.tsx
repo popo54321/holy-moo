@@ -32,6 +32,8 @@ import PlainMonth from './PlainMonth.tsx'
 import { PLANNER_WORDS } from '../../planner/words.ts'
 import { CALENDAR_PAGE_WORDS as W } from './words.ts'
 import { Native } from '../../shared/Native.tsx'
+import { mainFirst, useMain } from '../../proto/main.ts'
+import { isNew } from '../../proto/proto.ts'
 
 /** The calendars in the registry's order, each with the Calendar tab's own name for it. */
 const ARTS = ORDER.calendar.map((id) => ({ id, ...ART_BASE[id].names.calendar }))
@@ -49,7 +51,7 @@ export default function CalendarPage() {
   const lens = useLens()
   const [savedArt, setArt] = useState<ArtId>(() => {
     const v = read(KEYS.calendarArt)
-    return isArt(v) ? v : 'bazi'
+    return isArt(v) ? v : (mainFirst(ARTS.map((a) => a.id)) ?? 'bazi')
   })
   const choose = (a: ArtId) => {
     setArt(a)
@@ -71,8 +73,9 @@ export default function CalendarPage() {
   // to see. Page state only, like the month shown.
   const [own] = useTradition()
   const [picked, setCulture] = useState<CultureId | null>(null)
+  const main = useMain()
   const cultures = useMemo(() => dateCultures(lens.lens), [lens.lens]) // the same list until it changes: the month is worked out from it
-  const culture = picked && cultures.includes(picked) ? picked : startCulture(lens.lens, own, lang)
+  const culture = picked && cultures.includes(picked) ? picked : isNew() && cultures.includes(main.culture) ? main.culture : startCulture(lens.lens, own, lang)
   const hidden = loadToday().hidden
   // The month grid's dots: one art, or every chosen art combined. The art calendars' split
   // corners: every chosen art, as before.
@@ -98,7 +101,7 @@ export default function CalendarPage() {
     return (
       <>
         {switcher}
-        <PlainMonth head={heads.head} culture={culture} cultures={cultures} setCulture={setCulture} dotArts={headArts} />
+        <PlainMonth head={heads.head} purpose={PURPOSES.find((p) => p.id === loadToday().purpose) ?? PURPOSES[0]} culture={culture} cultures={cultures} setCulture={setCulture} dotArts={headArts} />
       </>
     )
   if (!Calendar || noneHas(lens.arts, 'calendar'))

@@ -24,15 +24,25 @@ import type { TabProps } from '../../sections/types.ts'
 import DateOnlyNote from '../../people/DateOnlyNote.tsx'
 import { VowsDue } from '../chants/VowsDue.tsx'
 import { useLayout } from '../../app/layout.ts'
+import { isNew } from '../../proto/proto.ts'
+import { mainFirst } from '../../proto/main.ts'
+import { lazyPage } from '../../core/ui/lazyPage.ts'
 
 // The festivals load after the answer is on screen: their texts and dates are a lot to work out.
 const HolyDays = lazy(() => import('./HolyDays.tsx'))
+
+const OneToday = lazyPage(() => import('../../proto/day/OneToday.tsx'))
 
 const never = () => () => {}
 
 export { DayReading }
 
+/** The prototype has one page for today, at #home and at #today (src/proto/day/OneToday.tsx); this page is its second tab. */
 export default function TodayPage({ go }: Partial<TabProps>) {
+  return isNew() && go ? <OneToday go={go} start="hours" /> : <TodayWhole go={go} />
+}
+
+export function TodayWhole({ go }: Partial<TabProps>) {
   const wide = useLayout() === 'computer'
   // Not when the page is drawn to a string (tests): nothing can load there.
   const drawn = useSyncExternalStore(never, () => true, () => false)
@@ -58,7 +68,7 @@ export default function TodayPage({ go }: Partial<TabProps>) {
       <div className="today-page">
         <h2>{w.week}</h2>
         {tabs}
-        <WeekView from={now.iso} ask={{ saved, who, lens, own, lang, art: (names) => artShown(names, lens.arts, lang) }} onOpen={setOpened} />
+        <WeekView from={now.iso} ask={{ saved, who, lens, own, lang, art: (names) => mainFirst(names) ?? artShown(names, lens.arts, lang) }} onOpen={setOpened} />
       </div>
     )
   return (

@@ -15,7 +15,7 @@ import DateOnlyNote from '../../people/DateOnlyNote.tsx'
 import { usePerson } from '../../people/usePerson.ts'
 import type { TabProps } from '../../sections/types.ts'
 import { BIRTH_WORDS } from '../birth/words.ts'
-import { filterYear, yearAheadInSteps, yearArts, yearOnly } from '../../yearahead/yearAhead.ts'
+import { filterYear, yearAheadInSteps, yearArts, yearOnly, type YearAhead } from '../../yearahead/yearAhead.ts'
 import { repeats } from '../../yearahead/repeats.ts'
 import { AdjustRow } from '../../shared/answer/AdjustRow.tsx'
 import { ArtFilter } from '../../shared/answer/ArtFilter.tsx'
@@ -30,15 +30,21 @@ import { TraditionPicker } from '../../shared/agree/AgreeBlock.tsx'
 import { Loading } from '../../shared/Loading.tsx'
 import { useInSteps } from '../../shared/useInSteps.ts'
 import { useTradition } from '../../shared/tradition.ts'
-import { MonthCard, Said, ToneKey } from './MonthCard.tsx'
+import { MarkMeanings, MonthCard, Said, ToneKey } from './MonthCard.tsx'
 import PrintYear from './PrintYear.tsx'
-import { YearCard } from './YearCard.tsx'
+import { EachArt, YearCard } from './YearCard.tsx'
 import { ArtYearFold } from './ArtYears.tsx'
 import { SmallArtsBeside } from '../small/SmallArts.tsx'
 import type { ChartResult } from '../../chart/engine/chart.ts'
 import { monthYear, shortDate } from '../../i18n/dates.ts'
 import { yearsFor } from '../../i18n/yearText.ts'
 import { AskAi } from '../../shared/askai/AskAi.tsx'
+import { mainFirst, useMain } from '../../proto/main.ts'
+import { Others } from '../../proto/Others.tsx'
+import { isNew } from '../../proto/proto.ts'
+import { FurtherAhead } from '../../proto/read/FurtherAhead.tsx'
+import { NoMonthsYet } from '../../proto/read/NoMonthsYet.tsx'
+import { READ_WORDS } from '../../proto/read/words.ts'
 
 /** Arts switched off with the filter, kept between visits. */
 function loadHidden(): ArtId[] {
@@ -48,6 +54,9 @@ function loadHidden(): ArtId[] {
 function saveHidden(hidden: ArtId[]) {
   writeJson(KEYS.yearAhead, { hidden }) // storage full or blocked: skipped
 }
+/** Whose year stands on top in the new version: the main tradition's art, else the first one with months. */
+const leadOf = (ya: YearAhead, arts: readonly ArtId[], main: ArtId | null): ArtId | null => (main && (yearOnly(main) || ya.months.some((m) => m.arts.some((a) => a.art === main))) ? main : (arts.find((a) => ya.months.some((m) => m.arts.some((x) => x.art === a))) ?? null))
+
 /** This month, and the twelve after it, as start choices. */
 function startChoices(lang: Lang, now = new Date()) {
   return Array.from({ length: 13 }, (_, k) => {
@@ -96,7 +105,7 @@ function ClashYearLink({ go }: { go?: (tab: string) => void }) {
 /** The small arts of the year (ROADMAP J45, J98), such as 토정비결 with Korea in the choice of what to see; already open when Korea is all of it. */
 function SmallArtsOfTheYear({ chart }: { chart: ChartResult }) {
   const { lens } = useLens()
-  return <SmallArtsBeside question="year" cultures={lensCultures(lens)} everything={isWide(lens)} me={{ birth: chart.input.date, chart }} prefix="ya" openAlone />
+  return <SmallArtsBeside question="year" cultures={lensCultures(lens)} everything={isWide(lens)} me={{ birth: chart.input.date, chart }} prefix="ya" openAlone={!isNew()} />
 }
 
 export default function YearAheadPage({ go }: Partial<TabProps>) {
@@ -110,6 +119,7 @@ export default function YearAheadPage({ go }: Partial<TabProps>) {
   const person = who?.views ?? null
   const [own] = useTradition()
   const lens = useLens()
+  const { name: mainName } = useMain()
   const chosen = lens.arts
   // About half a second of sums on a computer, so in steps, and only when the person, the start month, the arts or the tradition changes.
   const work = useMemo(
@@ -162,7 +172,10 @@ export default function YearAheadPage({ go }: Partial<TabProps>) {
 
   if (printing && ya) return <PrintYear who={who} ya={ya} lang={lang} onBack={() => setPrinting(false)} />
 
-  const artYears = ya && <ArtYearFold ya={ya} alone={lensCultures(lens.lens).length === 1} thai={shownArts.includes('thai')} lang={lang} />
+  // The new version (prototype): the main tradition's year first, as when it is all that is chosen, the others in one row.
+  const lead = isNew() && ya && !one ? leadOf(ya, shownArts, mainFirst(shownArts)) : null
+  const leadYear = ya && lead ? filterYear(ya, shownArts.filter((a) => a !== lead)) : null
+  const artYears = ya && <ArtYearFold ya={ya} alone={lensCultures(lens.lens).length === 1 && (!isNew() || shownArts.every(yearOnly))} thai={shownArts.includes('thai')} lang={lang} />
   const shown = Object.entries(w.art).filter(([id]) => lens.has(id as ArtId)).filter(([id]) => id !== 'ziwei' || (person.timeKnown && person.ziwei))
   return (
     <div className="calendar year-ahead" data-ask>
@@ -206,13 +219,30 @@ export default function YearAheadPage({ go }: Partial<TabProps>) {
         <>
           {noneHas(lens.arts, 'yearAhead') ? <NoSlot arts={lens.arts} slot="yearAhead" lang={lang} /> : shownCount === 0 && silent.length === 0 && <p className="card small">{t.noArtIsChosen}</p>}
 
-          {!one && shownCount > 1 && <EachOnItsOwn lang={lang} />}
+          {isNew() && !hasMonths && silent.length > 0 && !person.timeKnown && <NoMonthsYet name={personLabel(who.person, who.index, lang)} />}
+          {leadYear && lead && !mainFirst(shownArts) && <p className="card small">{pick(READ_WORDS, lang).yearInstead(mainName, artName(lead))}</p>}
+          {!one && !lead && shownCount > 1 && <EachOnItsOwn lang={lang} />}
           {/* An art that names the year whole and marks no month: its card is the answer, so it comes first. */}
           {shownCount > 0 && shownArts.every(yearOnly) && artYears}
-          {shownCount > 0 && <YearCard ya={ya} one={one} arts={shownArts} lang={lang} onPrint={() => setPrinting(true)} />}
-          {!shownArts.every(yearOnly) && artYears}
-          <SmallArtsOfTheYear chart={who.chart} />
-          <ClashYearLink go={go} />
+          {shownCount > 0 && !lead && <YearCard ya={ya} one={one} arts={shownArts} lang={lang} onPrint={() => setPrinting(true)} />}
+          {leadYear && lead && (
+            <>
+              <YearCard ya={leadYear} one arts={[lead]} lang={lang} title={mainFirst([lead]) ? pick(READ_WORDS, lang).yearLead(mainName) : pick(READ_WORDS, lang).yearOf(artName(lead))} onPrint={() => setPrinting(true)} />
+              <Others about="year" says={shownArts.map((art) => ({ art, name: artName(art), stand: null }))}>
+                <EachOnItsOwn lang={lang} />
+                <div className="card ya-year">
+                  <EachArt ya={ya} arts={[lead, ...shownArts.filter((a) => a !== lead)]} lead={lead} lang={lang} />
+                </div>
+              </Others>
+            </>
+          )}
+          {!isNew() && (
+            <>
+              {!shownArts.every(yearOnly) && artYears}
+              <SmallArtsOfTheYear chart={who.chart} />
+              <ClashYearLink go={go} />
+            </>
+          )}
 
           {silent.length > 0 && !hasMonths && <Silent arts={silent} timeKnown={person.timeKnown} lang={lang} />}
 
@@ -222,9 +252,24 @@ export default function YearAheadPage({ go }: Partial<TabProps>) {
               <p className="small muted ya-tap" data-no-ask>{t.tapMonth}</p>
               <div className="ya-months" data-ask-in={t.yearAhead}>
                 {ya.months.map((m, k) => (
-                  <MonthCard key={m.label} m={m} months={ya.months} lang={lang} one={one} runs={runs[k]} />
+                  <MonthCard key={m.label} m={m} months={ya.months} lang={lang} one={one} runs={runs[k]} lead={lead} />
                 ))}
               </div>
+              {isNew() && (
+                <details className="small proto-how ya-key">
+                  <summary>{t.howToReadMarks}</summary>
+                  <p>{pick(READ_WORDS, lang).markHow}</p>
+                  {one && shownCount > 1 && <p>{pick(READ_WORDS, lang).markHowTogether}</p>}
+                  <MarkMeanings />
+                </details>
+              )}
+            </>
+          )}
+          {isNew() && (
+            <>
+              {!shownArts.every(yearOnly) && artYears}
+              <SmallArtsOfTheYear chart={who.chart} />
+              <FurtherAhead clash={go && pick(BIRTH_WORDS, lang).fromYearAhead} />
             </>
           )}
           {silent.length > 0 && hasMonths && <Silent arts={silent} timeKnown={person.timeKnown} lang={lang} />}
@@ -246,7 +291,7 @@ export default function YearAheadPage({ go }: Partial<TabProps>) {
               <AskAi title={t.datesToNote} />
             </details>
           )}
-          {one && hasMonths && <ToneKey />}
+          {one && hasMonths && !isNew() && <ToneKey />}
 
           <details className="small muted ya-how">
             <summary>{t.howEachArtReads}</summary>

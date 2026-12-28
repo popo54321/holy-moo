@@ -15,11 +15,14 @@ import { AskAi } from '../../shared/askai/AskAi.tsx'
 import { useLens } from '../../shared/lens/lens.ts'
 import { useTradition } from '../../shared/tradition.ts'
 import { useInSteps } from '../../shared/useInSteps.ts'
-import { artsWithBars, glanceInSteps, LEAST, rowsOfArt, rowsTogether, type GlanceMark, type GlanceRow } from '../../systems/glance.ts'
+import { artsWithBars, GLANCE, glanceInSteps, LEAST, rowsOfArt, rowsTogether, type GlanceMark, type GlanceRow } from '../../systems/glance.ts'
 import { SUBJECT_WORDS } from '../../systems/subjectWords.ts'
 import type { SubjectId } from '../../systems/subjects.types.ts'
 import { systemText } from '../../systems/systems.ts'
 import { READINGS_PAGE_WORDS as W } from './words.ts'
+import { mainFirst } from '../../proto/main.ts'
+import { isNew } from '../../proto/proto.ts'
+import { READ_WORDS } from '../../proto/read/words.ts'
 import './glance.css'
 
 const ICON: Record<SubjectId, string> = { love: '❤️', money: '💰', work: '💼', health: '🌿', family: '🏠' }
@@ -65,19 +68,23 @@ export function LifeGlance({ chart, arts: given, name, personId, onSubject }: Pr
   const withBars = artsWithBars(marked, given)
   // One answer when the arts are combined, as in the readings by subject; otherwise an art at a time.
   const together = lens.combined && given.length > 1
-  const art = picked && withBars.includes(picked) ? picked : (withBars.find((a) => ART_BASE[a].tradition === own) ?? withBars[0])
+  const art = picked && withBars.includes(picked) ? picked : (mainFirst(withBars) ?? withBars.find((a) => ART_BASE[a].tradition === own) ?? withBars[0])
   const rows = together ? rowsTogether(marked, own) : art ? rowsOfArt(marked, art) : []
   if (rows.length < LEAST) return null
   const wordOf = (m: GlanceMark) => (m === 'split' ? pick(AGREE_WORDS, lang).verdict.split : s.ease[m])
 
+  const chips = !together && withBars.length > 1 && (
+    <div className="adjust-options glance-arts" role="group" aria-label={w.pick}>
+      <Chips options={withBars.map((id) => ({ id, label: systemText(id, lang).name }))} value={art} onChange={setPicked} />
+    </div>
+  )
+  // The parts of life this art gives no mark to, said in the new version (prototype).
+  const bare = isNew() && !together ? GLANCE.filter((x) => !rows.some((r) => r.subject === x)).map((x) => (lang === 'th' ? s.name[x] : s.name[x].toLowerCase())) : []
+
   return (
     <section className="card life-glance" data-ask>
       <h3>{w.title}</h3>
-      {!together && withBars.length > 1 && (
-        <div className="adjust-options glance-arts" role="group" aria-label={w.pick}>
-          <Chips options={withBars.map((id) => ({ id, label: systemText(id, lang).name }))} value={art} onChange={setPicked} />
-        </div>
-      )}
+      {!isNew() && chips}
       <p className="small muted glance-who">
         <b>{together ? w.together : systemText(art, lang).name}</b> · {w.tap}
       </p>
@@ -100,6 +107,13 @@ export function LifeGlance({ chart, arts: given, name, personId, onSubject }: Pr
       <p>
         <b>{w.inShort}</b> {inShort(rows, lang)}
       </p>
+      {bare.length > 0 && <p className="small muted">{pick(READ_WORDS, lang).noBar(lang === 'th' ? thaiList(bare) : andList(bare), systemText(art, lang).name)}</p>}
+      {isNew() && chips && (
+        <details className="proto-how">
+          <summary>{pick(READ_WORDS, lang).otherBars}</summary>
+          {chips}
+        </details>
+      )}
       <AskAi title={w.title} />
     </section>
   )

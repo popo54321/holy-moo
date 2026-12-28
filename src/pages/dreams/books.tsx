@@ -10,6 +10,8 @@ import { DREAM_CHOICES } from '../../sections/dreams/choices/index.ts'
 import { BAD_DREAM_CUSTOMS } from '../../sections/dreams/after.ts'
 import type { Dream } from '../../sections/dreams/types.ts'
 import { Part } from '../shelf/Shelf.tsx'
+import { mainCulture } from '../../proto/main.ts'
+import { isNew } from '../../proto/proto.ts'
 import { FIRST_SIX, ORIGINS, REGIONS, originRank, originsIn, shownWith, type OriginId } from '../../systems/regions.ts'
 
 /** The three main books, which each dream has a field for, then the first three of the others. */
@@ -32,7 +34,7 @@ export interface DreamBook {
 /**
  * The books of the cultures chosen in the header come first; the others fold away
  * under "What other traditions say" (ROADMAP J16), `shared` first, and the rest of the world's by region and `after` last.
- * With no book from the choice, all show.
+ * With no book from the choice, all show. In the prototype's new version the main tradition's book stands open and the rest fold.
  */
 export function sortBooks(books: DreamBook[], lang: Lang, shared?: ReactNode, after?: ReactNode): ReactNode {
   const wide = isWide(getLensState().lens)
@@ -42,6 +44,9 @@ export function sortBooks(books: DreamBook[], lang: Lang, shared?: ReactNode, af
   let mine = own.length ? own : books.filter((b) => shownWith({ origins: [b.id] }).some((o) => shownOrigins().includes(o)))
   // With everything chosen, or no book from the choice, the first six stand open and the rest of the world folds (J100).
   if (wide || !mine.length) mine = books.filter((b) => FIRST_SIX.includes(b.id) || own.includes(b))
+  const main = isNew() ? books.filter((b) => b.id === mainCulture()) : []
+  if (main.length) mine = main
+  if (isNew() && mine.length === books.length) return <>{show(books)}{shared}{after}</>
   if (!mine.length || mine.length === books.length) return after ? <>{show(books)}{after}</> : show(books)
   const rest = books.filter((b) => !mine.includes(b))
   const lines = rest.filter((b) => b.line).sort((a, b) => originRank(a.id) - originRank(b.id))

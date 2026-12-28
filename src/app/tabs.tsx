@@ -6,6 +6,8 @@ import { tr, useLang } from '../i18n/lang.ts'
 import { SECTIONS, TAB_ORDER } from '../sections/registry.ts'
 import type { SectionModule, TabEntry, TabProps } from '../sections/types.ts'
 import { APP_WORDS as W } from './words.ts'
+import { isNew } from '../proto/proto.ts'
+import { both } from '../proto/day/words.ts'
 
 /** The shell's own tabs, which belong to no section. They wear the app's own look (Holy Moo). */
 export const SHELL_TABS: readonly TabEntry[] = [
@@ -61,8 +63,13 @@ export function buildTabs(sections: readonly SectionModule[] = SECTIONS): TabEnt
 
 export const TABS: readonly TabEntry[] = buildTabs()
 
+/** The prototype's one more tab, and the tabs of the version on screen. */
+const ASK: TabEntry = { id: 'ask', label: both('askLabel'), note: both('askNote'), icon: '🙋', Page: lazyPage(() => import('../proto/ask/AskPage.tsx')) }
+const NEW_TABS: readonly TabEntry[] = [...TABS, ASK]
+export const tabsNow = (): readonly TabEntry[] => (isNew() ? NEW_TABS : TABS)
+
 /** The tab an address opens: a tab's own id or one of its old aliases, else the home page (so the old #fortune and #iching, from the fortune telling that was removed, and #herbs, from the herbs and remedies that were scrapped, open the home page). */
-export function tabOf(hash: string, tabs: readonly TabEntry[] = TABS): TabEntry {
+export function tabOf(hash: string, tabs: readonly TabEntry[] = tabsNow()): TabEntry {
   const h = hash.replace(/^#/, '')
   return tabs.find((t) => t.id === h) ?? tabs.find((t) => t.aliases?.includes(h)) ?? tabs.find((t) => t.id === HOME)!
 }

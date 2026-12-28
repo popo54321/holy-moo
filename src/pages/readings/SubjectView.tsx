@@ -24,6 +24,8 @@ import { themeStyle } from '../../systems/themes.ts'
 import { yearAhead, type YearAhead } from '../../yearahead/yearAhead.ts'
 import { askGoodDays } from '../gooddays/handoff.ts'
 import { AskAi } from '../../shared/askai/AskAi.tsx'
+import { READ_WORDS } from '../../proto/read/words.ts'
+import { OtherSubject } from '../../proto/read/OtherSubject.tsx'
 import './subjects.css'
 
 interface SubjectViewProps {
@@ -36,9 +38,14 @@ interface SubjectViewProps {
   start?: SubjectId
   /** Back to the readings art by art. */
   onArts: () => void
+  /** Prototype: this art answers first, and the others wait in a closed row under it. The page has its own buttons for the subjects. */
+  lead?: ArtId | null
+  /** Prototype: the main tradition's name, and whether the others stay open. */
+  mainName?: string
+  keepOpen?: boolean
 }
 
-export default function SubjectView({ chart, person, arts: given, name, personId, start = 'love', onArts }: SubjectViewProps) {
+export default function SubjectView({ chart, person, arts: given, name, personId, start = 'love', onArts, lead, mainName = '', keepOpen }: SubjectViewProps) {
   const artKey = given.join(',')
   const arts = useMemo(() => artKey.split(',') as ArtId[], [artKey])
   const [lang] = useLang()
@@ -49,10 +56,13 @@ export default function SubjectView({ chart, person, arts: given, name, personId
   const [own] = useTradition()
   const { birth = name, current, thai, y } = useNameEntry(personId)
   const read = useMemo(() => subjectReader(chart, { today, personId, names: { birth, current, thai, y } }, lang), [chart, today, personId, birth, current, thai, y, lang])
-  const said = useMemo(() => read(subject, arts), [read, subject, arts])
+  const every = useMemo(() => read(subject, arts), [read, subject, arts])
+  // The main tradition alone, as when it is all that is chosen, unless the arts are combined.
+  const solo = !!lead && !lens.combined && arts.length > 1
+  const said = useMemo(() => (solo && lead ? read(subject, [lead]) : every), [solo, lead, read, subject, every])
   // One answer when the arts are combined, or when there is only one to ask.
   const alone = said.arts.length === 1
-  const one = lens.combined || lens.arts.length === 1 || alone
+  const one = solo || lens.combined || lens.arts.length === 1 || alone
   const ya = useMonths(person, arts, lang, own)
   const head = said.arts.length ? subjectHead(combineSubject(said.arts, own)) : null
   const names = (ids: ArtId[]) => {
@@ -79,11 +89,11 @@ export default function SubjectView({ chart, person, arts: given, name, personId
           )}
         </>
       )}
-      {said.arts.length === 0 && !said.also && <p>{w.page.nothing}</p>}
+      {said.arts.length === 0 && !said.also && <p>{solo ? pick(READ_WORDS, lang).subjectNone(mainName) : w.page.nothing}</p>}
       {one && said.arts.length > 0 && (
         <>
           <h3>{w.page.when}</h3>
-          {ya ? <Months months={subjectMonths(ya, subject)} w={w} empty /> : <p className="muted">{w.page.working}</p>}
+          {ya ? <Months months={subjectMonths(ya, subject, solo ? lead! : undefined)} w={w} empty /> : <p className="muted">{w.page.working}</p>}
         </>
       )}
       <p className="subject-links" data-no-ask>
@@ -101,9 +111,11 @@ export default function SubjectView({ chart, person, arts: given, name, personId
 
   return (
     <div className="subject-view" data-ask data-ask-in={w.name[subject]}>
-      <div className="adjust-options subject-chips" role="group" aria-label={w.page.pick}>
-        <Chips options={SUBJECTS.map((id) => ({ id, label: w.name[id] }))} value={subject} onChange={setSubject} />
-      </div>
+      {lead === undefined && (
+        <div className="adjust-options subject-chips" role="group" aria-label={w.page.pick}>
+          <Chips options={SUBJECTS.map((id) => ({ id, label: w.name[id] }))} value={subject} onChange={setSubject} />
+        </div>
+      )}
 
       {!one && <EachOnItsOwn lang={lang} />}
 
@@ -132,11 +144,51 @@ export default function SubjectView({ chart, person, arts: given, name, personId
       {!one && answer}
       {needTime.length > 0 && <p className="small muted">{w.page.needsTime(names(needTime), needTime.length === 1)}</p>}
       {none.length > 0 && <p className="small muted">{w.page.silent(names(none), none.length === 1)}</p>}
+      {lead !== undefined && [...said.arts, ...every.arts].some((a) => a.ease) && (
+        <details className="small muted proto-how">
+          <summary>{pick(READ_WORDS, lang).easeHowTitle}</summary>
+          <p>{pick(READ_WORDS, lang).easeHow}</p>
+        </details>
+      )}
       {said.arts.length > 1 && <AskAi title={`${w.name[subject]}: ${w.page.each}`} />}
+      {solo && lead && (
+        <OtherSubject all={every} lead={lead} mainName={mainName} open={!!keepOpen || !said.arts.length}>
+          <EachOnItsOwn lang={lang} />
+          {every.meet.length > 0 && (
+            <Fold title={w.page.meet}>
+              <ul className="card subject-meet">
+                {every.meet.map((m) => (
+                  <li key={m.text}>{m.text}</li>
+                ))}
+              </ul>
+            </Fold>
+          )}
+          {every.arts.filter((a) => a.art !== lead).map((a) => (
+            <ArtCard key={`${subject}-${a.art}`} said={a} w={w} also={every.also?.[a.art]} months={ya ? subjectMonths(ya, subject, a.art) : null} />
+          ))}
+          {every.silent.map(({ art }) => {
+            const lines = art === lead ? null : every.also?.[art]
+            return lines && <AlsoCard key={`${subject}-${art}-also`} art={art} lines={lines} />
+          })}
+          <SilentLines silent={every.silent.filter((s) => s.art !== lead && !(!s.needsTime && every.also?.[s.art]))} names={names} w={w} />
+        </OtherSubject>
+      )}
       <button type="button" className="btn secondary subject-full" onClick={onArts}>
         {w.page.fullReadings}
       </button>
     </div>
+  )
+}
+
+/** The arts with nothing to say, and why. */
+function SilentLines({ silent, names, w }: { silent: { art: ArtId; needsTime: boolean }[]; names: (ids: ArtId[]) => string; w: SubjectWords }) {
+  const time = silent.filter((s) => s.needsTime).map((s) => s.art)
+  const none = silent.filter((s) => !s.needsTime).map((s) => s.art)
+  return (
+    <>
+      {time.length > 0 && <p className="small muted">{w.page.needsTime(names(time), time.length === 1)}</p>}
+      {none.length > 0 && <p className="small muted">{w.page.silent(names(none), none.length === 1)}</p>}
+    </>
   )
 }
 

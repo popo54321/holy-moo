@@ -32,6 +32,9 @@ import { CUSTOM_WORDS } from './customWords.ts'
 import { shownOrigins, useLens } from '../../shared/lens/lens.ts'
 import { thaiBirth } from './lady.ts'
 import { AskAi } from '../../shared/askai/AskAi.tsx'
+import { isNew } from '../../proto/proto.ts'
+import { PageTabs } from '../../proto/PageTabs.tsx'
+import { READ_WORDS } from '../../proto/read/words.ts'
 import './birth.css'
 
 /** For a birth near the turn of the year: which other animal another way of counting gives, and its chedi. */
@@ -124,34 +127,9 @@ export default function BirthdayPage({ go }: TabProps) {
   const chedi = animal && BIRTH_CHEDIS[animal]
   const place = chedi && placeById(chedi.place)
 
-  return (
-    <div className="shelf-page birth-page" data-ask data-ask-in={`${w.title} · ${summary}`}>
-      {intro}
-      <AdjustRow className="shelf-adjust" title={words.adjust} summary={summary}>
-        {person && (
-          <button
-            type="button"
-            className={`person-chip${pickedDay || pickedAnimal ? '' : ' active'}`}
-            aria-pressed={!pickedDay && !pickedAnimal}
-            onClick={() => {
-              setPickedDay(null)
-              setPickedAnimal(null)
-            }}
-          >
-            {words.mine(person.name)}
-          </button>
-        )}
-        <div className="adjust-choices">
-          <span className="small muted">{w.dayPick}</span>
-          {dayButtons}
-        </div>
-        <div className="adjust-choices">
-          <span className="small muted">{words.animalPick}</span>
-          <AnimalButtons value={pickedAnimal} onPick={setPickedAnimal} />
-        </div>
-      </AdjustRow>
-
-      {elsewhereFirst && elsewhere}
+  // The page's parts, one after the other as today, or in tabs in the new version (prototype).
+  const theDay = (
+    <>
       <section className="card birth-answer" style={{ borderColor: d.colour.hex }} data-ask>
         <p className="birth-lead">{w.born(t(d.name))}</p>
         <h3>{t(d.image)}</h3>
@@ -212,7 +190,10 @@ export default function BirthdayPage({ go }: TabProps) {
           </button>
         </div>
       </Part>
-
+    </>
+  )
+  const theYear = (
+    <>
       {animal && chedi && place ? (
         <Part title={w.chediTitle(words.animalYear(animalName(animal, lang)))} ask={person && !pickedAnimal ? 'person' : 'nobody'}>
           <PlaceButton id={chedi.place} go={go} hint={w.openPlace} />
@@ -227,8 +208,12 @@ export default function BirthdayPage({ go }: TabProps) {
       )}
       <LadyOfBirth birth={mineDay ? thaiBirth(person!.views, person!.birth) : null} />
       <YearBuddha birth={person?.birth ?? null} picked={pickedAnimal} />
+    </>
+  )
+  const ranking = (
       <BirthdayRanking chart={person && !pickedDay && !pickedAnimal ? person.views.chart : null} />
-      {!elsewhereFirst && elsewhere}
+  )
+  const allChedis = (
       <Fold title={w.allChedis}>
         <div className="birth-places">
           {BRANCHES.map((b) => (
@@ -236,6 +221,71 @@ export default function BirthdayPage({ go }: TabProps) {
           ))}
         </div>
       </Fold>
+  )
+  const rw = pick(READ_WORDS, lang)
+  const tabs = [
+    { id: 'day', label: rw.bday.day, body: () => theDay },
+    {
+      id: 'year',
+      label: rw.bday.year,
+      body: () => (
+        <>
+          {theYear}
+          {allChedis}
+        </>
+      ),
+    },
+    {
+      id: 'world',
+      label: rw.bday.world,
+      body: () => (
+        <>
+          {elsewhere}
+          {ranking}
+        </>
+      ),
+    },
+  ]
+
+  return (
+    <div className="shelf-page birth-page" data-ask data-ask-in={`${w.title} · ${summary}`}>
+      {intro}
+      <AdjustRow className="shelf-adjust" title={words.adjust} summary={summary}>
+        {person && (
+          <button
+            type="button"
+            className={`person-chip${pickedDay || pickedAnimal ? '' : ' active'}`}
+            aria-pressed={!pickedDay && !pickedAnimal}
+            onClick={() => {
+              setPickedDay(null)
+              setPickedAnimal(null)
+            }}
+          >
+            {words.mine(person.name)}
+          </button>
+        )}
+        <div className="adjust-choices">
+          <span className="small muted">{w.dayPick}</span>
+          {dayButtons}
+        </div>
+        <div className="adjust-choices">
+          <span className="small muted">{words.animalPick}</span>
+          <AnimalButtons value={pickedAnimal} onPick={setPickedAnimal} />
+        </div>
+      </AdjustRow>
+
+      {isNew() ? (
+        <PageTabs page="birthday" label={rw.bdayTabs} tabs={elsewhereFirst ? [tabs[2], tabs[0], tabs[1]] : tabs} />
+      ) : (
+        <>
+          {elsewhereFirst && elsewhere}
+          {theDay}
+          {theYear}
+          {ranking}
+          {!elsewhereFirst && elsewhere}
+          {allChedis}
+        </>
+      )}
 
       <p>
         <button type="button" className="btn secondary" onClick={() => go('chong')}>

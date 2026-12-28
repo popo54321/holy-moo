@@ -4,10 +4,17 @@ import { getLensState, lensArts, setLens, withArt } from '../../shared/lens/lens
 import { groupOfArt } from '../../systems/groups.ts'
 import { askReading } from '../readings/handoff.ts'
 import { askGoodDays } from '../gooddays/handoff.ts'
+import { isNew } from '../../proto/proto.ts'
+import { askTab } from '../../proto/tabMemory.ts'
 import { todayIso } from '../../core/time/index.ts'
 
-/** Opens Readings with the house chart open. Readings shows only what is in "What to see", so feng shui joins it first. */
+/** In the prototype's new version the homes list stands on the Lucky home page itself, so that is where this goes.
+ * Opens Readings with the house chart open. Readings shows only what is in "What to see", so feng shui joins it first. */
 export function openHouseChart(go: (tab: string) => void): void {
+  if (isNew()) {
+    askTab('house', 'homes')
+    return go('house')
+  }
   const { lens } = getLensState()
   if (!lensArts(lens).includes('flyingstars')) setLens(withArt(lens, 'flyingstars'))
   askReading({ culture: groupOfArt('flyingstars'), art: 'flyingstars' })

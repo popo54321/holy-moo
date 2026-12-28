@@ -11,18 +11,48 @@ import { AGREE_WORDS } from '../../core/agree/index.ts'
 import { AgreeRows } from '../../shared/agree/AgreeBlock.tsx'
 import { matchRows } from '../../shared/agree/rows.ts'
 import { AskAi } from '../../shared/askai/AskAi.tsx'
+import { isNew } from '../../proto/proto.ts'
+import { READ_WORDS } from '../../proto/read/words.ts'
 
 /** The answer card: the overall verdict (when there is one answer), each art's score and the first thing to do. */
 export function AnswerCard({ m, v, a, b, lang, summary, people }: { m: Match; v: Advice; a: string; b: string; lang: Lang; /** The answer in a sentence or two; null when each art answers on its own. */ summary: string | null; people: readonly Person[] }) {
   const ui = pick(W, lang)
   const aw = ADVICE_WORDS[lang]
   const first = v.watch[0]
+  // The new version (prototype) gives the advice before the scores, and says why the word and the average differ.
+  const fresh = isNew()
+  const scale = m.score >= 60 ? 'good' : m.score <= 40 ? 'hard' : 'mixed'
+  const advice = first && (
+    <p className="small mt-first">
+      <b>
+        {aw.watch}: {first.title}
+      </b> <span className="muted">({first.arts.join(', ')})</span>
+      <span className="mt-tip">
+        <b>{aw.whatToDo}</b> {first.tip}
+      </span>
+    </p>
+  )
   return (
     <div className={`card mt-summary${summary ? ` mt-${m.tone}` : ''}`}>
       <h3>
         {ui.and(a, b)} {summary && countedArts(m).some((x) => !x.noMark) && <span className={`mt-tone ${m.tone}`}>{tr(MATCH_TONE_WORD[m.tone], lang)}</span>}
       </h3>
       {summary && <p>{summary}</p>}
+      {fresh && summary && countedArts(m).length > 1 && m.tone !== scale && <p className="small muted">{pick(READ_WORDS, lang).whyWord}</p>}
+      {fresh && v.works.length > 0 && (
+        <>
+          <p className="mt-sub">{aw.works}</p>
+          <ul className="small">
+            {v.works.map((p) => (
+              <li key={p.art}>
+                {p.plain ?? p.text} <span className="muted">({p.art})</span>
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
+      {fresh && advice}
+      {fresh && <p className="mt-sub">{ui.scoreInEachArt}</p>}
       <div className="mt-bars" role="group" aria-label={ui.scoreInEachArt}>
         {m.arts.map((x) => (
           <div key={x.art} className="mt-bar-row" data-ask-as="line">
@@ -47,16 +77,7 @@ export function AnswerCard({ m, v, a, b, lang, summary, people }: { m: Match; v:
           <b>{x.name}:</b> {x.always!.join(' ')}
         </p>
       ))}
-      {first && (
-        <p className="small mt-first">
-          <b>
-            {aw.watch}: {first.title}
-          </b> <span className="muted">({first.arts.join(', ')})</span>
-          <span className="mt-tip">
-            <b>{aw.whatToDo}</b> {first.tip}
-          </span>
-        </p>
-      )}
+      {!fresh && advice}
       {/* The whole comparison, with each art's card. */}
       <AskAi whole="all" title={ui.compatibility} people={people} />
     </div>

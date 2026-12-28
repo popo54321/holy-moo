@@ -56,12 +56,14 @@ import { SharePicture } from '../../shared/picture/SharePicture.tsx'
 import { AdjustRow } from '../../shared/answer/AdjustRow.tsx'
 import { Fold } from '../../shared/answer/Fold.tsx'
 import { useSearch } from './useSearch.ts'
+import { isNew } from '../../proto/proto.ts'
+import NewGoodDays from '../../proto/ask/NewGoodDays.tsx'
 import { GOODDAYS_PAGE_WORDS as W } from './words.ts'
 
 export default function GoodDaysView() {
   const [lang] = useLang()
   const { arts } = useLens()
-  if (!noneHas(arts, 'goodDays')) return <GoodDays />
+  if (!noneHas(arts, 'goodDays')) return isNew() ? <NewGoodDays /> : <GoodDays />
   return (
     <div className="calendar good-days">
       <h2>{pick(W, lang).goodDayFinder}</h2>

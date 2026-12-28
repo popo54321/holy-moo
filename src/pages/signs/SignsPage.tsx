@@ -4,6 +4,7 @@
 // src/sections/signs/data.ts.
 import { useMemo, useState } from 'react'
 import { Chips } from '../../shared/answer/Chips.tsx'
+import { Fold } from '../../shared/answer/Fold.tsx'
 import { inFilter, type CultureFilter } from '../../shared/lens/lens.ts'
 import { filterLabel } from '../../shared/lens/lensLabel.ts'
 import { useCultureFilter } from '../../shared/lens/useCultureFilter.ts'
@@ -18,6 +19,11 @@ import { filterSigns, orderedReadings, readingShows, searchSigns, signTraditions
 import { Moles } from './Moles.tsx'
 import { SIGNS_WORDS } from './words.ts'
 import './signs.css'
+import { PageTabs } from '../../proto/PageTabs.tsx'
+import { isNew } from '../../proto/proto.ts'
+import { ShelfNotice } from '../../proto/shelf/ListParts.tsx'
+import { useTabs } from '../../proto/shelf/useTabs.ts'
+import { SHELF_NEW_WORDS } from '../../proto/shelf/words.ts'
 import { SIGNS_WORLD } from '../../sections/world.ts'
 import { CUSTOMS_WORDS } from '../../shared/lens/customsWords.ts'
 import { sortWorld, useWorld } from '../../shared/lens/useWorld.ts'
@@ -195,26 +201,40 @@ function UndoWays({ ways }: { ways: readonly UndoWay[] }) {
         return (
           <section key={tr} className="sign-undo-group">
             <h3>{w.traditions[tr]}</h3>
-            {own.map((u) => (
-              <article key={u.id} className="shelf-part card sign-undo">
-                <h4>{t(u.names)}</h4>
-                {u.names.local && <p className="small muted">{u.names.local.map((n) => n.text).join(' · ')}</p>}
-                <p>{t(u.what)}</p>
-                {u.how.length > 0 && (
-                  <>
-                    <p className="small">
-                      <strong>{w.howItIsDone}</strong>
-                    </p>
-                    <ul>
-                      {u.how.map((h) => (
-                        <li key={h.en}>{t(h)}</li>
-                      ))}
-                    </ul>
-                  </>
-                )}
-                <SmallSources sources={u.sources} />
-              </article>
-            ))}
+            {own.map((u) => {
+              const text = (
+                <>
+                  <p>{t(u.what)}</p>
+                  {u.how.length > 0 && (
+                    <>
+                      <p className="small">
+                        <strong>{w.howItIsDone}</strong>
+                      </p>
+                      <ul>
+                        {u.how.map((h) => (
+                          <li key={h.en}>{t(h)}</li>
+                        ))}
+                      </ul>
+                    </>
+                  )}
+                  <SmallSources sources={u.sources} />
+                </>
+              )
+              // The new version closes each way under its name.
+              if (isNew())
+                return (
+                  <Fold key={u.id} title={t(u.names)} note={u.names.local?.map((n) => n.text).join(' · ')} eager className="sign-undo">
+                    {text}
+                  </Fold>
+                )
+              return (
+                <article key={u.id} className="shelf-part card sign-undo">
+                  <h4>{t(u.names)}</h4>
+                  {u.names.local && <p className="small muted">{u.names.local.map((n) => n.text).join(' · ')}</p>}
+                  {text}
+                </article>
+              )
+            })}
           </section>
         )
       })}
@@ -226,6 +246,8 @@ export default function SignsPage() {
   const [lang] = useLang()
   const w = useWords(SIGNS_WORDS)
   const t = useBoth()
+  const nw = useWords(SHELF_NEW_WORDS).signs
+  const [tabKey, openTab] = useTabs('signs')
   const [query, setQuery] = useState('')
   const [shelf, setShelf] = useState<'signs' | 'undoWays' | 'moles'>('signs')
   const [topic, setTopic] = useState<SignTopic | null>(null)
@@ -265,6 +287,115 @@ export default function SignsPage() {
         tags={cardTags(readings, s.topic, tradition, w, pick(CUSTOMS_WORDS, lang).moreTags)}
         onOpen={() => show(s.id)}
       />
+    )
+  }
+  if (isNew()) {
+    const donts = (l: readonly Sign[]) => l.filter((s) => s.topic === 'taboos')
+    const omens = (l: readonly Sign[]) => l.filter((s) => s.topic !== 'taboos')
+    const adjust = (n: number, total: number) => (
+      <ShelfAdjust shown={n} total={Math.max(total, n)} on={[topic && `${TOPIC_ICON[topic]} ${w.topic[topic]}`, filterLabel(tradition, w.traditions, lang)].filter((x): x is string => !!x)} onClear={() => { setTopic(null); setTradition(null) }}>
+        <div className="shelf-filters">{picker}</div>
+      </ShelfAdjust>
+    )
+    const list = (l: readonly Sign[], away: readonly Sign[], foldId?: string) => (
+      <ShelfResults
+        query={query} meant={meant} outside={outside} shown={l} rest={away} peopleOf={peopleOf} folds={folds} foldId={foldId} listKey={`${topic}|${tradition}`} cards={(x, frame) => frame(x.map(card))}
+        offers={COMMON_SIGNS.flatMap((id) => SIGNS.filter((s) => s.id === id)).map((s) => ({ id: s.id, label: t(s.names) }))} onOpen={show} onReset={reset}
+      />
+    )
+    const toMoles = (
+      <button type="button" className="card sign-to-moles" onClick={() => {
+        setQuery('')
+        openTab('moles')
+      }}>
+        <strong>{w.mole.toMoles}</strong>
+        <span className="muted">{w.mole.toMolesNote}</span>
+      </button>
+    )
+    const omenTopics = SIGN_TOPICS.filter((x) => x !== 'taboos')
+    // The don'ts have a tab of their own, so there no topic narrows them.
+    const taboos = topic ? sortWorld(all, elsewhere, tradition, (l, of) => filterSigns(l, 'taboos', of), peopleOf) : { shown: donts(signs), rest: donts(rest) }
+    return (
+      <div className="shelf-page signs-page">
+        <ShelfIntro pose="lizard" cowAlt={w.cowAlt} title={w.title} notice={w.notice} noticeBelow>
+          <p>{w.intro}</p>
+        </ShelfIntro>
+        <ShelfSearch label={w.search} hint={w.searchHint} value={query} onChange={setQuery} />
+        {query.trim() ? (
+          <div className="shelf-found">
+            {/mole|ไฝ|ขี้แมลงวัน/i.test(query) && toMoles}
+            {list(signs, rest)}
+            {adjust(signs.length, SIGNS.length)}
+          </div>
+        ) : (
+          <PageTabs
+            key={tabKey}
+            page="signs"
+            label={nw.tabs}
+            tabs={[
+              {
+                id: 'signs',
+                label: nw.signs,
+                body: () => (
+                  <>
+                    <Topics
+                      id="signs-topics-title"
+                      title={w.topicsTitle}
+                      options={omenTopics.map((id) => ({ id, icon: TOPIC_ICON[id], label: w.topic[id], count: counts[id], countLabel: w.count(counts[id]) }))}
+                      value={topic}
+                      onChange={setTopic}
+                    />
+                    {topic && (
+                      <p className="sign-chosen">
+                        <strong>
+                          {TOPIC_ICON[topic]} {w.topic[topic]}
+                        </strong>{' '}
+                        <span className="muted">{w.topicNote[topic]}</span>
+                      </p>
+                    )}
+                    {adjust(omens(signs).length, omens(SIGNS).length)}
+                    {list(omens(signs), omens(rest))}
+                  </>
+                ),
+              },
+              { id: 'moles', label: nw.moles, body: () => <Moles /> },
+              {
+                id: 'undo',
+                label: nw.undo,
+                body: () => (
+                  <>
+                    <p>{w.undoIntro}</p>
+                    <ShelfAdjust shown={undo.shown.length} total={Math.max(UNDO_WAYS.length, undo.shown.length)} on={tradition ? [filterLabel(tradition, w.traditions, lang)!] : []} onClear={() => setTradition(null)}>
+                      <div className="shelf-filters">{picker}</div>
+                    </ShelfAdjust>
+                    <UndoWays ways={undo.shown} />
+                    <WorldFold id="undo" entries={undo.rest} peopleOf={(u) => [u.tradition]} folds={folds}>
+                      {(l) => <UndoWays ways={l} />}
+                    </WorldFold>
+                  </>
+                ),
+              },
+              {
+                id: 'donts',
+                label: nw.donts,
+                body: () => (
+                  <>
+                    <p className="sign-chosen">
+                      <strong>
+                        {TOPIC_ICON.taboos} {w.topic.taboos}
+                      </strong>{' '}
+                      <span className="muted">{w.topicNote.taboos}</span>
+                    </p>
+                    {adjust(taboos.shown.length, donts(SIGNS).length)}
+                    {list(taboos.shown, taboos.rest, 'donts')}
+                  </>
+                ),
+              },
+            ]}
+          />
+        )}
+        <ShelfNotice>{w.notice}</ShelfNotice>
+      </div>
     )
   }
   return (

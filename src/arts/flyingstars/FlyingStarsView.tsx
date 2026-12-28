@@ -49,6 +49,10 @@ import { pick, useLang, type Lang } from '../../i18n/lang.ts'
 import './flyingstars.css'
 import { FLYINGSTARS_VIEW_WORDS as W } from './viewWords.ts'
 import { AskAi } from '../../shared/askai/AskAi.tsx'
+import { isNew } from '../../proto/proto.ts'
+import { asRead } from '../../proto/shelf/noBalcony.ts'
+import { DirectionField } from '../../proto/shelf/DirectionField.tsx'
+import { SHELF_NEW_WORDS } from '../../proto/shelf/words.ts'
 
 const PERIODS = [1, 2, 3, 4, 5, 6, 7, 8, 9] as Star[]
 
@@ -60,15 +64,14 @@ function bedMates(people: PeopleState, me: string, lang: Lang): BedMate[] {
   })
 }
 
-export default function FlyingStarsView({ chart: base, name }: { chart: ChartResult; name?: string }) {
+/** The person's saved homes, with their beds kept right when a direction number changes. */
+function useMyHomes(kuaOf: ChartResult) {
   const [lang] = useLang()
   const people = usePeople()
   const personId = activePerson(people).id
-  const [today] = useState(() => new Date())
-  const solarYear = useMemo(() => solarYearMonth(base.utcMillis).year, [base])
-  const gender = base.input.gender
+  const solarYear = useMemo(() => solarYearMonth(kuaOf.utcMillis).year, [kuaOf])
+  const gender = kuaOf.input.gender
   const kua = useMemo(() => kuaProfile(solarYear, gender), [solarYear, gender])
-
   const others = useMemo(() => bedMates(people, personId, lang), [people, personId, lang])
   const stored = useHomes(personId)
   const homes = useMemo(() => freshBeds(stored, others), [stored, others])
@@ -76,11 +79,14 @@ export default function FlyingStarsView({ chart: base, name }: { chart: ChartRes
   useEffect(() => {
     if (JSON.stringify(homes) !== JSON.stringify(stored)) saveHomes(personId, homes)
   }, [homes, stored, personId])
-  const setHomes = (hs: Home[]) => saveHomes(personId, hs)
-  const [editing, setEditing] = useState<Home | null>(null)
-  const [openId, setOpenId] = useState<string | null>(null)
-  const open = homes.find((h) => h.id === openId) ?? homes[0]
+  return { kua, others, homes, setHomes: (hs: Home[]) => saveHomes(personId, hs) }
+}
 
+export default function FlyingStarsView({ chart: base, name }: { chart: ChartResult; name?: string }) {
+  const [lang] = useLang()
+  const [today] = useState(() => new Date())
+  const { kua, homes: saved } = useMyHomes(base)
+  const homes = useMemo(() => saved.map(asRead), [saved])
   const reading = useMemo(() => flyingStarsReading({ kua, homes, today }, lang), [kua, homes, today, lang])
   const text = useMemo(() => flyingStarsText({ kua, homes, today }, name), [kua, homes, today, name])
 
@@ -99,52 +105,65 @@ export default function FlyingStarsView({ chart: base, name }: { chart: ChartRes
           <AskAi title={pick(W).fengShuiFlyingStars} />
         </section>
 
-        <section className="card fs-homes">
-          <h3>{pick(W).yourHomes}</h3>
-          <p className="small muted">{pick(W).saveThePlacesYou}</p>
-          <div className="fs-home-tabs">
-            {homes.map((h) => (
-              <button key={h.id} className={`person-chip${open?.id === h.id ? ' active' : ''}`} onClick={() => setOpenId(h.id)}>
-                {h.name}
-              </button>
-            ))}
-            <button className="person-chip" onClick={() => setEditing({ id: newHomeId(), name: homes.length ? pick(W).office : pick(W).home, facing: 180, period: periodOfYear(solarYearMonth(today.getTime()).year) })}>
-              + {pick(W).addAHome}
-            </button>
-          </div>
-          {editing && (
-            <HomeForm
-              key={editing.id}
-              home={editing}
-              onCancel={() => setEditing(null)}
-              onSave={(h) => {
-                const exists = homes.some((x) => x.id === h.id)
-                setHomes(exists ? homes.map((x) => (x.id === h.id ? h : x)) : [...homes, h])
-                setOpenId(h.id)
-                setEditing(null)
-              }}
-            />
-          )}
-          {open && !editing && (
-            <HomeChart
-              key={open.id}
-              home={open}
-              kua={kua}
-              today={today}
-              onEdit={() => setEditing(open)}
-              others={others}
-              onHome={(h) => setHomes(homes.map((x) => (x.id === h.id ? h : x)))}
-              onDelete={() => {
-                if (!confirm(pick(W).removeConfirm(open.name))) return
-                setHomes(homes.filter((h) => h.id !== open.id))
-                setOpenId(null)
-              }}
-            />
-          )}
-        </section>
+        <HomesSection chart={base} />
       </ChartPart>
       <CopyText text={text} />
     </>
+  )
+}
+
+/** The list of homes, the form for one and the reading of the one that is open. The Lucky home page of the prototype's new version shows it too. */
+export function HomesSection({ chart: base }: { chart: ChartResult }) {
+  const [today] = useState(() => new Date())
+  const { kua, others, homes, setHomes } = useMyHomes(base)
+  const [editing, setEditing] = useState<Home | null>(null)
+  const [openId, setOpenId] = useState<string | null>(null)
+  const open = homes.find((h) => h.id === openId) ?? homes[0]
+  return (
+    <section className="card fs-homes">
+      <h3>{pick(W).yourHomes}</h3>
+      <p className="small muted">{pick(W).saveThePlacesYou}</p>
+      <div className="fs-home-tabs">
+        {homes.map((h) => (
+          <button key={h.id} className={`person-chip${open?.id === h.id ? ' active' : ''}`} onClick={() => setOpenId(h.id)}>
+            {h.name}
+          </button>
+        ))}
+        <button className="person-chip" onClick={() => setEditing({ id: newHomeId(), name: homes.length ? pick(W).office : pick(W).home, facing: 180, period: periodOfYear(solarYearMonth(today.getTime()).year) })}>
+          + {pick(W).addAHome}
+        </button>
+      </div>
+      {editing && (
+        <HomeForm
+          key={editing.id}
+          home={editing}
+          fresh={!homes.some((x) => x.id === editing.id)}
+          onCancel={() => setEditing(null)}
+          onSave={(h) => {
+            const exists = homes.some((x) => x.id === h.id)
+            setHomes(exists ? homes.map((x) => (x.id === h.id ? h : x)) : [...homes, h])
+            setOpenId(h.id)
+            setEditing(null)
+          }}
+        />
+      )}
+      {open && !editing && (
+        <HomeChart
+          key={open.id}
+          home={open}
+          kua={kua}
+          today={today}
+          onEdit={() => setEditing(open)}
+          others={others}
+          onHome={(h) => setHomes(homes.map((x) => (x.id === h.id ? h : x)))}
+          onDelete={() => {
+            if (!confirm(pick(W).removeConfirm(open.name))) return
+            setHomes(homes.filter((h) => h.id !== open.id))
+            setOpenId(null)
+          }}
+        />
+      )}
+    </section>
   )
 }
 
@@ -208,7 +227,7 @@ function KuaBody({ kua }: { kua: KuaProfile }) {
 /** Typed degrees as a bearing, or nothing when the box is empty or can't be read. */
 const degrees = (t: string) => (t.trim() !== '' && Number.isFinite(Number(t)) ? norm(Number(t)) : undefined)
 
-function HomeForm({ home, onSave, onCancel }: { home: Home; onSave: (h: Home) => void; onCancel: () => void }) {
+function HomeForm({ home, fresh, onSave, onCancel }: { home: Home; /** Not saved yet: its direction is only a start, which nobody picked. */ fresh: boolean; onSave: (h: Home) => void; onCancel: () => void }) {
   const [lang] = useLang()
   const w = pick(FLYINGSTARS_WORDS, lang)
   const pv = PLAIN_FS_VIEW[lang]
@@ -220,11 +239,18 @@ function HomeForm({ home, onSave, onCancel }: { home: Home; onSave: (h: Home) =>
   const [entranceText, setEntranceText] = useState(home.entrance === undefined ? '' : String(home.entrance))
   const pw = PLACE_WORDS[lang]
   const [doorText, setDoorText] = useState(home.door === undefined ? '' : String(home.door))
+  // The new version asks for the direction by name, and never saves one nobody picked.
+  const nw = SHELF_NEW_WORDS[lang].sides
+  const [picked, setPicked] = useState(!fresh)
+  const [short, setShort] = useState(false)
+  const byDoor = h.kind === 'condo' && !!h.shut && degrees(doorText) !== undefined
+  const doorField = <DirectionField unknown label={pw.doorLabel.replace(/ ?\([^)]*\)/, '')} help={pw.doorHelp} value={degrees(doorText)} onChange={(deg) => setDoorText(deg === undefined ? '' : String(deg))} />
   const save = () => {
+    if (isNew() && !picked && !byDoor) return setShort(true)
     const { kind, entrance: _, door: _door, shut, ...rest } = h
     const entrance = degrees(entranceText)
     const door = degrees(doorText)
-    onSave({ ...rest, name: h.name.trim() || pick(W).home, facing, ...(kind === 'condo' ? { kind, ...(entrance === undefined ? {} : { entrance }), ...(door === undefined ? {} : { door }), ...(shut ? { shut } : {}) } : {}) })
+    onSave({ ...rest, name: h.name.trim() || pick(W).home, facing: isNew() && !picked && byDoor ? door! : facing, ...(kind === 'condo' ? { kind, ...(entrance === undefined ? {} : { entrance }), ...(door === undefined ? {} : { door }), ...(shut ? { shut } : {}) } : {}) })
   }
   // A condo whose balcony stays shut shows the chart by its own door, as the page will read it.
   const front = homeFront({ ...h, facing, door: degrees(doorText) })
@@ -243,6 +269,24 @@ function HomeForm({ home, onSave, onCancel }: { home: Home; onSave: (h: Home) =>
           {pick(W).name}
           <input value={h.name} onChange={(e) => setH({ ...h, name: e.target.value })} />
         </label>
+        {isNew() && h.kind === 'condo' && h.shut && doorField}
+        {isNew() ? (
+          byDoor ? (
+            <p className="small wide">{nw.noBalcony}</p>
+          ) : (
+            <DirectionField
+              label={(h.kind === 'condo' ? rw.condoFacing : pv.facingLabel).replace(/ ?\([^)]*\)/, '')}
+              value={picked ? facing : undefined}
+              missing={short ? nw.first : undefined}
+              onChange={(deg) => {
+                setPicked(deg !== undefined)
+                setShort(false)
+                setH({ ...h, facing: deg ?? 180 })
+              }}
+            />
+          )
+        ) : (
+          <>
         <label>
           {h.kind === 'condo' ? rw.condoFacing : pv.facingLabel}
           <NumberInput min={0} max={359.9} step={0.5} size={6} value={h.facing} onValue={(facing) => setH({ ...h, facing })} />
@@ -251,14 +295,22 @@ function HomeForm({ home, onSave, onCancel }: { home: Home; onSave: (h: Home) =>
           &nbsp;
           <input type="range" min={0} max={359.5} step={0.5} value={facing} onChange={(e) => setH({ ...h, facing: Number(e.target.value) })} aria-label={pick(W).facingDegrees} />
         </label>
-        {h.kind === 'condo' && (
+          </>
+        )}
+        {isNew() && h.kind === 'condo' && (
+          <>
+            <DirectionField unknown label={rw.entranceLabel.replace(/ ?\([^)]*\)/, '')} help={rw.entranceHelp} value={degrees(entranceText)} onChange={(deg) => setEntranceText(deg === undefined ? '' : String(deg))} />
+            {!h.shut && doorField}
+          </>
+        )}
+        {!isNew() && h.kind === 'condo' && (
           <label>
             {rw.entranceLabel}
             <input type="text" inputMode="decimal" size={6} value={entranceText} onChange={(e) => setEntranceText(e.target.value.replace(/[^\d.]/g, '').slice(0, 5))} />
             <span className="small muted">{rw.entranceHelp}</span>
           </label>
         )}
-        {h.kind === 'condo' && (
+        {!isNew() && h.kind === 'condo' && (
           <label>
             {pw.doorLabel}
             <input type="text" inputMode="decimal" size={6} value={doorText} onChange={(e) => setDoorText(e.target.value.replace(/[^\d.]/g, '').slice(0, 5))} />
@@ -294,7 +346,7 @@ function HomeForm({ home, onSave, onCancel }: { home: Home; onSave: (h: Home) =>
           </select>
         </label>
       </div>
-      <div className="fs-form-body">
+      {(!isNew() || picked || byDoor) && <div className="fs-form-body">
         <MountainRing facing={front} />
         <div className="small">
           <p>
@@ -320,7 +372,7 @@ function HomeForm({ home, onSave, onCancel }: { home: Home; onSave: (h: Home) =>
           <p className="muted">{pv.measure}</p>
           {h.kind === 'condo' && <p className="muted">{pw.condoMeasure}</p>}
         </div>
-      </div>
+      </div>}
       <div className="fs-form-buttons">
         <button className="btn" onClick={save}>{pick(W).save}</button>{' '}
         <button className="btn secondary" onClick={onCancel}>{pick(W).cancel}</button>
