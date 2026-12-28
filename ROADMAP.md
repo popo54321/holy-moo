@@ -16,12 +16,13 @@ Po has given full authority to decide details and to merge, and wants a short re
 
 ## Job board
 
-Nothing is open: jobs J1 to J125 are done. A new job gets a line here.
+One job waits for Po. Jobs J1 to J125 are done. A new job gets a line here.
 
 | Job | What | Where it is described | About | Status |
 |---|---|---|---|---|
+| J126 | A friendlier Holy Moo: one main tradition answers first, shorter pages, a page for one question. A try-out so far | `docs/prototype-six-testers.md` | Large | Waiting for Po to try it. Don't merge |
 
-New jobs start at J126. Status is **Open**, **Taken, <date>**, **Waiting for …** or **Done (#<pull request>)**. Done jobs leave the board once their line stands under "Where things stand".
+New jobs start at J127. Status is **Open**, **Taken, <date>**, **Waiting for …** or **Done (#<pull request>)**. Done jobs leave the board once their line stands under "Where things stand".
 
 **How to take a job**
 

@@ -24,7 +24,7 @@ As of 24 December 2026:
 - **Live:** the web app was last changed by #235 on 24 December.
 - **Android:** version 2.2.0 came out on 23 December (release `android-v2.2.0`). It must be installed by hand once, over the old app. After that most updates arrive by themselves (#229, #138).
 - **Contents:** thirteen arts, 25 short readings, and sections for charms, places, chants, dreams, signs, the home, festivals, numbers, a compass, reminders and wallpaper (`README.md`).
-- **Work waiting:** none. The graphs and flags (#234) and the new front page (#235) went live on 24 December. Jobs J1 to J125 are done and the job board is empty (#230). Of 230, 224 were merged and 6 were closed without merging.
+- **Work waiting:** a try-out of a friendlier version (`docs/prototype-six-testers.md`) waits for Po on its own branch. Nothing else. The graphs and flags (#234) and the new front page (#235) went live on 24 December. Jobs J1 to J125 are done and the job board is empty (#230). Of 230, 224 were merged and 6 were closed without merging.
 - **Old branches:** about 100 remain on GitHub. Most work was merged as single combined commits, so an old branch can look unmerged when its content is in. The half-built year setting and newcomer rewrite went in through #186 and #190.
 - **Tests:** 3,723 automatic tests passed at #229.
 
@@ -38,6 +38,15 @@ As of 24 December 2026:
 ## Latest changes
 
 Newest first. Every pull request or push adds an entry here, with what was asked, added, changed, removed and kept, the decisions and their reasons, and what was and wasn't checked.
+
+### 2026-12-28: A try-out of a friendlier version, not merged (branch `prototype-six-testers`)
+
+- **Asked for:** "Is it possible to make Holy Moo look more friendly and easier to use? I want you to build a prototype for me to try and test first." Then six testers playing Thai women, a prototype from what they found, and a look into a real user's comment "that can select too many Arts at once make user confusing" (Po).
+- **Added, in the try-out only:** one main tradition that answers first, one Today page, a page for one question, the day's own colour, hours I can use, days to avoid, a search on More and on the list of purposes. `docs/prototype-six-testers.md` has all of it.
+- **Changed in the live app:** nothing. The new version is only ever on in a build made with `VITE_PROTO=1`.
+- **Removed:** nothing.
+- **Decisions:** no limit on how many arts can be chosen, because three still contradict each other on over half of days. The testers were AI, so the one real user's comment counts for more.
+- **Checked:** the whole test suite, types and lint; every line of today's text looked for in the new version; about 3,500 presses at two widths in both languages. **Not checked:** a real phone, real users, an astrologer.
 
 ### 2026-12-25: Only the chosen traditions in the drop-down, a question for new people, and the new address (#236)
 
