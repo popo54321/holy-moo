@@ -7,6 +7,7 @@ import type { ArtId } from '../../arts/ids.ts'
 import { noneHas } from '../../arts/registry.ts'
 import { moonRhyme } from '../../arts/thaiRules.ts'
 import { nearestAgreedDay } from '../../calendar/gooddays/agree.ts'
+import { FirmWarnings } from '../../shared/agree/AgreeBlock.tsx'
 import { hm, noViewLine } from '../../calendar/gooddays/types.ts'
 import { hasPurpose } from '../../core/agree/index.ts'
 import { directionWord } from '../../core/almanac/almanac.ts'
@@ -214,6 +215,12 @@ function DayCard({ ask, when, minute, clock, artOf, mainArt, look, go, seeTomorr
       <div className="moo-luck yd-head">
         <span className={`moo-grade ${grade.toLowerCase()}`}>{gradeText(answer, lang)}</span> <span>{verdict}</span>
       </div>
+      {ag.head.firm.length > 0 && (
+        <details className="day-ban">
+          <summary>⚠ {n.ban}</summary>
+          <FirmWarnings r={on(ag.head)} lang={lang} />
+        </details>
+      )}
       {daily && <DayOwn daily={daily} iso={iso} when={when} lang={lang} named={!solo} part="front" />}
 
       {colours ? <Wear colours={colours} when={when} from={from(colours.art)} lang={lang} share={share} /> : share}

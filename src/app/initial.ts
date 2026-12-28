@@ -1,4 +1,5 @@
 // The letter in the person's avatar in the header (ROADMAP J17).
+import { isNew } from '../proto/proto.ts'
 
 /** Thai vowels written before the consonant they follow in speech (เ แ โ ใ ไ). */
 const LEADING_VOWEL = /^[\u0E40-\u0E44]$/
@@ -12,5 +13,6 @@ export function initialOf(name: string): string {
       ? [...new Intl.Segmenter(undefined, { granularity: 'grapheme' }).segment(text)].map((s) => s.segment)
       : Array.from(text)
   const first = LEADING_VOWEL.test(parts[0]) && parts[1] ? parts[0] + parts[1] : parts[0]
-  return first.toLocaleUpperCase()
+  // The prototype: "ฟ้า" gives "ฟ", as a vowel sign or tone mark alone over the letter reads as a slip.
+  return (isNew() ? first.replace(/[\u0E31\u0E34-\u0E3A\u0E47-\u0E4E]/g, '') : first).toLocaleUpperCase()
 }

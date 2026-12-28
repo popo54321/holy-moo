@@ -10,12 +10,32 @@ if (import.meta.env?.VITE_PROTO === '1') {
     // blocked
   }
   if (!ok) {
-    const kept = new Map<string, string>()
+    // The page's own name outlives a reload, so a fresh start as a new person holds even here.
+    const NAME = 'moo:'
+    let before: [string, string][] = []
+    try {
+      if (window.name.startsWith(NAME)) before = JSON.parse(window.name.slice(NAME.length))
+    } catch {
+      // not ours
+    }
+    const kept = new Map<string, string>(before)
+    const save = () => {
+      window.name = NAME + JSON.stringify([...kept])
+    }
     const memory = {
       getItem: (k: string) => kept.get(k) ?? null,
-      setItem: (k: string, v: string) => void kept.set(k, String(v)),
-      removeItem: (k: string) => void kept.delete(k),
-      clear: () => kept.clear(),
+      setItem: (k: string, v: string) => {
+        kept.set(k, String(v))
+        save()
+      },
+      removeItem: (k: string) => {
+        kept.delete(k)
+        save()
+      },
+      clear: () => {
+        kept.clear()
+        save()
+      },
       key: (i: number) => [...kept.keys()][i] ?? null,
       get length() {
         return kept.size

@@ -7,7 +7,7 @@ import { startAsNew, startWithSample } from './sample.ts'
 import './proto.css'
 
 const WORDS = {
-  en: { name: 'Prototype', made: 'made-up people', old: 'Today’s version', new: 'New version', more: 'Options', marks: 'Show what’s new', first: 'Try it as a first-time user', sample: 'Put the made-up people back', bar: 'Prototype controls' },
+  en: { name: 'Prototype', made: 'made-up people', old: 'Current', new: 'New', more: 'Options', marks: 'Show what’s new', first: 'Try it as a first-time user', sample: 'Put the made-up people back', bar: 'Prototype controls' },
   th: { name: 'ต้นแบบ', made: 'ข้อมูลสมมติ', old: 'แบบวันนี้', new: 'แบบใหม่', more: 'ตัวเลือก', marks: 'แสดงป้ายว่าอะไรใหม่', first: 'ลองเปิดแบบคนใช้ครั้งแรก', sample: 'กลับไปใช้คนสมมติ', bar: 'แถบควบคุมต้นแบบ' },
 }
 
