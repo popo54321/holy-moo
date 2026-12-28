@@ -25,6 +25,7 @@ import { isNative } from './install/native.ts'
 import { CowFace } from './mascot/Cow.tsx'
 import { lazyPage } from './core/ui/lazyPage.ts'
 import { isNew } from './proto/proto.ts'
+import { AskPageFoot } from './proto/shelf/AskFoot.tsx'
 import { AddedNote, WhoNow } from './proto/day/AddPerson.tsx'
 import { forgetAdding } from './proto/day/people.ts'
 
@@ -170,6 +171,7 @@ export default function App() {
         <ArtsReady arts={chosen}>
           {UNNAMED.includes(tab) && <h2 className="said-only">{tr(current.label, lang)}</h2>}
           <current.Page go={choose} tabs={tabsNow()} />
+          <AskPageFoot />
           <Arrived begunRef={begun} />
         </ArtsReady>
       </Suspense>

@@ -21,6 +21,11 @@ const PEOPLE = {
 const clear = () => {
   const keep = { proto: read(KEYS.proto), lang: read(KEYS.lang) }
   for (const k of Object.values(KEYS)) remove(k)
+  try {
+    localStorage.removeItem('bazi.goodDaysSearch.v1')
+  } catch {
+    // Storage is blocked: there is nothing to clear.
+  }
   if (keep.proto) write(KEYS.proto, keep.proto)
   write(KEYS.lang, keep.lang ?? getLang())
 }

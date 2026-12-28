@@ -142,6 +142,8 @@ export function DayReading({ iso: day, head, after, wide = false, askAll = false
     const daily = oneAnswer || lead ? dailyOf(shown) : personal && person ? dailyOf(answerOfOne(whole, personal, own)) : null
     return daily && <DayOwn daily={daily} iso={iso} when={when} lang={lang} named={named} best={oneAnswer ? solo : true} />
   }
+  // The prototype: the daily reading of an art behind the main one stays, with the others.
+  const otherOwn = lead && personal && personal !== lead && person ? dailyOf(answerOfOne(whole, personal, own)) : null
   // Answer first (ROADMAP J18): one card with the verdict, the good hours and what to do.
   const answer = (
     <>
@@ -175,6 +177,12 @@ export function DayReading({ iso: day, head, after, wide = false, askAll = false
       {lead && (
         <Others about={live ? 'today' : 'day'} says={saysOf(arts, () => '')} agreeDay={() => nearestAgreedDay('purpose', ctx, ids, { own })}>
           <EachArtAnswer arts={arts} aim={aim} live={live} lang={lang} />
+          {otherOwn && (
+            <div className="card" data-ask>
+              <h3 className="own-title">{artName(personal!)}</h3>
+              <DayOwn daily={otherOwn} iso={iso} when={when} lang={lang} named={false} best />
+            </div>
+          )}
           <EachOnItsOwn lang={lang} />
         </Others>
       )}

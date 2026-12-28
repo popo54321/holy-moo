@@ -76,3 +76,5 @@
 .fs-homes { overflow-wrap: anywhere; }
 .shelf-area { scroll-margin-block: 7.4rem 45vh; }
 .shelf-page .proto-panel section > h3 { margin-bottom: 0.5rem; }
+/* The computer layout of Readings and Compatibility lifts the boxes out of its rows (src/app/wide.css); this one keeps its own. */
+.layout-computer .ask-foot.ask-foot { display: flex; }

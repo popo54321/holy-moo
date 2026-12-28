@@ -44,6 +44,9 @@ export default function ProtoBar() {
       </button>
       {open && (
         <div className="proto-menu">
+          <span className="proto-name">
+            {w.name} <small>{w.made}</small>
+          </span>
           {v === 'new' && (
             <label>
               <input type="checkbox" checked={marks} onChange={(e) => setProto({ marks: e.target.checked })} /> {w.marks}

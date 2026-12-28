@@ -30,6 +30,7 @@ export type About = 'today' | 'day' | 'month' | 'year' | 'match'
 const WORDS = {
   en: {
     title: 'What the others say',
+    titleArts: 'What its other arts say',
     good: (n: number) => `${n} good`,
     mid: (n: number) => `${n} in between`,
     avoid: (n: number) => `${n} take care`,
@@ -49,6 +50,7 @@ const WORDS = {
   },
   th: {
     title: 'ตำราอื่นว่ายังไง',
+    titleArts: 'ศาสตร์อื่นของตำรานี้ว่ายังไง',
     good: (n: number) => `${n} ว่าดี`,
     mid: (n: number) => `${n} กลางๆ`,
     avoid: (n: number) => `${n} ต้องระวัง`,
@@ -156,7 +158,7 @@ export function Others({ says, about, agreeDay, children }: { says: readonly Say
       )}
       <details className="proto-others-fold" open={main.keepOpen || undefined}>
         <summary>
-          <b>{w.title}</b> <Mark kind="new" /> {parts.length > 0 && <span className="small muted">{parts.join(' · ')}</span>}
+          <b>{cultures.length ? w.title : w.titleArts}</b> <Mark kind="new" /> {parts.length > 0 && <span className="small muted">{parts.join(' · ')}</span>}
         </summary>
         {children ?? (
           <ul>

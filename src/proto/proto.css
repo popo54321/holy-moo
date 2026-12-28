@@ -38,3 +38,13 @@
 .proto-add { min-height: 2.75rem; text-align: start; }
 .proto-add-box { margin: 0.6rem 0 0; }
 @media print { .proto-bar { display: none; } }
+@media (max-width: 460px) {
+  .proto-bar { flex-wrap: wrap; gap: 0.35rem; padding: 0.3rem 0.4rem; }
+  .proto-bar > .proto-name { display: none; }
+}
+@media (max-width: 359px) {
+  .proto-seg button { padding-inline: 0.5rem; font-size: 0.8rem; }
+  .proto-lang button { min-width: 2.4rem; }
+  .proto-tabs button { padding-inline: 0.1rem; font-size: 0.8rem; }
+}
+.proto-menu .proto-name { flex-basis: 100%; text-align: center; }
