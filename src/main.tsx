@@ -1,7 +1,11 @@
+import './proto/shim.ts'
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import './styles.ts'
 import App from './App.tsx'
+import ProtoApp from './proto/ProtoApp.tsx'
+import { PROTO } from './proto/proto.ts'
+import { seedSample } from './proto/sample.ts'
 import { setUpInstall } from './install/install.ts'
 import { getLang } from './i18n/lang.ts'
 import { isNative, setUpNative } from './install/native.ts'
@@ -16,13 +20,14 @@ if (isNative()) {
   void import('./install/androidUpdate.ts').then((m) => m.startNativeUpdates())
   // Reminders (HANDOVER "Reminders"): none are planned until someone turns one on.
   void import('./reminders/notify.ts').then((m) => m.startReminders())
-} else {
+} else if (!PROTO) {
   setUpInstall()
 }
+if (PROTO) seedSample()
 document.documentElement.lang = getLang()
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <App />
+    {PROTO ? <ProtoApp /> : <App />}
   </StrictMode>,
 )

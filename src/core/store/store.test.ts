@@ -71,7 +71,8 @@ afterEach(() => {
 
 describe('storage keys', () => {
   it('are exactly the keys in use today', () => {
-    expect([...ALL_KEYS].sort()).toEqual(TODAY)
+    // The prototype's two keys (branch prototype-six-testers) stand beside the app's.
+    expect(ALL_KEYS.filter((k) => k !== KEYS.proto && k !== KEYS.main).sort()).toEqual(TODAY)
     expect(new Set(ALL_KEYS).size).toBe(ALL_KEYS.length)
   })
 })

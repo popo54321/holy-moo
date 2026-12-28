@@ -3,6 +3,10 @@
 // there. All start with `bazi.` except the Bazi calendar's `bazi-calendar-settings`.
 // No React here, and no imports: the plain-Node calendar script may load this file.
 export const KEYS = {
+  /** Prototype only (branch prototype-six-testers): which version is on screen, and whether the "new" and "moved" labels show. */
+  proto: 'bazi.proto.v1',
+  /** The tradition whose answer comes first on every page (src/proto/main.ts), and whether the others stay open. Missing means worked out from the older choices. */
+  main: 'bazi.main.v1',
   // People and charts
   people: 'bazi.people.v1',
   /** The single chart form kept before saved people; read once and moved into people. */

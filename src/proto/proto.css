@@ -1,0 +1,40 @@
+/* The prototype's own parts: the bar, the labels, tabs inside a page and "What the others say". */
+.proto-bar { position: sticky; top: 0; z-index: 60; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.4rem 0.6rem; padding: 0.35rem 0.6rem; background: #33202b; color: #fff; font-size: 0.85rem; }
+.proto-name { font-weight: 600; line-height: 1.2; }
+.proto-name small { display: block; font-weight: 400; font-size: 0.75rem; color: #f0dbe4; }
+.proto-seg { display: flex; padding: 2px; border-radius: 999px; background: #55394a; }
+.proto-seg button, .proto-opt { min-height: 2.5rem; padding: 0.2rem 0.75rem; border: 0; border-radius: 999px; background: none; color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
+.proto-seg button[aria-pressed='true'] { background: #fff; color: #7b1f45; }
+.proto-lang button { min-width: 2.75rem; }
+.proto-opt { min-width: 2.75rem; font-size: 1.2rem; }
+.proto-menu { flex-basis: 100%; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.4rem; padding: 0.2rem 0 0.4rem; }
+.proto-menu button, .proto-menu label { display: flex; align-items: center; gap: 0.4rem; min-height: 2.75rem; padding: 0.3rem 0.8rem; border: 1px solid #b48fa1; border-radius: 12px; background: none; color: #fff; font: inherit; }
+.proto-bar :focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+
+.proto-mark { display: inline-block; margin-inline-start: 0.3rem; padding: 0.05rem 0.45rem; border-radius: 999px; font-family: var(--font, inherit); font-size: 0.72rem; font-weight: 600; line-height: 1.6; vertical-align: middle; white-space: normal; }
+.proto-new { background: #dff1e4; color: #17552d; }
+.proto-moved { background: #e3ebfb; color: #23407f; }
+.proto-gone { background: #fbe6d4; color: #7a3a06; }
+.proto-mark-more { font-weight: 400; }
+
+.proto-tabs { display: flex; gap: 0.25rem; margin: 0 0 1rem; padding: 0.25rem; background: var(--card); border: 2px solid var(--moo-pink-mid); border-radius: 1.4rem; }
+.proto-tabs button { flex: 1 1 0; min-width: 0; min-height: 2.75rem; padding: 0.3rem 0.5rem; border: 0; border-radius: 1.2rem; background: none; color: var(--text); font: inherit; font-size: 0.95rem; font-weight: 600; line-height: 1.35; cursor: pointer; }
+.proto-tabs button[aria-selected='true'] { background: var(--moo-pink); color: var(--accent); box-shadow: inset 0 0 0 2px var(--accent); }
+.proto-tabs button:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.proto-more { margin: 0.8rem 0 0; }
+
+.proto-others { margin: 0.8rem 0 0; }
+.proto-differ { margin: 0 0 0.4rem; padding: 0.6rem 0.8rem; border-radius: 12px; background: #fff3dc; color: #4d3606; }
+.proto-others-fold > summary { display: flex; flex-wrap: wrap; align-items: center; gap: 0.1rem 0.5rem; min-height: 2.75rem; padding: 0.3rem 0; cursor: pointer; }
+.proto-others-fold > summary::before { content: '▸'; color: var(--accent); }
+.proto-others-fold[open] > summary::before { content: '▾'; }
+.proto-others-fold ul { display: grid; gap: 0.5rem; margin: 0.3rem 0 0; padding: 0; list-style: none; }
+.proto-others-fold li { padding: 0.5rem 0; border-top: 1px solid var(--border); }
+.proto-say { display: block; }
+.proto-stand { display: inline-block; padding: 0.05rem 0.55rem; border-radius: 999px; border: 1px solid currentcolor; font-size: 0.85rem; font-weight: 600; }
+.proto-stand.good { color: #1d6233; }
+.proto-stand.mid, .proto-stand.none { color: #5b4a53; }
+.proto-stand.avoid { color: #a3241f; border-style: dashed; }
+.proto-add { min-height: 2.75rem; text-align: start; }
+.proto-add-box { margin: 0.6rem 0 0; }
+@media print { .proto-bar { display: none; } }

@@ -29,9 +29,11 @@ export const IN_FILE: Record<keyof typeof KEYS, 'person' | 'choice' | (string & 
   chantSize: 'choice',
   readingMode: 'choice',
   homeArt: 'choice',
+  main: 'choice',
   vedicStyle: 'choice',
   westernHouses: 'choice',
 
+  proto: 'the prototype’s own bar',
   myChart: 'worked out again from the person',
   unread: 'text that could not be read; it has a file of its own',
   oldChartForm: 'moved into people long ago',
