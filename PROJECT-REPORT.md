@@ -39,6 +39,15 @@ As of 29 December 2026:
 
 Newest first. Every pull request or push adds an entry here, with what was asked, added, changed, removed and kept, the decisions and their reasons, and what was and wasn't checked.
 
+### 2026-12-29: A locked copy of the Android key
+
+- **Asked for (Po):** whether Holy Moo has a key he should save, then "give me file to download".
+- **Added:** a job on GitHub, run by hand, that puts the Android key and its password into one locked web page (`.github/workflows/key-backup.yml`, `scripts/key-backup/`). The page opens in a browser without internet.
+- **Decision:** Po makes the password for the page and saves it as the GitHub secret `BACKUP_PASSWORD`. The repository is public, so other people could download the job's file, and only that password may open it. The job refuses one shorter than 20 characters.
+- **Kept:** the app, the key and how the Android app is built.
+- **To remove:** the job, its scripts and the secret, once Po has his copy.
+- **Checked:** with a made-up key, the page gave back the same file and password in Chromium. A wrong password, a short one, a wrong key and a wrong key password were all refused. **Not checked:** the real key, because the job hasn't run.
+
 ### 2026-12-29: Technical work never waits for Po
 
 - **Asked for (Po):** AIs should do the coding, merging, building and other production work "right ahead instead of pause and wait for me". He asked for this rule in every project.

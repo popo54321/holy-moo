@@ -45,6 +45,7 @@ Nothing here is a job yet. Take one when Po says so, or when you are changing th
 
 **Only Po, or a real phone**
 
+- **A copy of the Android key for Po.** Po adds the GitHub secret `BACKUP_PASSWORD`, then the job "Locked copy of the Android key" is run. Once Po has opened the copy, delete that secret, the run's file, `.github/workflows/key-backup.yml` and `scripts/key-backup/`.
 - Nobody has opened the app on a real phone since 21 December 2026: the list is in `docs/last-check.md`. First: the Android update, reminders arriving while the phone sleeps, pictures to share, the compass, large letters, a screen reader.
 - Android 2.2.1 has to be installed by hand once, over the app that is there. Older ones look for updates at the old web address, which is gone.
 - Six optional ideas for the year lord (`docs/world-2026/arts/yearlord/fit.md`, part 8).
