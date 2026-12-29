@@ -137,3 +137,18 @@
 .day-ban > summary { display: flex; align-items: center; min-height: 2.75rem; color: #a3241f; font-weight: 600; cursor: pointer; }
 .day-ban > summary::after { content: '▸'; margin-inline-start: 0.4rem; }
 .day-ban[open] > summary::after { content: '▾'; }
+
+/* The way into Good days: as wide as the page and filled, unlike the small questions around it. */
+.day-all { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.8rem; width: 100%; margin: 0.5rem 0; padding: 0.9rem 1rem; border: 2px solid var(--gold); border-radius: 20px; background: linear-gradient(120deg, var(--moo-gold-soft), var(--moo-pink)); color: var(--text); font: inherit; text-align: start; cursor: pointer; }
+.day-all-icon { font-size: 2rem; line-height: 1.1; }
+.day-all-words { display: grid; gap: 0.35rem; justify-items: start; }
+.day-all strong { font-family: var(--display); font-weight: 500; font-size: 1.25rem; line-height: 1.3; color: var(--heading); }
+.day-all-chips { display: flex; flex-wrap: wrap; gap: 0.3rem; font-size: 0.82rem; }
+.day-all-chips span { padding: 0.05rem 0.6rem; border-radius: 999px; background: var(--card); }
+.day-all-go { display: inline-flex; align-items: center; gap: 0.4rem; margin-top: 0.2rem; padding: 0.35rem 1rem; border-radius: 999px; background: var(--accent); color: #fff; font-weight: 600; }
+.day-all:hover { border-color: var(--accent); }
+.day-all:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.ap-cards .day-all { margin: 0; }
+/* No row is left with a hole. */
+.day-minds > div > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+.layout-computer .ap-more > div > :last-child:nth-child(odd) { grid-column: auto; }

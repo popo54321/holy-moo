@@ -43,6 +43,9 @@
 @media (max-width: 460px) {
   .proto-bar { flex-wrap: wrap; gap: 0.35rem; padding: 0.3rem 0.4rem; }
   .proto-bar > .proto-name { display: none; }
+  .proto-seg button, .proto-pc-open { padding-inline: 0.55rem; font-size: 0.8rem; }
+  .proto-lang button { min-width: 2.3rem; }
+  .proto-opt { min-width: 2.4rem; padding-inline: 0.3rem; }
 }
 @media (max-width: 359px) {
   .proto-seg button { padding-inline: 0.5rem; font-size: 0.8rem; }
@@ -51,3 +54,12 @@
 }
 .proto-menu .proto-name { flex-basis: 100%; text-align: center; }
 .proto-others p > .link { min-height: 2.75rem; }
+
+.proto-pc-open { display: inline-flex; align-items: center; gap: 0.3rem; min-width: 0; padding-inline: 0.7rem; border-radius: 999px; background: #55394a; font-size: 0.8rem; }
+.proto-pc { display: flex; flex-direction: column; height: 100dvh; background: #33202b; color: #fff; }
+.proto-pc-bar { display: flex; justify-content: space-between; gap: 0.5rem; padding: 0.4rem 0.5rem; }
+.proto-pc-bar button { min-height: 2.75rem; padding: 0.2rem 1rem; border: 1px solid #b48fa1; border-radius: 999px; background: #55394a; color: #fff; font: inherit; font-weight: 600; }
+.proto-pc-turn { margin: 0 0 0.3rem; font-size: 0.8rem; text-align: center; }
+.proto-pc-box { flex: 1; min-height: 0; overflow: auto; background: #fff; }
+.proto-pc-box > div { overflow: hidden; }
+.proto-pc-box iframe { display: block; border: 0; transform-origin: 0 0; }

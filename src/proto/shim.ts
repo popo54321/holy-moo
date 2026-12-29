@@ -1,3 +1,5 @@
+import { inPcFrame, PC_NAME } from './pc.ts'
+
 // Where the page may keep nothing (some browsers block storage in a page inside another), the prototype keeps
 // its choices in memory for the visit. Imported first in main.tsx, before anything reads the storage.
 if (import.meta.env?.VITE_PROTO === '1') {
@@ -11,7 +13,7 @@ if (import.meta.env?.VITE_PROTO === '1') {
   }
   if (!ok) {
     // The page's own name outlives a reload, so a fresh start as a new person holds even here.
-    const NAME = 'moo:'
+    const NAME = inPcFrame ? `${PC_NAME}:` : 'moo:'
     let before: [string, string][] = []
     try {
       if (window.name.startsWith(NAME)) before = JSON.parse(window.name.slice(NAME.length))

@@ -44,18 +44,15 @@ import { mainArtOf, useMain } from '../main.ts'
 import { AddTradition, Others, type Say, type Stand } from '../Others.tsx'
 import { DayPicks } from './DayPicks.tsx'
 import type { Reading } from './dayFacts.ts'
-import type { QuestionId } from './handoff.ts'
 import { movesFor } from './movesFor.ts'
 import { gather } from './questionWork.ts'
+import { bondOfSub, PURPOSE, subjectOf, type Question } from './questions.ts'
 import { clashOn, clashSoon } from './reminders.ts'
 import { useAgreed, useDaysRead, useOtherReader, useOthersOf } from './useDays.ts'
 import { useSlow } from './useSlow.ts'
 import { ASK, type SubId } from './words.ts'
 import { THAI_CLASH } from '../../sections/birth/chongText.ts'
 
-const SUBJECT: Record<Exclude<QuestionId, 'bigday'>, SubjectId> = { job: 'work', business: 'money', home: 'family', together: 'love' }
-/** The Good days purpose of each question. */
-const PURPOSE: Record<SubId, string> = { newjob: 'job', resign: 'resign', alone: 'business', partner: 'business', movehome: 'move', choose: 'move', livein: 'move', marry: 'wedding', register: 'marriagereg' }
 const WISH: Record<SubjectId, PrayWish> = { work: 'work', money: 'money', family: 'house', love: 'love', health: 'health' }
 /** A chant whose own line says it is for this (sections/chants). */
 const CHANT: Record<SubjectId, string> = { work: 'ganesha', money: 'lakshmi', family: 'uma', love: 'lakshmi', health: 'guanyin' }
@@ -82,7 +79,7 @@ function Part({ title, link, children, className }: { title: ReactNode; link?: R
   )
 }
 
-export default function Answer({ view, question, sub, go }: { view: PersonView; question: Exclude<QuestionId, 'bigday'>; sub: SubId; go: (tab: string) => void }) {
+export default function Answer({ view, question, sub, go }: { view: PersonView; question: Question; sub: SubId; go: (tab: string) => void }) {
   const [lang] = useLang()
   const all = pick(ASK, lang)
   const w = all.ask
@@ -90,7 +87,7 @@ export default function Answer({ view, question, sub, go }: { view: PersonView; 
   const lens = useLens()
   const main = useMain()
   const [own] = useTradition()
-  const subject = SUBJECT[question]
+  const subject = subjectOf(question, sub)
   const person = view.views
   const combined = lens.combined
 
@@ -110,7 +107,7 @@ export default function Answer({ view, question, sub, go }: { view: PersonView; 
   const siblings = got && !combined ? got.said.filter((x) => mine.includes(x.art) && x.art !== first?.art) : []
 
   // ---------- c: the other person ----------
-  const bond: Bond | null = question === 'together' ? 'love' : sub === 'partner' ? 'business' : null
+  const bond: Bond | null = bondOfSub(sub)
   const state = usePeople()
   const people = { state, list: state.people }
   const [otherId, setOther] = useState(() => peekAdded() ?? lastOther ?? loadOther())
@@ -182,7 +179,7 @@ export default function Answer({ view, question, sub, go }: { view: PersonView; 
       {/* a. The answer in a few lines */}
       <Part
         className="ap-lead"
-        title={w.about[subject as 'work' | 'money' | 'love' | 'family']}
+        title={w.about[subject]}
         link={
           <>
             <button
@@ -263,6 +260,7 @@ export default function Answer({ view, question, sub, go }: { view: PersonView; 
             ))}
           </>
         )}
+        {subject === 'health' && <p className="small">{sw.page.doctor}</p>}
         {/* f. What the others say: under the answer, as on every page of the new version */}
         {got && !combined && (
           <>
@@ -415,7 +413,7 @@ export default function Answer({ view, question, sub, go }: { view: PersonView; 
       >
         {null}
       </Part>
-      <AskAi whole="page" title={w.q[question]} people={other ? [view.person, other.person] : [view.person]} />
+      <AskAi whole="page" title={w.q[question.id]} people={other ? [view.person, other.person] : [view.person]} />
     </div>
   )
 }

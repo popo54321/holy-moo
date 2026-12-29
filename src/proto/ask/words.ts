@@ -4,7 +4,14 @@ import type { QuestionId } from './handoff.ts'
 import type { HoursChoice } from './goodDaysSearch.ts'
 
 /** The questions with their smaller ones: change jobs or resign, alone or with somebody. */
-export type SubId = 'newjob' | 'resign' | 'alone' | 'partner' | 'movehome' | 'choose' | 'livein' | 'marry' | 'register'
+export type SubId =
+  | 'newjob' | 'resign' | 'interview' | 'raise'
+  | 'alone' | 'partner' | 'sidejob'
+  | 'invest' | 'car' | 'loan' | 'gold'
+  | 'movehome' | 'choose' | 'buyhome' | 'renovate'
+  | 'livein' | 'register' | 'date'
+  | 'marry' | 'engage' | 'propose' | 'housewarm' | 'ordain'
+  | 'checkup' | 'surgery' | 'beauty'
 
 interface Words {
   best: string
@@ -47,10 +54,19 @@ interface Words {
     q: Record<QuestionId, string>
     sub: Record<SubId, string>
     subPick: string
-    big: string
+    /** One line on the question's card. */
+    note: Record<QuestionId, string>
+    find: string
+    findExample: string
+    findNothing: string
+    findDay: (matter: string) => string
+    now: (side: string, name: string) => string
+    markFrom: (who: string) => string
+    otherEvent: string
+    more: string
     for: (name: string) => string
     /** Over the main tradition's lines, when the art gives no mark of its own. */
-    about: Record<'work' | 'money' | 'love' | 'family', string>
+    about: Record<'work' | 'money' | 'love' | 'family' | 'health', string>
     nothing: (tradition: string) => string
     needsTime: string
     fullSubject: string
@@ -185,12 +201,36 @@ const EN: Words = {
     title: 'Ask a question',
     intro: 'This page gathers what Holy Moo already says about it, from the pages it links to.',
     pick: 'What is on your mind?',
-    q: { job: 'Change jobs or resign', business: 'Start a business', home: 'Move or choose a home', together: 'Move in together or marry', bigday: 'Another big day' },
-    sub: { newjob: 'Start a new job', resign: 'Resign', alone: 'On my own', partner: 'With somebody', movehome: 'Move home', choose: 'Choose between two homes', livein: 'Move in together', marry: 'Marry', register: 'Register the marriage' },
+    q: { job: 'Change jobs or resign', business: 'Start a business', money: 'Money and big buys', home: 'Move or choose a home', together: 'Love and moving in', bigday: 'Wedding and ceremonies', health: 'Health' },
+    sub: {
+      newjob: 'Start a new job', resign: 'Resign', interview: 'Job interview', raise: 'Ask for a raise',
+      alone: 'On my own', partner: 'With somebody', sidejob: 'A side job',
+      invest: 'Invest', car: 'Buy a car', loan: 'Take a loan', gold: 'Buy gold',
+      movehome: 'Move home', choose: 'Choose between two homes', buyhome: 'Buy a home or land', renovate: 'Renovate',
+      livein: 'Move in together', register: 'Register the marriage', date: 'A first date',
+      marry: 'Marry', engage: 'Get engaged', propose: 'Propose', housewarm: 'House-warming', ordain: 'Ordain as a monk',
+      checkup: 'See a doctor', surgery: 'Surgery', beauty: 'Beauty treatment',
+    },
+    note: {
+      job: 'Which months help, and the day to go in and talk.',
+      business: 'How money and trade look for you, and a day to open.',
+      money: 'A day to buy, borrow or invest, and months to hold back.',
+      home: 'A day to move, and which of two homes suits the family.',
+      together: 'How the two of you get on, and a day for you both.',
+      bigday: 'A day that suits the two of you, or the family.',
+      health: 'What to look after, and a day for the doctor.',
+    },
+    find: 'Type what you want to ask',
+    findExample: 'raise, engagement, surgery…',
+    findNothing: 'Nothing by that name. Try a shorter word, or press one below.',
+    findDay: (matter) => `Find a day: ${matter}`,
+    now: (side, name) => `${side}, for ${name}:`,
+    markFrom: (who) => `The mark on each card is what the ${who} tradition says of that side of your life, from your birth date. It isn’t a yes or no to the question.`,
+    otherEvent: 'Good days for other things',
+    more: 'Or is it one of these?',
     subPick: 'Which one?',
-    big: 'Good days asks what it is and finds the day.',
     for: (name) => `For ${name}`,
-    about: { work: 'Work, for you', money: 'Money and business, for you', love: 'Love, for you', family: 'Home and family, for you' },
+    about: { work: 'Work, for you', money: 'Money and business, for you', love: 'Love, for you', family: 'Home and family, for you', health: 'Health, for you' },
     nothing: (t) => `The ${t} tradition says nothing about this in the arts you chose.`,
     needsTime: 'It needs a birth time to answer this.',
     fullSubject: 'The full reading',
@@ -328,12 +368,36 @@ const TH: Words = {
     title: 'มีเรื่องจะถาม',
     intro: 'หน้านี้รวมสิ่งที่ Holy Moo บอกไว้แล้วในหน้าต่างๆ มาไว้ที่เดียว',
     pick: 'กำลังคิดเรื่องอะไรอยู่',
-    q: { job: 'เปลี่ยนงาน ลาออก', business: 'เริ่มทำธุรกิจ', home: 'ย้ายบ้าน เลือกบ้าน', together: 'อยู่ด้วยกัน แต่งงาน', bigday: 'งานสำคัญอื่นๆ' },
-    sub: { newjob: 'เริ่มงานใหม่', resign: 'ลาออก', alone: 'ทำคนเดียว', partner: 'ทำกับอีกคน', movehome: 'ย้ายบ้าน', choose: 'เลือกระหว่างบ้านสองหลัง', livein: 'ย้ายมาอยู่ด้วยกัน', marry: 'แต่งงาน', register: 'จดทะเบียนสมรส' },
+    q: { job: 'เปลี่ยนงาน ลาออก', business: 'เริ่มทำธุรกิจ', money: 'เงินและของชิ้นใหญ่', home: 'ย้ายบ้าน เลือกบ้าน', together: 'ความรัก ย้ายมาอยู่ด้วยกัน', bigday: 'แต่งงาน งานมงคล', health: 'สุขภาพ' },
+    sub: {
+      newjob: 'เริ่มงานใหม่', resign: 'ลาออก', interview: 'สัมภาษณ์งาน', raise: 'ขอขึ้นเงินเดือน',
+      alone: 'ทำคนเดียว', partner: 'ทำกับอีกคน', sidejob: 'งานเสริม',
+      invest: 'ลงทุน', car: 'ซื้อรถ', loan: 'กู้เงิน', gold: 'ซื้อทอง',
+      movehome: 'ย้ายบ้าน', choose: 'เลือกระหว่างบ้านสองหลัง', buyhome: 'ซื้อบ้านหรือที่ดิน', renovate: 'ซ่อมหรือต่อเติมบ้าน',
+      livein: 'ย้ายมาอยู่ด้วยกัน', register: 'จดทะเบียนสมรส', date: 'เดตแรก',
+      marry: 'แต่งงาน', engage: 'หมั้น', propose: 'ขอแต่งงาน', housewarm: 'ขึ้นบ้านใหม่', ordain: 'บวช',
+      checkup: 'หาหมอ ตรวจสุขภาพ', surgery: 'ผ่าตัด', beauty: 'เสริมความงาม',
+    },
+    note: {
+      job: 'เดือนไหนหนุน และวันไหนเหมาะจะเข้าไปคุย',
+      business: 'ดวงเรื่องค้าขายเป็นยังไง และเปิดวันไหนดี',
+      money: 'ซื้อ กู้ หรือลงทุนวันไหนดี เดือนไหนควรรอก่อน',
+      home: 'ย้ายวันไหนดี และบ้านหลังไหนเหมาะกับคนในบ้าน',
+      together: 'เข้ากันได้แค่ไหน และวันไหนดีกับทั้งสองคน',
+      bigday: 'หาวันที่ดีกับทั้งคู่ หรือกับคนในบ้าน',
+      health: 'ควรดูแลเรื่องไหน และไปหาหมอวันไหนดี',
+    },
+    find: 'พิมพ์เรื่องที่อยากถาม',
+    findExample: 'เช่น ขอขึ้นเงินเดือน หมั้น ผ่าตัด',
+    findNothing: 'ไม่เจอคำนี้ ลองพิมพ์ให้สั้นลง หรือกดเลือกข้างล่าง',
+    findDay: (matter) => `หาวันดี: ${matter}`,
+    now: (side, name) => `ดวงเรื่อง${side}ของ ${name}:`,
+    markFrom: (who) => `ป้ายในแต่ละเรื่องมาจากตำรา${who} ดูจากวันเกิดของคุณ เป็นดวงโดยรวมของเรื่องนั้น ไม่ได้ตอบว่าควรทำหรือไม่ควรทำ`,
+    otherEvent: 'หาฤกษ์เรื่องอื่น',
+    more: 'หรือเป็นเรื่องพวกนี้',
     subPick: 'แบบไหน',
-    big: 'หน้าหาฤกษ์จะถามว่าเป็นงานอะไร แล้วหาวันให้',
     for: (name) => `ของ ${name}`,
-    about: { work: 'เรื่องงานของคุณ', money: 'เรื่องเงินและค้าขายของคุณ', love: 'เรื่องความรักของคุณ', family: 'เรื่องบ้านและครอบครัวของคุณ' },
+    about: { work: 'เรื่องงานของคุณ', money: 'เรื่องเงินและค้าขายของคุณ', love: 'เรื่องความรักของคุณ', family: 'เรื่องบ้านและครอบครัวของคุณ', health: 'เรื่องสุขภาพของคุณ' },
     nothing: (t) => `ในศาสตร์ที่เลือกไว้ ตำรา${t}ไม่ได้พูดถึงเรื่องนี้`,
     needsTime: 'เรื่องนี้ต้องใช้เวลาเกิด',
     fullSubject: 'อ่านแบบเต็ม',

@@ -3,15 +3,26 @@ import App from '../App.tsx'
 import ProtoBar from './ProtoBar.tsx'
 import { useProto } from './proto.ts'
 import { forgetTabs } from './tabMemory.ts'
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
+import { useLayout } from '../app/layout.ts'
+import { inPcFrame } from './pc.ts'
+import PcView from './PcView.tsx'
 
 export default function ProtoApp() {
   const { v } = useProto()
+  const [pc, setPc] = useState(false)
+  const small = useLayout() !== 'computer' && !inPcFrame
   useEffect(() => forgetTabs, [v])
   return (
     <div className={`proto-root proto-v-${v}`}>
-      <ProtoBar />
-      <App key={v} />
+      {pc && small ? (
+        <PcView onClose={() => setPc(false)} />
+      ) : (
+        <>
+          <ProtoBar onPc={small ? () => setPc(true) : undefined} />
+          <App key={v} />
+        </>
+      )}
     </div>
   )
 }

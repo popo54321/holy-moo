@@ -115,3 +115,21 @@
 .layout-computer .ap-answer > .ap-lead, .layout-computer .ap-answer > .ap-when, .layout-computer .ap-answer > :last-child { grid-column: 1 / -1; }
 .ap-thai { font-weight: 400; }
 .layout-computer .ap-page .good-list { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+
+/* The first view of the question page: a card a question, its smaller questions inside. */
+.ap-ask .ap-find { margin-top: 0.3rem; }
+.ap-cards { display: grid; gap: 0.7rem; margin: 0 0 0.6rem; }
+.ap-page .ap-card { margin: 0; padding: 0.6rem 0.8rem 0.8rem; }
+.ap-card-head { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 0.7rem; width: 100%; min-height: 3.4rem; padding: 0.2rem 0; border: 0; background: none; color: var(--text); font: inherit; text-align: start; cursor: pointer; }
+.ap-card-head strong { display: block; font-family: var(--display); font-weight: 500; font-size: 1.12rem; line-height: 1.35; color: var(--heading); }
+.ap-card-head .small { display: block; line-height: 1.45; }
+.ap-card-icon { display: grid; place-items: center; width: 2.7rem; height: 2.7rem; border-radius: 50%; background: var(--moo-gold-soft); font-size: 1.45rem; line-height: 1; }
+.ap-go { color: var(--accent); font-size: 1.5rem; }
+.ap-card-head:hover strong { color: var(--accent); }
+.ap-page .ap-mark { margin: 0.25rem 0 0.5rem; }
+.ap-card-subs { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.3rem; }
+.ap-more { margin: 1rem 0 0.8rem; }
+.ap-more h3 { margin: 0 0 0.5rem; }
+.ap-asked { margin-top: 0; }
+.layout-computer .ap-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; }
+.layout-computer .ap-more > div { grid-template-columns: repeat(5, minmax(0, 1fr)); }

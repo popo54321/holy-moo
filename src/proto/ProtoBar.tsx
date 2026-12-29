@@ -7,11 +7,11 @@ import { startAsNew, startWithSample } from './sample.ts'
 import './proto.css'
 
 const WORDS = {
-  en: { name: 'Prototype', made: 'made-up people', old: 'Current', new: 'New', more: 'Options', marks: 'Show what’s new', first: 'Try it as a first-time user', sample: 'Put the made-up people back', bar: 'Prototype controls' },
-  th: { name: 'ต้นแบบ', made: 'ข้อมูลสมมติ', old: 'แบบวันนี้', new: 'แบบใหม่', more: 'ตัวเลือก', marks: 'แสดงป้ายว่าอะไรใหม่', first: 'ลองเปิดแบบคนใช้ครั้งแรก', sample: 'กลับไปใช้คนสมมติ', bar: 'แถบควบคุมต้นแบบ' },
+  en: { name: 'Prototype', made: 'made-up people', old: 'Current', new: 'New', pc: 'Computer', more: 'Options', marks: 'Show what’s new', first: 'Try it as a first-time user', sample: 'Put the made-up people back', bar: 'Prototype controls' },
+  th: { name: 'ต้นแบบ', made: 'ข้อมูลสมมติ', old: 'แบบวันนี้', new: 'แบบใหม่', pc: 'จอคอม', more: 'ตัวเลือก', marks: 'แสดงป้ายว่าอะไรใหม่', first: 'ลองเปิดแบบคนใช้ครั้งแรก', sample: 'กลับไปใช้คนสมมติ', bar: 'แถบควบคุมต้นแบบ' },
 }
 
-export default function ProtoBar() {
+export default function ProtoBar({ onPc }: { /** On a small screen: show the computer's layout. */ onPc?: () => void }) {
   const [lang] = useLang()
   const w = WORDS[lang]
   const { v, marks } = useProto()
@@ -39,6 +39,11 @@ export default function ProtoBar() {
           </button>
         ))}
       </div>
+      {onPc && (
+        <button type="button" className="proto-opt proto-pc-open" onClick={onPc}>
+          <span aria-hidden="true">🖥️</span> {w.pc}
+        </button>
+      )}
       <button type="button" className="proto-opt" aria-expanded={open} aria-label={w.more} onClick={() => setOpen(!open)}>
         ⋯
       </button>

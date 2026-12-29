@@ -9,6 +9,7 @@ import { chartFor } from '../../people/personChart.ts'
 import { NEW_FORM } from '../../chart/formState.ts'
 import { avoidGroups, onePick, pairPick, withTimeFirst, type Reading } from './dayFacts.ts'
 import { monthClash } from './monthClash.ts'
+import { findQuestions, PURPOSE, QUESTIONS } from './questions.ts'
 import { COMMON, searchPurposes } from './purposes.ts'
 import { clashOn, clashSoon, dayReminders } from './reminders.ts'
 import { sideOf } from './sides.ts'
@@ -111,4 +112,19 @@ describe('finding a matter', () => {
 
 it('turns a compass reading into a side', () => {
   expect([0, 22, 23, 90, 135, 270, 337, 338, 360].map(sideOf)).toEqual(['N', 'N', 'NE', 'E', 'SE', 'W', 'NW', 'N', 'N'])
+})
+
+describe('the questions', () => {
+  const subs = QUESTIONS.flatMap((q) => q.subs)
+  it('each smaller one stands once and has a real day to find', () => {
+    expect(new Set(subs).size).toBe(subs.length)
+    for (const s of subs) expect(purposeById(PURPOSE[s])?.id).toBe(PURPOSE[s])
+    expect(Object.keys(PURPOSE).sort()).toEqual([...subs].sort())
+  })
+  it.each([['หมั้น', 'engage'], ['ขึ้นบ้านใหม่', 'housewarm'], ['ผ่าตัด', 'surgery'], ['ลาออก', 'resign'], ['raise', 'raise']])('finds %s here first', (typed, sub) => {
+    expect(findQuestions(typed).slice(0, 3)).toContainEqual(expect.objectContaining({ sub }))
+  })
+  it('sends what it has no question for to Good days', () => {
+    expect(findQuestions('ตัดผม')).toContainEqual({ purpose: purposeById('haircut') })
+  })
 })

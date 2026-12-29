@@ -4,6 +4,7 @@ import { createRoot } from 'react-dom/client'
 import './styles.ts'
 import App from './App.tsx'
 import ProtoApp from './proto/ProtoApp.tsx'
+import { inPcFrame } from './proto/pc.ts'
 import { PROTO } from './proto/proto.ts'
 import { seedSample } from './proto/sample.ts'
 import { setUpInstall } from './install/install.ts'
@@ -12,7 +13,7 @@ import { isNative, setUpNative } from './install/native.ts'
 import { setUpPhoneFix } from './install/phoneFix.ts'
 
 // Before anything is drawn: the phone layout even when the phone asks for the desktop site.
-setUpPhoneFix()
+if (!inPcFrame) setUpPhoneFix()
 
 if (isNative()) {
   // The Android app: its own links, files and printing, and its own updates (HANDOVER "Android app").
