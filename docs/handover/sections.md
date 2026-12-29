@@ -11,13 +11,13 @@
 
 ## How it is built
 
-A section is `src/sections/<id>/` (data, no page code): `types.ts`, `data.ts`, `sources.ts`, a `SectionModule` in `index.ts`. Its page is `src/pages/<id>/`, made from `src/pages/shelf/` (`ShelfIntro`, `ShelfAdjust`, `ShelfResults`, `ShelfDetail`, `Part`, `Sources`).
+A section is `src/sections/<id>/` (data, no page code): `types.ts`, `data.ts`, `sources.ts`, a `SectionModule` in `index.ts`. Its page is `src/pages/<id>/`, made from `src/pages/shelf/` (`ShelfIntro`, `ShelfAdjust`, `ShelfResults`, `ShelfDetail`, `Part`, `Sources`), which draws the parts in `src/shared/shelf/`: a small top, a search whose results come up under the box, the topics used most, and lists that start short with "Show all".
 
 ### How to add a section
 
 1. Make a folder `src/sections/<id>/` with an `index.ts` (or `.tsx`) that exports a `SectionModule`: its name in English and Thai, the ids of its arts and its tabs. Load each tab's page with `lazyPage(() => import(...))`, so its code stays out of the first download.
 2. Add its id to `SectionId` in `src/sections/types.ts` and the section to `SECTIONS` in `src/sections/registry.ts`.
-3. Its tabs show under More (`MORE_ORDER` in `src/app/places.ts`), in its tile on Home (a `note` and a picture of its own in `src/pages/home/pictures.tsx`) and at their addresses. A new tab id never reuses an old one; old ids go in `aliases`.
+3. Its tabs show under More (`MORE_ORDER` in `src/app/places.ts`), in a group of the More list (`src/shared/day/moreGroups.ts`, with a `note`, everyday search words and a picture of its own in `src/pages/home/pictures.tsx`) and at their addresses. A new tab id never reuses an old one; old ids go in `aliases`.
 
 ### How to add an entry
 
@@ -70,6 +70,7 @@ Every file in the folder is found by itself; no list, registry or words file nee
 - **A lucky spot's page** says "The story", "What to do there" and "What to bring" (left out when `offerings` is empty) and never "pray" or "temple"; `luckySpots.test.tsx` checks it. `grouped` in `PrayPage.tsx` puts the spots under their heading, in the list and in each region of the fold.
 - **The wish `anything`** (ขอได้ทุกเรื่อง) is only for a place whose source says any wish, or one free wish. Eight of the app's own places have it, because their text already said so (Wat Phothi Somphon in Udon Thani, Besakih, Gatbawi and others).
 - Places: `src/sections/pray/traditions.ts`, from the kind of place and the country and `OF_COUNTRY`. Everything in Thailand is Thai except the Shinto shrine. A new temple that holds another tradition's god needs a line in `ALSO`.
+- **By province** (`src/shared/shelf/ByProvince.tsx`, `provinces.ts`): part of Thailand, then province, with everyday names such as โคราช. A province with no place shows its region's, and says so. Nobody's location is asked for.
 - **Card lines:** the Thai first line on a card ends at a space. `THAI_END` can't name a world entry, so word the first sentence so that the cut falls right (no space inside the thought, no digit before its counting word). `world.test.ts` checks only the length and the worst endings: read new ones on the page.
 - **Rules kept:** no `health` or `children` in any new place, no tale that needs a church, a saint or the Bible, no statue touched where it would be rude, and nothing sacred to a first people unless they themselves invite visitors.
 - `firstVisit.ts` holds the "First time at a…?" steps and `thanks.ts` the vows' customs: a new kind of place gets neither until it is named there.
@@ -85,7 +86,7 @@ Every file in the folder is found by itself; no list, registry or words file nee
 - Give a dream a choice only where an opened source says something different about it. A Chinese choice carries the book's own line, copied exactly. Leave out lines on wives' faithfulness and on death.
 - Lucky numbers always name the page they come from. Thai pages that disagree keep their own.
 - World files also hold `dreams` (a `WorldDream`: a dream only the rest of the world reads, with `readings`), `shared` (one line on where peoples agree, drawn first in the fold; it may name only peoples that have a reading of that dream) and `notes` (`place: 'timing'` goes under "Does the time of night matter?", `'own'` is a fold of its own). `CountryReading` has `where`, the place and time; give one, so that an old book never reads as what people say today.
-- **On a dream's page** (`pages/dreams/books.tsx`, `sortBooks`): the chosen cultures' books are open. The rest are in "What other traditions say": the shared line, the first six's books as cards, then one card a region for everyone else, then the pages these come from. With Western chosen, Miller's book is open and the western peoples fold; they open only when Miller has nothing. A followed people's reading is a card of its own. On a sign's page the sources of folded readings stay in the fold too, and "Always show … customs" shows only for a sign of three peoples or fewer (one of seven would have seven buttons).
+- **On a dream's page** (`pages/dreams/books.tsx`, `sortBooks`): the main tradition's book is open and the other chosen ones are folded under their names. The rest are in "What other traditions say": the shared line, the first six's books as cards, then one card a region for everyone else, then the pages these come from. With Western chosen, Miller's book is open and the western peoples fold; they open only when Miller has nothing. A followed people's reading is a card of its own. On a sign's page the sources of folded readings stay in the fold too, and "Always show … customs" shows only for a sign of three peoples or fewer (one of seven would have seven buttons).
 - The time-of-night note is Thairath's. The bad-dream page says "customs and beliefs" once, and nothing that frightens.
 - The diary: `people.md`.
 

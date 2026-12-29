@@ -85,8 +85,6 @@ const EN: SubjectWords = {
   share: (theme, arts) => `${arts} all mention ${theme}.`.replace(/^([^,]+ and [^,]+) all /, '$1 both '),
   page: {
     how: 'How to read',
-    byArt: 'By art',
-    bySubject: 'By subject',
     pick: 'Subject',
     unrated: 'These arts describe this subject without calling it easy or hard.',
     toDo: 'What to do',

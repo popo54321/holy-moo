@@ -1,4 +1,4 @@
-// The words of Home's "Your day" card (YourDay.tsx) and of the next good day, as a type only.
+// The words of Home's "Your day" card and of the next good day, as a type only.
 import type { DayTopic } from '../../core/agree/index.ts'
 
 /** The day in a line: the combined verdicts, plus one art's plain grades. */
@@ -11,8 +11,6 @@ export interface YourDayWords {
   needsTime: string
   /** The day in a sentence and what to do, with no purpose chosen. */
   mood: Record<DayMood, string>
-  /** Row labels. */
-  bestHours: string
   saferHours: string
   /** Over the graph of the day's hours, and its mark for the present moment. */
   hoursGraph: string
@@ -23,7 +21,6 @@ export interface YourDayWords {
   wear: string
   /** The button that opens and closes the whole table of colours. */
   allColours: string
-  fewerColours: string
   skip: string
   direction: string
   number: string

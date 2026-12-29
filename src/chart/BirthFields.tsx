@@ -10,6 +10,7 @@ import { useLang } from '../i18n/lang.ts'
 import DateField from '../core/ui/DateField.tsx'
 import { PRIVACY_NOTE } from '../people/privacyNote.ts'
 import { FORM_WORDS as W } from './formWords.ts'
+import RoughTime from '../shared/day/RoughTime.tsx'
 
 /** What the reading takes for granted until the person says it (`Person.dateOnly`). */
 export type Given = 'sex' | 'place'
@@ -81,6 +82,7 @@ export function BirthTime({ value: f, onChange }: Props) {
           {kept}
         </p>
       </div>
+      <RoughTime value={f} onChange={onChange} />
     </div>
   )
 }

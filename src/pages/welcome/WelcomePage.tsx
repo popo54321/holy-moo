@@ -17,8 +17,8 @@ import { useLens } from '../../shared/lens/lens.ts'
 import '../../chart/chart.css'
 import '../../people/people.css'
 import './welcome.css'
-import { ChooseTraditions } from './ChooseTraditions.tsx'
 import { WELCOME_WORDS } from './words.ts'
+import { ChooseMain } from '../../shared/day/ChooseMain.tsx'
 
 /** Why the time zone or map position typed by hand can't be used, in the reader's words. */
 function placeProblem(form: FormState): string | undefined {
@@ -60,7 +60,7 @@ export default function WelcomePage({ answer, onAnswer }: Props) {
     onAnswer(null)
     startWith(form, given)
   }
-  if (choosing) return <ChooseTraditions onBack={() => setChoosing(false)} onDone={begin} />
+  if (choosing) return <ChooseMain onBack={() => setChoosing(false)} onDone={begin} />
   return (
     <div className="welcome">
       {/* An Android app too old to update itself says so here as well: nobody gets to Home from here without a date. */}

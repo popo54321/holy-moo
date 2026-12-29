@@ -62,10 +62,8 @@
 <div class="small today-ics" data-no-ask="true">⟦tL3YnXu⟧
 <button class="btn secondary">Add today’s 2 good stretches to my calendar</button> <span class="muted">Downloads a calendar file (.ics) that a phone calendar can open.</span>
 </div>
-<div class="ask-ai">
-<button type="button" class="ask-ai-btn" aria-label="Ask AI about: Today overall">⟦EVg8E12⟧
-<span aria-hidden="true">💬</span> <!-- -->Ask AI</button>⟦D-UaFb9⟧
-</div>
+<span hidden="" class="ask-mark">⟦kFv-7PT⟧
+</span>
 </div>
 <section class="card set-out" data-ask="true">⟦YHSkg8X⟧
 <h3>When to set out</h3>⟦JJUnRdE⟧
@@ -142,10 +140,8 @@
 <p>The Thai hours elsewhere on this page come from another table, which divides the day differently. This one is for leaving home, and the other is for what you plan to do. If you already have an appointment, keep it.<!-- --> <span class="today-term">ยามอัฐกาล</span>⟦MDeFPFQ⟧
 </p>
 </details>
-<div class="ask-ai">
-<button type="button" class="ask-ai-btn" aria-label="Ask AI about: When to set out">⟦tf2R4np⟧
-⟦D-UaFb9⟧
-</div>
+⟦kFv-7PT⟧
+</span>
 </section>
 <p class="pic-open">
 <button type="button" class="btn secondary">🖼️ <!-- -->Share as a picture</button>⟦nTN9TGC⟧
@@ -626,10 +622,8 @@
 </div>
 <div class="ask-row">
 <button class="link-btn small" aria-expanded="false">Why this rating?</button>⟦cbGKO69⟧
-<div class="ask-ai">
-<button type="button" class="ask-ai-btn" aria-label="Ask AI about: Almanac and Bazi">⟦-GAk_1u⟧
-⟦D-UaFb9⟧
-</div>
+⟦kFv-7PT⟧
+</span>
 </div>
 <div class="small" hidden="" data-ask-keep="true">⟦4WhRxG-⟧
 <p>The day in two-hour blocks. Each block is rated by the Chinese almanac&#x27;s lucky and unlucky hours and by your birth chart.<span class="gd-term">時辰, 黃道 and 黑道 hours</span>⟦0LTl1V7⟧
@@ -803,10 +797,8 @@
 </div>
 <div class="ask-row">
 ⟦cbGKO69⟧
-<div class="ask-ai">
-<button type="button" class="ask-ai-btn" aria-label="Ask AI about: Japanese">⟦eZxrwJI⟧
-⟦D-UaFb9⟧
-</div>
+⟦kFv-7PT⟧
+</span>
 </div>
 ⟦4WhRxG-⟧
 <p>The day in two-hour blocks, rated by the good and bad times of today in the six-day cycle.<span class="gd-term">刻, 六曜 大安 Great peace</span>⟦GJki0F2⟧
@@ -972,10 +964,8 @@
 </div>
 <div class="ask-row">
 ⟦cbGKO69⟧
-<div class="ask-ai">
-<button type="button" class="ask-ai-btn" aria-label="Ask AI about: Korean">⟦MwyCd-y⟧
-⟦D-UaFb9⟧
-</div>
+⟦kFv-7PT⟧
+</span>
 </div>
 ⟦4WhRxG-⟧
 <p>The day in two-hour blocks by local sun time, so each starts 20 minutes after the odd hour on the clock here. Each block is rated by the lucky and unlucky hours, the day&#x27;s helper hour and clashes with the day and your chart.<span class="gd-term">시, 황도시 and 흑도시, 귀인시</span>⟦46Z0Kg2⟧
@@ -1138,10 +1128,8 @@
 </div>
 <div class="ask-row">
 ⟦cbGKO69⟧
-<div class="ask-ai">
-<button type="button" class="ask-ai-btn" aria-label="Ask AI about: Feng shui">⟦otT_zaj⟧
-⟦D-UaFb9⟧
-</div>
+⟦kFv-7PT⟧
+</span>
 </div>
 ⟦4WhRxG-⟧
 <p>The day in two-hour blocks, each with its own star. Each block is rated by what its star means for this, by whether the hour clashes with the day and by any clash with your birth year.<span class="gd-term">時家紫白 hourly flying stars</span>⟦g-rsYk5⟧
@@ -1309,10 +1297,8 @@
 </div>
 <div class="ask-row">
 ⟦cbGKO69⟧
-<div class="ask-ai">
-<button type="button" class="ask-ai-btn" aria-label="Ask AI about: Zi Wei">⟦GFcl_97⟧
-⟦D-UaFb9⟧
-</div>
+⟦kFv-7PT⟧
+</span>
 </div>
 ⟦4WhRxG-⟧
 <p>The day in two-hour blocks. Each block is rated by whether the hour brings gain, power or recognition to the self part of your chart or the parts that support it, or an obstacle onto them, and whether the hour falls there.<span class="gd-term" lang="zh">流時, 化祿 化權 化科 化忌 · 命宮</span>⟦nkPgYCZ⟧
@@ -1511,10 +1497,8 @@
 </div>
 <div class="ask-row">
 ⟦cbGKO69⟧
-<div class="ask-ai">
-<button type="button" class="ask-ai-btn" aria-label="Ask AI about: Thai">⟦CnIlty0⟧
-⟦D-UaFb9⟧
-</div>
+⟦kFv-7PT⟧
+</span>
 </div>
 ⟦4WhRxG-⟧
 <p>The day in blocks of an hour and a half: eight by day from 06:00 and eight by night from 18:00. Each block is rated by the weekday you were born on and by the Moon. Before 06:00 it still counts as the night before, as Thai custom has it.<span class="gd-term" lang="th">ยามอัฐกาล, ทักษา, ฤกษ์</span>⟦YomxwXf⟧
@@ -1735,10 +1719,8 @@
 </div>
 <div class="ask-row">
 ⟦cbGKO69⟧
-<div class="ask-ai">
-<button type="button" class="ask-ai-btn" aria-label="Ask AI about: Indian">⟦IvWPNgZ⟧
-⟦D-UaFb9⟧
-</div>
+⟦kFv-7PT⟧
+</span>
 </div>
 ⟦4WhRxG-⟧
 <p>Day and night are each cut into eight stretches, from sunrise and from sunset, as most North Indian almanacs give them. The unlucky stretches are marked poor and the lucky midday stretch good. Before sunrise it still counts as the night before.<span class="gd-term">choghadiya, Rahu Kalam, Yamaganda, Gulika, Dur Muhurta, Vishti (Bhadra), Abhijit muhurta</span>⟦suJqhIp⟧
@@ -2048,10 +2030,8 @@
 </div>
 <div class="ask-row">
 ⟦cbGKO69⟧
-<div class="ask-ai">
-<button type="button" class="ask-ai-btn" aria-label="Ask AI about: Western">⟦30HDPef⟧
-⟦D-UaFb9⟧
-</div>
+⟦kFv-7PT⟧
+</span>
 </div>
 ⟦4WhRxG-⟧
 <p>Daylight and darkness are each cut into twelve equal hours, from sunrise and from sunset. Each hour belongs to a planet and is rated by what that planet is good for, and by whether the Moon is idle.<span class="gd-term">planetary hours, Moon void of course</span>⟦XF3G221⟧
@@ -2076,10 +2056,8 @@
 <p class="small muted gd-noslots">This art reads the whole day, not single hours.</p>⟦7XllcnS⟧
 <div class="ask-row">
 ⟦cbGKO69⟧
-<div class="ask-ai">
-<button type="button" class="ask-ai-btn" aria-label="Ask AI about: Numerology">⟦4DIzo93⟧
-⟦D-UaFb9⟧
-</div>
+⟦kFv-7PT⟧
+</span>
 </div>
 ⟦4WhRxG-⟧
 <p>Numerology rates whole days, not hours: the day&#x27;s numbers hold from midnight to midnight.<span class="gd-term">Personal and Universal Day</span>⟦whFBNRH⟧
@@ -2109,10 +2087,8 @@
 </p>
 <p>This rhyme calls it a good day for business.</p>⟦dCwErDC⟧
 <p class="small muted">ลงสำเภาไปค้า · <!-- -->From an old rhyme for remembering good days (ไชยฤกษ์). It has no part in the day’s rating.</p>⟦_xwv6H3⟧
-<div class="ask-ai">
-<button type="button" class="ask-ai-btn" aria-label="Ask AI about: Today’s elephant rhyme">⟦5wAzdrF⟧
-⟦D-UaFb9⟧
-</div>
+⟦kFv-7PT⟧
+</span>
 </details>
 <details class="today-luck" data-ask="true">⟦jEK0rWE⟧
 <summary>
@@ -2526,16 +2502,12 @@
 </p>
 <div class="ask-row">
 <a class="small" href="#read" data-no-ask="true">See your lifelong lucky colours under Me</a>⟦A2tqqAQ⟧
-<div class="ask-ai">
-<button type="button" class="ask-ai-btn" aria-label="Ask AI about: Lucky colours and numbers today">⟦LEwREk1⟧
-⟦D-UaFb9⟧
-</div>
+⟦kFv-7PT⟧
+</span>
 </div>
 </details>
-<div class="ask-ai ask-whole">⟦mb_dWng⟧
-<button type="button" class="ask-ai-btn" aria-label="Ask AI about the whole page: Today: Tuesday 15 December 2026">⟦lvNHaM3⟧
-<span aria-hidden="true">💬</span> <!-- -->Ask AI about the whole page</button>⟦QNjDX4e⟧
-</div>
+⟦kFv-7PT⟧
+</span>
 </div>
 
 ==================== Test (th) ====================
@@ -2601,10 +2573,8 @@
 ⟦tL3YnXu⟧
 <button class="btn secondary">เพิ่มช่วงดี 2 ช่วงของวันนี้ลงปฏิทิน</button> <span class="muted">ดาวน์โหลดไฟล์ปฏิทิน (.ics) ที่เปิดในปฏิทินมือถือได้</span>
 </div>
-<div class="ask-ai">
-<button type="button" class="ask-ai-btn" aria-label="Ask AI about: ภาพรวมวันนี้">⟦xDhUkJz⟧
-⟦D-UaFb9⟧
-</div>
+⟦kFv-7PT⟧
+</span>
 </div>
 ⟦YHSkg8X⟧
 <h3>ออกจากบ้านตอนไหนดี</h3>⟦uCkH7dS⟧
@@ -2681,10 +2651,8 @@
 <p>เวลาของดวงไทยส่วนอื่นในหน้านี้มาจากอีกตาราง ซึ่งแบ่งเวลาคนละแบบ ตารางนี้ใช้ดูตอนออกจากบ้าน ส่วนอีกตารางใช้ดูเรื่องที่จะทำ ถ้ามีนัดแล้ว ไปตามนัดได้เลย<!-- --> <span class="today-term">ยามอัฐกาล</span>⟦qLL3J0M⟧
 </p>
 </details>
-<div class="ask-ai">
-<button type="button" class="ask-ai-btn" aria-label="Ask AI about: ออกจากบ้านตอนไหนดี">⟦DsivuI8⟧
-⟦D-UaFb9⟧
-</div>
+⟦kFv-7PT⟧
+</span>
 </section>
 <p class="pic-open">
 ⟦nTN9TGC⟧
@@ -3165,10 +3133,8 @@
 </div>
 <div class="ask-row">
 <button class="link-btn small" aria-expanded="false">ทำไมได้คะแนนนี้</button>⟦HSsXI2l⟧
-<div class="ask-ai">
-<button type="button" class="ask-ai-btn" aria-label="Ask AI about: ปฏิทินจีนและดวงจีน">⟦V2o6VQK⟧
-⟦D-UaFb9⟧
-</div>
+⟦kFv-7PT⟧
+</span>
 </div>
 ⟦4WhRxG-⟧
 ⟦0LTl1V7⟧
@@ -3342,10 +3308,8 @@
 </div>
 <div class="ask-row">
 ⟦HSsXI2l⟧
-<div class="ask-ai">
-<button type="button" class="ask-ai-btn" aria-label="Ask AI about: ญี่ปุ่น">⟦H6Ip_0t⟧
-⟦D-UaFb9⟧
-</div>
+⟦kFv-7PT⟧
+</span>
 </div>
 ⟦4WhRxG-⟧
 ⟦GJki0F2⟧
@@ -3511,10 +3475,8 @@
 </div>
 <div class="ask-row">
 ⟦HSsXI2l⟧
-<div class="ask-ai">
-<button type="button" class="ask-ai-btn" aria-label="Ask AI about: เกาหลี">⟦IbXT9Ay⟧
-⟦D-UaFb9⟧
-</div>
+⟦kFv-7PT⟧
+</span>
 </div>
 ⟦4WhRxG-⟧
 ⟦46Z0Kg2⟧
@@ -3677,10 +3639,8 @@
 </div>
 <div class="ask-row">
 ⟦HSsXI2l⟧
-<div class="ask-ai">
-<button type="button" class="ask-ai-btn" aria-label="Ask AI about: ฮวงจุ้ย">⟦ZqR5PXX⟧
-⟦D-UaFb9⟧
-</div>
+⟦kFv-7PT⟧
+</span>
 </div>
 ⟦4WhRxG-⟧
 ⟦g-rsYk5⟧
@@ -3848,10 +3808,8 @@
 </div>
 <div class="ask-row">
 ⟦HSsXI2l⟧
-<div class="ask-ai">
-<button type="button" class="ask-ai-btn" aria-label="Ask AI about: จื่อเวย">⟦LzUesEF⟧
-⟦D-UaFb9⟧
-</div>
+⟦kFv-7PT⟧
+</span>
 </div>
 ⟦4WhRxG-⟧
 ⟦nkPgYCZ⟧
@@ -4050,10 +4008,8 @@
 </div>
 <div class="ask-row">
 ⟦HSsXI2l⟧
-<div class="ask-ai">
-<button type="button" class="ask-ai-btn" aria-label="Ask AI about: ไทย">⟦QEIPhQA⟧
-⟦D-UaFb9⟧
-</div>
+⟦kFv-7PT⟧
+</span>
 </div>
 ⟦4WhRxG-⟧
 ⟦YomxwXf⟧
@@ -4274,10 +4230,8 @@
 </div>
 <div class="ask-row">
 ⟦HSsXI2l⟧
-<div class="ask-ai">
-<button type="button" class="ask-ai-btn" aria-label="Ask AI about: อินเดีย">⟦cFyV1U-⟧
-⟦D-UaFb9⟧
-</div>
+⟦kFv-7PT⟧
+</span>
 </div>
 ⟦4WhRxG-⟧
 ⟦suJqhIp⟧
@@ -4587,10 +4541,8 @@
 </div>
 <div class="ask-row">
 ⟦HSsXI2l⟧
-<div class="ask-ai">
-<button type="button" class="ask-ai-btn" aria-label="Ask AI about: ตะวันตก">⟦lRhdYQ3⟧
-⟦D-UaFb9⟧
-</div>
+⟦kFv-7PT⟧
+</span>
 </div>
 ⟦4WhRxG-⟧
 ⟦XF3G221⟧
@@ -4615,10 +4567,8 @@
 <p class="small muted gd-noslots">ศาสตร์นี้ดูทั้งวัน ไม่แยกเป็นชั่วโมง</p>⟦oliLxrH⟧
 <div class="ask-row">
 ⟦HSsXI2l⟧
-<div class="ask-ai">
-<button type="button" class="ask-ai-btn" aria-label="Ask AI about: เลขศาสตร์">⟦BfAXWVp⟧
-⟦D-UaFb9⟧
-</div>
+⟦kFv-7PT⟧
+</span>
 </div>
 ⟦4WhRxG-⟧
 ⟦whFBNRH⟧
@@ -4648,10 +4598,8 @@
 </p>
 <p>ตำรานี้ว่าเป็นวันดีสำหรับค้าขาย</p>⟦z306Mee⟧
 <p class="small muted">ลงสำเภาไปค้า · <!-- -->จากตำราไชยฤกษ์ คำกลอนเก่าที่ใช้จำวันดี ไม่เกี่ยวกับคะแนนของวัน</p>⟦R_YPb0v⟧
-<div class="ask-ai">
-<button type="button" class="ask-ai-btn" aria-label="Ask AI about: ช้างแก้ววันนี้">⟦MV19lm3⟧
-⟦D-UaFb9⟧
-</div>
+⟦kFv-7PT⟧
+</span>
 </details>
 ⟦jEK0rWE⟧
 <summary>
@@ -5065,16 +5013,12 @@
 </p>
 <div class="ask-row">
 <a class="small" href="#read" data-no-ask="true">ดูสีมงคลประจำตัวได้ในหน้าดวงของฉัน</a>⟦48ouNnv⟧
-<div class="ask-ai">
-<button type="button" class="ask-ai-btn" aria-label="Ask AI about: สีมงคลและเลขมงคลวันนี้">⟦8VVPCOx⟧
-⟦D-UaFb9⟧
-</div>
+⟦kFv-7PT⟧
+</span>
 </div>
 </details>
-⟦mb_dWng⟧
-<button type="button" class="ask-ai-btn" aria-label="Ask AI about the whole page: วันนี้: วันอังคารที่ 15 ธันวาคม 2569">⟦kQwdFgR⟧
-⟦QNjDX4e⟧
-</div>
+⟦kFv-7PT⟧
+</span>
 </div>
 
 ==================== London 1987 (en) ====================
@@ -5140,10 +5084,8 @@
 ⟦tL3YnXu⟧
 <button class="btn secondary">Add today’s 4 good stretches to my calendar</button> <span class="muted">Downloads a calendar file (.ics) that a phone calendar can open.</span>
 </div>
-<div class="ask-ai">
-⟦EVg8E12⟧
-⟦D-UaFb9⟧
-</div>
+⟦kFv-7PT⟧
+</span>
 </div>
 ⟦YHSkg8X⟧
 ⟦JJUnRdE⟧
@@ -5220,10 +5162,8 @@
 ⟦MDeFPFQ⟧
 </p>
 </details>
-<div class="ask-ai">
-⟦tf2R4np⟧
-⟦D-UaFb9⟧
-</div>
+⟦kFv-7PT⟧
+</span>
 </section>
 <p class="pic-open">
 ⟦nTN9TGC⟧
@@ -5740,10 +5680,8 @@
 </div>
 <div class="ask-row">
 ⟦cbGKO69⟧
-<div class="ask-ai">
-⟦-GAk_1u⟧
-⟦D-UaFb9⟧
-</div>
+⟦kFv-7PT⟧
+</span>
 </div>
 ⟦4WhRxG-⟧
 ⟦0LTl1V7⟧
@@ -5917,10 +5855,8 @@
 </div>
 <div class="ask-row">
 ⟦cbGKO69⟧
-<div class="ask-ai">
-⟦eZxrwJI⟧
-⟦D-UaFb9⟧
-</div>
+⟦kFv-7PT⟧
+</span>
 </div>
 ⟦4WhRxG-⟧
 ⟦GJki0F2⟧
@@ -6089,10 +6025,8 @@
 </div>
 <div class="ask-row">
 ⟦cbGKO69⟧
-<div class="ask-ai">
-⟦MwyCd-y⟧
-⟦D-UaFb9⟧
-</div>
+⟦kFv-7PT⟧
+</span>
 </div>
 ⟦4WhRxG-⟧
 ⟦46Z0Kg2⟧
@@ -6258,10 +6192,8 @@
 </div>
 <div class="ask-row">
 ⟦cbGKO69⟧
-<div class="ask-ai">
-⟦otT_zaj⟧
-⟦D-UaFb9⟧
-</div>
+⟦kFv-7PT⟧
+</span>
 </div>
 ⟦4WhRxG-⟧
 ⟦g-rsYk5⟧
@@ -6429,10 +6361,8 @@
 </div>
 <div class="ask-row">
 ⟦cbGKO69⟧
-<div class="ask-ai">
-⟦GFcl_97⟧
-⟦D-UaFb9⟧
-</div>
+⟦kFv-7PT⟧
+</span>
 </div>
 ⟦4WhRxG-⟧
 ⟦nkPgYCZ⟧
@@ -6631,10 +6561,8 @@
 </div>
 <div class="ask-row">
 ⟦cbGKO69⟧
-<div class="ask-ai">
-⟦CnIlty0⟧
-⟦D-UaFb9⟧
-</div>
+⟦kFv-7PT⟧
+</span>
 </div>
 ⟦4WhRxG-⟧
 ⟦YomxwXf⟧
@@ -6825,10 +6753,8 @@
 </div>
 <div class="ask-row">
 ⟦cbGKO69⟧
-<div class="ask-ai">
-⟦IvWPNgZ⟧
-⟦D-UaFb9⟧
-</div>
+⟦kFv-7PT⟧
+</span>
 </div>
 ⟦4WhRxG-⟧
 ⟦suJqhIp⟧
@@ -7138,10 +7064,8 @@
 </div>
 <div class="ask-row">
 ⟦cbGKO69⟧
-<div class="ask-ai">
-⟦30HDPef⟧
-⟦D-UaFb9⟧
-</div>
+⟦kFv-7PT⟧
+</span>
 </div>
 ⟦4WhRxG-⟧
 ⟦XF3G221⟧
@@ -7169,10 +7093,8 @@
 ⟦7XllcnS⟧
 <div class="ask-row">
 ⟦cbGKO69⟧
-<div class="ask-ai">
-⟦4DIzo93⟧
-⟦D-UaFb9⟧
-</div>
+⟦kFv-7PT⟧
+</span>
 </div>
 ⟦4WhRxG-⟧
 ⟦whFBNRH⟧
@@ -7205,10 +7127,8 @@
 </p>
 ⟦dCwErDC⟧
 ⟦_xwv6H3⟧
-<div class="ask-ai">
-⟦5wAzdrF⟧
-⟦D-UaFb9⟧
-</div>
+⟦kFv-7PT⟧
+</span>
 </details>
 ⟦jEK0rWE⟧
 <summary>
@@ -7620,16 +7540,12 @@
 </p>
 <div class="ask-row">
 ⟦A2tqqAQ⟧
-<div class="ask-ai">
-⟦LEwREk1⟧
-⟦D-UaFb9⟧
-</div>
+⟦kFv-7PT⟧
+</span>
 </div>
 </details>
-⟦mb_dWng⟧
-⟦lvNHaM3⟧
-⟦QNjDX4e⟧
-</div>
+⟦kFv-7PT⟧
+</span>
 </div>
 
 ==================== London 1987 (th) ====================
@@ -7695,10 +7611,8 @@
 ⟦tL3YnXu⟧
 <button class="btn secondary">เพิ่มช่วงดี 4 ช่วงของวันนี้ลงปฏิทิน</button> <span class="muted">ดาวน์โหลดไฟล์ปฏิทิน (.ics) ที่เปิดในปฏิทินมือถือได้</span>
 </div>
-<div class="ask-ai">
-⟦xDhUkJz⟧
-⟦D-UaFb9⟧
-</div>
+⟦kFv-7PT⟧
+</span>
 </div>
 ⟦YHSkg8X⟧
 ⟦uCkH7dS⟧
@@ -7775,10 +7689,8 @@
 ⟦qLL3J0M⟧
 </p>
 </details>
-<div class="ask-ai">
-⟦DsivuI8⟧
-⟦D-UaFb9⟧
-</div>
+⟦kFv-7PT⟧
+</span>
 </section>
 <p class="pic-open">
 ⟦nTN9TGC⟧
@@ -8295,10 +8207,8 @@
 </div>
 <div class="ask-row">
 ⟦HSsXI2l⟧
-<div class="ask-ai">
-⟦V2o6VQK⟧
-⟦D-UaFb9⟧
-</div>
+⟦kFv-7PT⟧
+</span>
 </div>
 ⟦4WhRxG-⟧
 ⟦0LTl1V7⟧
@@ -8472,10 +8382,8 @@
 </div>
 <div class="ask-row">
 ⟦HSsXI2l⟧
-<div class="ask-ai">
-⟦H6Ip_0t⟧
-⟦D-UaFb9⟧
-</div>
+⟦kFv-7PT⟧
+</span>
 </div>
 ⟦4WhRxG-⟧
 ⟦GJki0F2⟧
@@ -8644,10 +8552,8 @@
 </div>
 <div class="ask-row">
 ⟦HSsXI2l⟧
-<div class="ask-ai">
-⟦IbXT9Ay⟧
-⟦D-UaFb9⟧
-</div>
+⟦kFv-7PT⟧
+</span>
 </div>
 ⟦4WhRxG-⟧
 ⟦46Z0Kg2⟧
@@ -8813,10 +8719,8 @@
 </div>
 <div class="ask-row">
 ⟦HSsXI2l⟧
-<div class="ask-ai">
-⟦ZqR5PXX⟧
-⟦D-UaFb9⟧
-</div>
+⟦kFv-7PT⟧
+</span>
 </div>
 ⟦4WhRxG-⟧
 ⟦g-rsYk5⟧
@@ -8984,10 +8888,8 @@
 </div>
 <div class="ask-row">
 ⟦HSsXI2l⟧
-<div class="ask-ai">
-⟦LzUesEF⟧
-⟦D-UaFb9⟧
-</div>
+⟦kFv-7PT⟧
+</span>
 </div>
 ⟦4WhRxG-⟧
 ⟦nkPgYCZ⟧
@@ -9186,10 +9088,8 @@
 </div>
 <div class="ask-row">
 ⟦HSsXI2l⟧
-<div class="ask-ai">
-⟦QEIPhQA⟧
-⟦D-UaFb9⟧
-</div>
+⟦kFv-7PT⟧
+</span>
 </div>
 ⟦4WhRxG-⟧
 ⟦YomxwXf⟧
@@ -9380,10 +9280,8 @@
 </div>
 <div class="ask-row">
 ⟦HSsXI2l⟧
-<div class="ask-ai">
-⟦cFyV1U-⟧
-⟦D-UaFb9⟧
-</div>
+⟦kFv-7PT⟧
+</span>
 </div>
 ⟦4WhRxG-⟧
 ⟦suJqhIp⟧
@@ -9693,10 +9591,8 @@
 </div>
 <div class="ask-row">
 ⟦HSsXI2l⟧
-<div class="ask-ai">
-⟦lRhdYQ3⟧
-⟦D-UaFb9⟧
-</div>
+⟦kFv-7PT⟧
+</span>
 </div>
 ⟦4WhRxG-⟧
 ⟦XF3G221⟧
@@ -9724,10 +9620,8 @@
 ⟦oliLxrH⟧
 <div class="ask-row">
 ⟦HSsXI2l⟧
-<div class="ask-ai">
-⟦BfAXWVp⟧
-⟦D-UaFb9⟧
-</div>
+⟦kFv-7PT⟧
+</span>
 </div>
 ⟦4WhRxG-⟧
 ⟦whFBNRH⟧
@@ -9760,10 +9654,8 @@
 </p>
 ⟦z306Mee⟧
 ⟦R_YPb0v⟧
-<div class="ask-ai">
-⟦MV19lm3⟧
-⟦D-UaFb9⟧
-</div>
+⟦kFv-7PT⟧
+</span>
 </details>
 ⟦jEK0rWE⟧
 <summary>
@@ -10175,14 +10067,10 @@
 </p>
 <div class="ask-row">
 ⟦48ouNnv⟧
-<div class="ask-ai">
-⟦8VVPCOx⟧
-⟦D-UaFb9⟧
-</div>
+⟦kFv-7PT⟧
+</span>
 </div>
 </details>
-⟦mb_dWng⟧
-⟦kQwdFgR⟧
-⟦QNjDX4e⟧
-</div>
+⟦kFv-7PT⟧
+</span>
 </div>

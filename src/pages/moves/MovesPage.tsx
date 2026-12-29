@@ -19,6 +19,7 @@ import { ThaiWay } from '../../shared/lens/LensNote.tsx'
 import { useBirthPerson } from '../birth/helpers.ts'
 import { openChant } from '../chants/handoff.ts'
 import { openPlace } from '../pray/handoff.ts'
+import { LaterPart } from '../../shared/read/LaterPart.tsx'
 import { Lines, Part, ShelfIntro, Sources } from '../shelf/Shelf.tsx'
 import { useClock } from '../today/useClock.ts'
 import { MoveList, MoveOwn } from './MoveOwn.tsx'
@@ -149,7 +150,7 @@ export default function MovesPage({ go }: TabProps) {
         </section>
       )}
 
-      <Part title={w.datesTitle} ask={ask}>
+      <LaterPart title={w.datesTitle} ask={ask}>
         <p>{w.datesIntro(today.year + YEARS_ON)}</p>
         {still.map((s) => (
           <p key={`${s.planet}${s.year}`}>
@@ -161,16 +162,16 @@ export default function MovesPage({ go }: TabProps) {
             <MoveList moves={all.filter((m) => m.planet === p)} rising={rising} chart={chart} nowMs={nowMs} />
           </Fold>
         ))}
-      </Part>
+      </LaterPart>
 
-      <Part title={w.whyTitle} ask="nobody">
+      <LaterPart title={w.whyTitle} ask="nobody">
         <Lines items={[...w.why]} />
         <Fold title={w.bothTitle}>
           <OtherDates year={today.year} />
         </Fold>
-      </Part>
+      </LaterPart>
 
-      <Part title={w.doTitle} ask="nobody">
+      <LaterPart title={w.doTitle} ask="nobody">
         <Lines items={[...w.doLines]} />
         <div className="moves-go">
           <button type="button" className="btn secondary" onClick={() => openChant(go, 'rahu')}>
@@ -180,7 +181,7 @@ export default function MovesPage({ go }: TabProps) {
             {w.toRahuTemple}
           </button>
         </div>
-      </Part>
+      </LaterPart>
 
       <AskAi whole="page" title={w.title} people={mine ? undefined : []} />
       <Fold title={w.sources}>

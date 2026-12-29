@@ -1,7 +1,7 @@
 // @vitest-environment happy-dom
 // Pages that work something long out in steps: the page draws at once and the same result follows.
 import { act } from 'react'
-import { box, drawLoaded } from '../testing/page.tsx'
+import { box, drawLoaded, showAll } from '../testing/page.tsx'
 import { expect, it, vi } from 'vitest'
 import '../arts/everyArt.ts'
 import { computeChart } from '../chart/engine/chart.ts'
@@ -14,6 +14,7 @@ it('Festivals draws first, with the list a moment later', async () => {
   await drawLoaded(<FestivalsPage go={() => {}} tabs={[]} />)
   await vi.waitFor(async () => {
     await act(async () => {})
+    showAll()
     expect(box.querySelectorAll('.shelf-card').length).toBeGreaterThan(20)
   }, 20_000)
   expect(box.querySelector('.moo-loading')).toBeNull()

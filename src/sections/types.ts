@@ -31,8 +31,6 @@ export interface TabEntry {
   Page: LazyExoticComponent<ComponentType<TabProps>>
   /** Old addresses that still open this tab: '#chart' opens Readings. */
   aliases?: readonly string[]
-  /** False for a tab that is not a link of its own (the home page itself). */
-  onHome?: boolean
 }
 
 /** One section in the registry. */

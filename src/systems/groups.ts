@@ -1,12 +1,9 @@
 // The arts grouped by where they came from, so arts of one tradition are read
 // together on one page. This file is the one place the groups are defined.
-import { useEffect, useState } from 'react'
-import { SYSTEMS } from './systems.ts'
 import { ART_BASE, ORDER } from '../arts/base.ts'
 import type { ArtId, CultureId } from '../arts/ids.ts'
 import { getLang, type Lang, type Tr } from '../i18n/lang.ts'
 import { GROUPS_TH } from './groups.th.ts'
-import { KEYS, read, write, type StorageKey } from '../core/store/index.ts'
 
 export type GroupId = CultureId
 
@@ -196,46 +193,3 @@ export const groupText = (g: GroupInfo, lang: Lang = getLang()): GroupInfo => {
 export function groupOfArt(id: ArtId): GroupId {
   return GROUPS.find((g) => g.arts.includes(id))!.id
 }
-
-interface GroupChoice {
-  group: GroupId | null
-  /** An art to open and scroll to once (from an old saved choice or the All systems page). */
-  focus: ArtId | null
-}
-
-const isGroup = (v: string | null | undefined): v is GroupId => GROUPS.some((g) => g.id === v)
-
-/** The app's own storage; tests pass a stand-in. */
-const APP_STORE = { getItem: (k: StorageKey) => read(k), setItem: (k: StorageKey, v: string) => write(k, v) }
-
-/** Reads the saved choice. An old saved art id still works: it opens that art's group at that art. */
-export function loadGroupChoice(store: { getItem(key: StorageKey): string | null } | undefined = APP_STORE): GroupChoice {
-  const v = store?.getItem(KEYS.group)
-  if (v === 'all') return { group: null, focus: null }
-  if (isGroup(v)) return { group: v, focus: null }
-  // The older saved choice: a single art id.
-  const old = store?.getItem(KEYS.system)
-  const art = SYSTEMS.find((s) => s.id === old)
-  if (art) return { group: groupOfArt(art.id), focus: art.id }
-  return { group: null, focus: null }
-}
-
-/** Saves a group to open next time the Readings tab opens (used by the culture buttons on the home page). */
-export function saveGroupChoice(group: GroupId | null, store: { setItem(key: StorageKey, value: string): void } | undefined = APP_STORE): void {
-  try {
-    store?.setItem(KEYS.group, group ?? 'all')
-  } catch {
-    /* storage blocked */
-  }
-}
-
-export function useGroupChoice(): [GroupChoice, (g: GroupId | null, focus?: ArtId | null) => void, () => void] {
-  const [c, set] = useState<GroupChoice>(() => loadGroupChoice())
-  useEffect(() => {
-    write(KEYS.group, c.group ?? 'all')
-  }, [c.group])
-  const choose = (group: GroupId | null, focus: ArtId | null = null) => set({ group, focus })
-  const clearFocus = () => set((x) => (x.focus ? { ...x, focus: null } : x))
-  return [c, choose, clearFocus]
-}
-

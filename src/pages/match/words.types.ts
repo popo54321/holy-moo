@@ -21,8 +21,6 @@ export interface MatchPageWords {
   compatibilityNeedsTwoPeople: string
   firstPerson: string
   changeAtTheTop: string
-  secondPerson: string
-  matchFor: string
   oneOfThesePeople: string
   copyTheComparison: string
   howTheScoresWork: string

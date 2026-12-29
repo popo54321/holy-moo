@@ -4,7 +4,7 @@
 // is empty. Thai and English.
 import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest'
 import { act } from 'react'
-import { TEST_PERSON, box, clear, draw, reset, savePeople } from '../../testing/page.tsx'
+import { TEST_PERSON, box, clear, draw, reset, savePeople, showAll } from '../../testing/page.tsx'
 import CharmsPage from '../charms/CharmsPage.tsx'
 import DreamsPage from '../dreams/DreamsPage.tsx'
 import PrayPage from '../pray/PrayPage.tsx'
@@ -18,11 +18,16 @@ import { STONES } from '../../sections/charms/data.ts'
 import { _resetLensCache } from '../../shared/lens/lens.ts'
 import { _resetDiaryCache } from '../../people/dreamDiary.ts'
 import { PLACES } from '../../sections/pray/data.ts'
+import { PRAY_WISHES } from '../../sections/pray/types.ts'
+import { last } from '../../shared/main/tabMemory.ts'
 
 beforeAll(() => {
   window.scrollTo = () => {}
 })
-afterEach(reset)
+afterEach(() => {
+  reset()
+  last.clear() // the pages remember their open tab for the visit
+})
 function show(el: React.ReactElement, lang: 'en' | 'th' = 'en') {
   localStorage.setItem('bazi.lang.v1', lang)
   draw(el)
@@ -32,19 +37,23 @@ const click = (text: string) => {
   if (!b) throw new Error(`no button “${text}”`)
   act(() => b.click())
 }
+const tab = (name: string) => act(() => [...box.querySelectorAll<HTMLButtonElement>('[role=tab]')].find((x) => x.textContent === name)!.click())
 
 describe('Charms', () => {
   it('lists the stones and opens one', () => {
     show(<CharmsPage />)
     expect(box.querySelector('[data-pose="bracelet"]')).toBeTruthy()
-    click('Stones') // the page opens on the charms since J34
+    tab('Stones')
+    showAll()
+    expect(box.querySelectorAll('.shelf-card')).toHaveLength(STONES.length)
     click('Rose quartz')
     expect(box.textContent).toContain('How to look after it')
     expect(box.textContent).toContain('How believers cleanse it')
   })
   it('says what a gem goes with', () => {
     show(<CharmsPage />)
-    click('Stones')
+    tab('Stones')
+    showAll()
     click('Ruby')
     expect(box.textContent).toContain('Goes with')
     expect(box.textContent).toContain('people born on Sunday')
@@ -52,7 +61,7 @@ describe('Charms', () => {
   it('makes a bracelet from the chart: stones, a bead ring, the size and which wrist', () => {
     savePeople(TEST_PERSON)
     show(<CharmsPage />)
-    click('Make a bracelet')
+    tab('Bracelet')
     const card = () => box.querySelector('.bracelet-card')!
     expect(card().textContent).toContain('A bracelet for')
     expect(card().textContent).toContain('Picked from the lucky colours')
@@ -86,7 +95,7 @@ describe('Charms', () => {
   })
   it('swaps a stone, keeps the swap when a stone is opened, and goes back to the suggested ones', () => {
     show(<CharmsPage />)
-    click('Make a bracelet')
+    tab('Bracelet')
     const names = () => [...box.querySelectorAll('.bracelet-stone')].map((b) => b.textContent)
     const before = names()
     act(() => box.querySelectorAll<HTMLButtonElement>('.bracelet-swap')[2].click())
@@ -123,7 +132,7 @@ describe('Charms', () => {
       localStorage.setItem('bazi.lens.v1', JSON.stringify({ lens, combine: false, chosen: true }))
       _resetLensCache()
       show(<CharmsPage />)
-      click('Make a bracelet')
+      tab('Bracelet')
       return box.textContent
     }
     // Zi Wei has no colours of its own.
@@ -149,7 +158,12 @@ describe('Places to pray', () => {
     expect(box.querySelector('[data-pose="wai"]')).toBeTruthy()
     // What to ask for is in view over the list (J47); the country sits behind "เปลี่ยนตัวเลือก" (Adjust, J20).
     expect(box.textContent).toContain('อยากขอเรื่องอะไร')
-    expect(box.querySelectorAll('.shelf-card').length).toBeGreaterThan(5)
+    // The topics asked for most stand first, and the rest are one tap away.
+    const topics = () => box.querySelectorAll('.shelf-topic:not(.topic-more)')
+    expect(topics()).toHaveLength(5)
+    act(() => box.querySelector<HTMLButtonElement>('.topic-more')!.click())
+    expect(topics()).toHaveLength(PRAY_WISHES.length + 1)
+    act(() => box.querySelector<HTMLButtonElement>('.topic-more')!.click())
     // A card has the first line; the rest is on the place's page.
     expect(box.querySelector('.shelf-card-text')!.textContent).toBe('ตั้งขึ้นในปี พ.ศ. 2499 ตอนสร้างโรงแรมเอราวัณ')
     click('เปลี่ยนตัวเลือก')
@@ -162,6 +176,8 @@ describe('Places to pray', () => {
     expect(topic.getAttribute('aria-pressed')).toBe('true')
     expect(box.querySelector('.shelf-adjust')!.textContent).toContain('ความรัก')
     expect(box.querySelector('.shelf-card strong')?.textContent).toBe('ศาลพระตรีมูรติ เซ็นทรัลเวิลด์')
+    showAll()
+    expect(box.querySelectorAll('.shelf-card').length).toBeGreaterThan(5)
     click('ศาลท้าวมหาพรหม')
     expect(box.textContent).toContain('ไหว้อย่างไร')
     expect(box.querySelector('.fold')!.textContent).toBe('ไม่เคยไปไหว้เทพฮินดู เริ่มแบบนี้')
@@ -189,18 +205,32 @@ describe('Signs and everyday beliefs', () => {
   it('lists the signs by topic, opens one with each tradition side by side, and shows the ways to undo bad luck', () => {
     show(<SignsPage />, 'th')
     expect(box.querySelector('[data-pose="lizard"]')).toBeTruthy()
+    // The topic is in view over the list; whose belief it is sits behind "เปลี่ยนตัวเลือก" (Adjust, J20).
+    expect(box.textContent).toContain('ลางแบบไหน')
     click('เปลี่ยนตัวเลือก')
-    expect(box.querySelector('.sheet')!.textContent).toContain('ลางแบบไหน')
+    expect(box.querySelector('.sheet')!.textContent).not.toContain('ลางแบบไหน')
+    expect([...box.querySelector('.sheet select')!.querySelectorAll('option')].map((o) => o.textContent)).toEqual(expect.arrayContaining(['ทั้งหมด', 'ไทย', 'จีน']))
+    click('เสร็จ')
     const topic = [...box.querySelectorAll<HTMLButtonElement>('.shelf-topic')].find((b) => b.textContent?.includes('สัตว์'))!
     act(() => topic.click())
-    click('เสร็จ')
     expect(box.querySelector('.shelf-card strong')?.textContent).toBe('จิ้งจกทัก')
     click('จิ้งจกทัก')
     expect(box.textContent).toContain('แต่ละความเชื่อว่าอย่างไร')
     expect(box.querySelectorAll('.sign-reading').length).toBeGreaterThan(2)
     click('กลับไปที่รายการ')
-    click('วิธีแก้เคล็ด')
+    tab('แก้เคล็ด')
     expect(box.textContent).toContain('ปล่อยปลา ปล่อยนก')
+  })
+  it('keeps the don’ts in a tab of their own, whatever topic is chosen among the signs', () => {
+    show(<SignsPage />)
+    const names = () => [...box.querySelectorAll('.shelf-card strong')].map((x) => x.textContent)
+    const taboos = SIGNS.filter((s) => s.topic === 'taboos').map((s) => s.names.en)
+    showAll()
+    expect(names()).toEqual(SIGNS.filter((s) => s.topic !== 'taboos').map((s) => s.names.en))
+    act(() => [...box.querySelectorAll<HTMLButtonElement>('.shelf-topic')].find((b) => b.textContent?.includes('Animals'))!.click())
+    tab('Don’ts')
+    showAll()
+    expect(names()).toEqual(taboos)
   })
   it('shows the eye-twitch tables in English', () => {
     show(<SignsPage />)
@@ -247,6 +277,7 @@ describe('the search box (J31)', () => {
     expect(box.textContent).toContain('ยังไม่มีเรื่อง “ฝันเห็นแมลงสาบ”')
     expect([...box.querySelectorAll('.shelf-offers button')].map((b) => b.textContent)).toEqual(['🦟 แมลงวันหรือยุง', '🐜 มด', '🐛 ตะขาบ'])
     press('ดูทั้งหมด')
+    showAll()
     expect(box.querySelectorAll('.shelf-card').length).toBeGreaterThan(100)
   })
   it('gives the helplines and no reading for a dream of being hurt', () => {
@@ -301,16 +332,24 @@ describe('more from a dream (J32)', () => {
   })
   it('opens “After a bad dream” with the customs and who to call, and comes back', () => {
     show(<DreamsPage />, 'th')
-    press('ฝันร้ายแล้วทำอย่างไรดี')
+    tab('ฝันร้าย')
     expect(box.querySelectorAll('.dream-custom')).toHaveLength(8)
     expect(box.querySelector('.shelf-detail')!.textContent).toContain('สมพรปากเถิด')
     expect(box.querySelector('a[href="tel:1323"]')).toBeTruthy()
-    press('กลับ')
+    tab('ค้นฝัน')
     expect(box.querySelector('.shelf-search')).toBeTruthy()
+  })
+  it('opens “After a bad dream” from a dream too, and goes back to that dream', () => {
+    openDream('snake')
+    const title = box.querySelector('.shelf-detail h2')!.textContent
+    press('After a bad dream')
+    expect(box.querySelectorAll('.dream-custom')).toHaveLength(8)
+    press('Back')
+    expect(box.querySelector('.shelf-detail h2')!.textContent).toBe(title)
   })
   it('keeps a diary: writes with a dream linked, shows it, edits and deletes it', () => {
     show(<DreamsPage />)
-    press('My dream diary')
+    tab('Diary')
     press('Write down a dream')
     fill('.dream-form textarea', 'A tiger came into my house')
     press('Tiger')
@@ -332,14 +371,19 @@ describe('more from a dream (J32)', () => {
   })
   it('brings back unsaved text after a tab switch or a restart, and asks before throwing it away', () => {
     show(<DreamsPage />)
-    press('My dream diary')
+    tab('Diary')
     press('Write down a dream')
     fill('.dream-form textarea', 'half a dream')
+    const text = () => box.querySelector<HTMLTextAreaElement>('.dream-form textarea')?.value
+    tab('Look up')
+    tab('Diary')
+    expect(text()).toBe('half a dream')
     clear()
     _resetDiaryCache()
+    last.clear()
     show(<DreamsPage />)
+    // The page opens on the search again, with the way to what was being written.
     press('My dream diary (not saved yet)')
-    const text = () => box.querySelector<HTMLTextAreaElement>('.dream-form textarea')?.value
     expect(text()).toBe('half a dream')
     expect(box.textContent).toContain('You were writing this and had not saved it yet.')
     press('Back to the list')
@@ -356,21 +400,21 @@ describe('more from a dream (J32)', () => {
   })
   it('keeps an unsaved change to an old entry apart from the entry, until it is saved', () => {
     show(<DreamsPage />)
-    press('My dream diary')
+    tab('Diary')
     press('Write down a dream')
     fill('.dream-form textarea', 'A tiger')
     act(() => box.querySelector<HTMLFormElement>('.dream-form')!.requestSubmit())
     press('Edit')
     fill('.dream-form textarea', 'A tiger, sleeping')
-    press('Back to the list')
-    press('My dream diary')
+    tab('Look up')
+    tab('Diary')
     expect(JSON.parse(localStorage.getItem('bazi.dreamDiary.v1')!).entries[0].text).toBe('A tiger')
     act(() => box.querySelector<HTMLFormElement>('.dream-form')!.requestSubmit())
     expect([...box.querySelectorAll('.dream-entry-text')].map((e) => e.textContent)).toEqual(['A tiger, sleeping'])
   })
   it('shows the helplines, and offers no readings, for an entry about harm', () => {
     show(<DreamsPage />, 'th')
-    press('ไดอารี่ความฝัน')
+    tab('ไดอารี่')
     press('เขียนความฝัน')
     fill('.dream-form textarea', 'ฝันเห็นงู แล้วตื่นมารู้สึกอยากตาย')
     expect(box.querySelector('.dream-form a[href="tel:1323"]')).toBeTruthy()

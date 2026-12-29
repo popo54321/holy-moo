@@ -1,6 +1,7 @@
 // @vitest-environment happy-dom
 // The Buddha of the birth year by Japanese custom (守り本尊, ROADMAP J91) on Your birthday.
 import { afterEach, beforeAll, describe, expect, it } from 'vitest'
+import { act } from 'react'
 import { box, clear, draw } from '../../testing/page.tsx'
 import { DEFAULT_FORM } from '../../chart/formState.ts'
 import { setLang } from '../../i18n/lang.ts'
@@ -12,8 +13,11 @@ beforeAll(() => {
   window.scrollTo = () => {}
 })
 afterEach(() => setLang('en'))
+/** It goes with the birth year, on that tab once there is a birth date. */
 function show() {
   draw(<BirthdayPage go={() => {}} tabs={[]} />)
+  const year = [...box.querySelectorAll<HTMLElement>('[role="tab"]')].find((b) => /^(Your year|ปีเกิด)$/.test(b.textContent!))
+  act(() => year?.click())
   return box.querySelector('.year-buddha')?.textContent ?? null
 }
 const born = (date: string) => setActive(addPerson({ ...DEFAULT_FORM, name: 'Nid', date, time: '12:00', timeUnknown: true }))

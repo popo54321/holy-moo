@@ -1,15 +1,13 @@
-import { describe, expect, it, vi } from 'vitest'
+// @vitest-environment happy-dom
+import { act } from 'react'
+import { afterEach, describe, expect, it } from 'vitest'
 import '../../arts/everyArt.ts'
-import { renderToString } from 'react-dom/server'
+import { box, choose, draw, reset } from '../../testing/page.tsx'
 import LearnPage from './LearnPage.tsx'
 import { ARTICLES, ARTICLES_TH, articlesFor } from '../../learn/articles/index.ts'
 import { itemText } from '../../learn/types.ts'
 
-// Server rendering reads the language from the server snapshot (always English), so the page test forces Thai here.
-vi.mock('../../i18n/lang.ts', async (orig) => {
-  const real = await orig<typeof import('../../i18n/lang.ts')>()
-  return { ...real, useLang: () => ['th', real.setLang] as const }
-})
+afterEach(reset)
 
 const ENGLISH = /\b(the|and|your|you|is|are|of|to|with|from|this|that|chart|reading|undefined|NaN)\b/i
 const thai = (s: string) => (s.match(/[฀-๿]/g) ?? []).length
@@ -56,9 +54,13 @@ describe('About the arts in Thai', () => {
   })
 
   it('shows the page in Thai', () => {
-    const html = renderToString(<LearnPage />)
+    choose('all', 'th')
+    draw(<LearnPage />)
+    act(() => box.querySelector<HTMLButtonElement>('.learn-more')!.click())
+    const html = box.innerHTML
     for (const a of ARTICLES_TH) expect(html).toContain(`>${a.name}</button>`)
-    expect(html).toContain(ARTICLES_TH[0].sections[0].heading)
+    // The page opens on the main tradition's article: the Thai one, for a Thai reader who hasn't picked another.
+    for (const s of ARTICLES_TH.find((a) => a.id === 'thai')!.sections) expect(html).toContain(`>${s.heading}</span>`)
     for (const t of ['ศัพท์ที่ควรรู้', 'อ่านเพิ่มเติม']) expect(html).toContain(t)
     for (const t of ['Words to know', 'Further reading', 'On this page']) expect(html).not.toContain(t)
   })

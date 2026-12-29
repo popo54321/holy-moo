@@ -28,7 +28,7 @@ import { noneHas } from '../../arts/registry.ts'
 import { EachOnItsOwn } from '../../shared/lens/LensSwitch.tsx'
 import { FAMILIES, familyOf, groupOfArt } from '../../systems/groups.ts'
 import { combinedSlots, nextGood, slotAt } from './today.ts'
-import { readsHours } from './dayCard.ts'
+import { artShown, readsHours } from './dayCard.ts'
 import { addDays, isoOf, todayAt, weekdayOf, ymdOf } from '../../core/time/index.ts'
 import { todayEvents } from '../gooddays/calendarFile.ts'
 import { pick, tr, useLang, type Tr } from '../../i18n/lang.ts'
@@ -52,6 +52,11 @@ import EachArtAnswer from './EachArtAnswer.tsx'
 import { AskAi } from '../../shared/askai/AskAi.tsx'
 import { TODAY_PAGE_WORDS as W } from './words.ts'
 import { Native } from '../../shared/Native.tsx'
+import { useMain } from '../../shared/main/main.ts'
+import { Others } from '../../shared/main/Others.tsx'
+import { saysOf } from '../../shared/day/says.ts'
+import { DAY_WORDS } from '../../shared/day/words.ts'
+import { Fold } from '../../shared/answer/Fold.tsx'
 
 /**
  * The person's reading for one day: every art's verdict, the hours, lucky
@@ -103,6 +108,12 @@ export function DayReading({ iso: day, head, after, wide = false, askAll = false
   const ids = arts.map((a) => a.art)
   /** One art is read, so nothing on the page speaks of several arts agreeing. */
   const solo = arts.length === 1
+  // With several arts apart, the main tradition's own full answer comes first and the others wait under it.
+  const main = useMain()
+  const lead = !oneAnswer && !solo && arts.length ? (main.artOf(ids) ?? artShown(ids, lens.arts, lang)) : null
+  /** What the answer card speaks of. */
+  const shown = lead ? answerOfOne(whole, lead, own) : whole
+  const shownIds = shown.arts.map((a) => a.art)
   // The nearest day every tradition agrees on, worked out only when a split is shown, once per row.
   const nearest = (row: string) =>
     memoBy(arts, `nearest|${own}|${row}`, () => {
@@ -111,14 +122,14 @@ export function DayReading({ iso: day, head, after, wide = false, askAll = false
     })
   const hourOpts = { person, purpose, own }
   const together = combinedSlots(arts, lang, hourOpts)
-  const here = live ? slotAt(together, nowMinute) : undefined
-  const next = live ? nextGood(together, nowMinute) : undefined
-  const goodStretches = (waking ? wakingSlots(together) : together).filter((s) => s.rating === 'good')
-  const byGroup = FAMILIES.map((g) => ({ g, arts: arts.filter((a) => familyOf(groupOfArt(a.art)).id === g.id) })).filter((x) => x.arts.length)
+  const answered = lead ? combinedSlots(shown.arts, lang, hourOpts) : together
+  const here = live ? slotAt(answered, nowMinute) : undefined
+  const next = live ? nextGood(answered, nowMinute) : undefined
+  const goodStretches = (waking ? wakingSlots(answered) : answered).filter((s) => s.rating === 'good')
   const noSlots = arts.filter((a) => !a.slots?.length)
   // The calendar file follows the app's language, as Good days' does: Thai uses the screen's own plain words,
   // English the ordinary wording, so it is built from a run of its own.
-  const fileArts = lang === 'th' ? arts : memoBy(arts, 'file', () => ids.map((a) => run(a, { ...ctx, plain: false }, purpose)).filter((a): a is ArtDay => !!a))
+  const fileArts = lang === 'th' ? shown.arts : memoBy(shown.arts, 'file', () => shownIds.map((a) => run(a, { ...ctx, plain: false }, purpose)).filter((a): a is ArtDay => !!a))
   // A day already gone has no good times left to add; a day ahead keeps all of them.
   const fileFrom = minute ?? (iso > now.placeIso ? -1 : 1440)
   const events = todayEvents(date, combinedSlots(fileArts, lang, hourOpts), fileFrom, fileArts, { purpose, place, lang, name: who && person ? who.name : undefined, waking })
@@ -127,18 +138,20 @@ export function DayReading({ iso: day, head, after, wide = false, askAll = false
   const when = live ? 'today' : iso === isoOf(addDays(now.date, 1)) ? 'tomorrow' : 'other'
   const personal = dailyArt(arts.map((a) => a.art))
   const ownDay = (named: boolean) => {
-    const daily = oneAnswer ? dailyOf(whole) : personal && person ? dailyOf(answerOfOne(whole, personal, own)) : null
+    const daily = oneAnswer || lead ? dailyOf(shown) : personal && person ? dailyOf(answerOfOne(whole, personal, own)) : null
     return daily && <DayOwn daily={daily} iso={iso} when={when} lang={lang} named={named} best={oneAnswer ? solo : true} />
   }
+  // The daily reading of an art behind the main one stays, with the others.
+  const otherOwn = lead && personal && personal !== lead && person ? dailyOf(answerOfOne(whole, personal, own)) : null
   // Answer first (ROADMAP J18): one card with the verdict, the good hours and what to do.
   const answer = (
     <>
-      {arts.length > 1 && !lens.combined && <EachOnItsOwn lang={lang} />}
-      {grade && ag && (
+      {arts.length > 1 && !lens.combined && !lead && <EachOnItsOwn lang={lang} />}
+      {shown.grade && shown.ag && (
         <DayVerdict
-          grade={grade}
-          head={about(ag.head)}
-          sentence={daySentence(ag, lang)}
+          grade={shown.grade}
+          head={about(shown.ag.head)}
+          sentence={daySentence(shown.ag, lang)}
           nearest={nearest}
           lang={lang}
           aim={aim}
@@ -147,21 +160,34 @@ export function DayReading({ iso: day, head, after, wide = false, askAll = false
           next={next}
           nowMinute={nowMinute}
           goodStretches={goodStretches}
-          hasHours={readsHours(arts)}
+          hasHours={readsHours(shown.arts)}
           events={events}
           iso={iso}
           purpose={purpose}
           ctx={ctx}
-          arts={ids}
+          arts={shownIds}
           own={own}
-          word={solo ? arts[0].word : undefined}
-          silent={about(noViewLine(arts))}
+          word={shownIds.length === 1 ? shown.arts[0].word : undefined}
+          silent={about(noViewLine(shown.arts))}
         >
-          {ownDay(!solo)}
+          {ownDay(!solo && !lead)}
         </DayVerdict>
       )}
-      {!oneAnswer && arts.length > 1 && <EachArtAnswer arts={arts} aim={aim} live={live} lang={lang} />}
-      {!oneAnswer && arts.length > 1 && personal && person && (
+      {lead && (
+        <Others about={live ? 'today' : 'day'} says={saysOf(arts, () => '')} agreeDay={() => nearestAgreedDay('purpose', ctx, ids, { own })}>
+          <EachArtAnswer arts={arts} aim={aim} live={live} lang={lang} />
+          {otherOwn && (
+            <div className="card" data-ask>
+              <h3 className="own-title">{artName(personal!)}</h3>
+              <DayOwn daily={otherOwn} iso={iso} when={when} lang={lang} named={false} best />
+            </div>
+          )}
+          <EachOnItsOwn lang={lang} />
+        </Others>
+      )}
+      {solo && <Others about={live ? 'today' : 'day'} says={saysOf(arts, () => '')} />}
+      {!oneAnswer && !lead && arts.length > 1 && <EachArtAnswer arts={arts} aim={aim} live={live} lang={lang} />}
+      {!oneAnswer && !lead && arts.length > 1 && personal && person && (
         <div className="card" data-ask>
           <h3 className="own-title">{artName(personal)}</h3>
           {ownDay(false)}
@@ -177,10 +203,24 @@ export function DayReading({ iso: day, head, after, wide = false, askAll = false
   const share = arts.length > 0 && (
     <SharePicture
       name={`holy-moo-${iso}`}
-      card={() => dayCard({ iso, live, grade, arts, aim, luck: dayLuck(date, weekday, person, lens.arts), lang })}
+      card={() => dayCard({ iso, live, grade: shown.grade, arts: shown.arts, aim, luck: dayLuck(date, weekday, person, lens.arts), lang })}
       people={who ? [cardPerson(who.person, who.index, lang)] : []}
     />
   )
+  /** Each art through the day, family by family. */
+  const hoursOf = (some: readonly ArtDay[]) =>
+    FAMILIES.map((g) => ({ g, arts: some.filter((a) => familyOf(groupOfArt(a.art)).id === g.id) }))
+      .filter((x) => x.arts.length)
+      .map(({ g, arts: list }) => (
+            <div key={g.id} className="gd-culture">
+              <h4 className="gd-culture-name">
+                {tr(g.name)} <Native of={g.native} name={tr(g.name)} className="today-term" />
+              </h4>
+              {list.map((a) => (
+                <TodayArt key={a.art} a={a} aim={aim} waking={saved.waking} now={minute} today={live} />
+              ))}
+            </div>
+          ))
   // "Why?": the topics, the hours of all the arts together and each art through the day.
   const why = (
     <>
@@ -209,16 +249,15 @@ export function DayReading({ iso: day, head, after, wide = false, askAll = false
 
           <h3>{solo ? w.theDayHourByHour : w.eachArtThroughDay}</h3>
           <p className="small muted" data-no-ask>{w.barsHelp(tr(aim))}</p>
-          {byGroup.map(({ g, arts: list }) => (
-            <div key={g.id} className="gd-culture">
-              <h4 className="gd-culture-name">
-                {tr(g.name)} <Native of={g.native} name={tr(g.name)} className="today-term" />
-              </h4>
-              {list.map((a) => (
-                <TodayArt key={a.art} a={a} aim={aim} waking={saved.waking} now={minute} today={live} />
-              ))}
-            </div>
-          ))}
+          {/* The main tradition's hours, and the others' in a fold. */}
+          {lead && shown.arts.map((a) => <TodayArt key={a.art} a={a} aim={aim} waking={saved.waking} now={minute} today={live} />)}
+          {lead ? (
+            <Fold title={pick(DAY_WORDS, lang).othersByHour} eager>
+              {hoursOf(arts.filter((a) => a.art !== lead))}
+            </Fold>
+          ) : (
+            hoursOf(arts)
+          )}
           <p className="small muted">{w.hoursCaveat}</p>
           <details className="today-details small">
             <summary>{w.detailsHowEachArt}</summary>

@@ -10,6 +10,8 @@ vi.mock('../../i18n/lang.ts', async (orig) => {
   const real = await orig<typeof import('../../i18n/lang.ts')>()
   return { ...real, useLang: () => [real.getLang(), real.setLang] as const }
 })
+// Drawn to a string, so the days are read at once and not a few at a time.
+vi.mock('../../shared/useInSteps.ts', () => import('../../shared/atOnce.ts'))
 import { renderToString } from 'react-dom/server'
 import { inLang } from '../../golden/fixtures.ts'
 import GoodDaysView from './GoodDaysView.tsx'
@@ -18,6 +20,7 @@ import ChartForm from '../../chart/ChartForm.tsx'
 import { BUILT_IN_PLACES } from '../../chart/engine/places.ts'
 import { DEFAULT_FORM } from '../../chart/formState.ts'
 import { BANGKOK } from '../../core/time/index.ts'
+import { askGoodDays, clearGoodDaysAsk } from './handoff.ts'
 import { timesPlace } from './timesPlace.ts'
 import { dayEvents } from './calendarFile.ts'
 import { toIcs } from '../../calendar/ics.ts'
@@ -48,11 +51,11 @@ describe('Good days times for any town', () => {
   })
 
   it('offers another town in Thai and English, next to Bangkok and the birth place, in the Adjust panel', () => {
-    // Since J20 the search sits in the panel behind Adjust (SearchControls); the page shows what it searches for.
+    // The town sits in the panel behind Adjust (SearchControls); what for, who for and when stand in the open on the page.
     const controls = (lang: 'en' | 'th') => (
       <SearchControls
         search={{ purposeId: 'contract', from: '2026-12-15', daysText: '30', when: 'all', sortBy: 'score', placeChoice: 'bangkok', town: null, daytime: false, useChart: true }}
-        set={() => {}} span={30} place={BANGKOK} placeName="Bangkok" who={null} lang={lang}
+        set={() => {}} span={30} place={BANGKOK} placeName="Bangkok" who={null} rest lang={lang}
       />
     )
     const th = inLang('th', () => renderToString(controls('th')))
@@ -60,10 +63,17 @@ describe('Good days times for any town', () => {
     expect(th).toContain('ที่เกิด')
     expect(th).toContain('เมืองอื่น…')
     expect(inLang('en', () => renderToString(controls('en')))).toContain('Another town…')
+    askGoodDays({ purpose: 'contract', from: '2026-12-15', days: 30 })
     const page = inLang('en', () => renderToString(<GoodDaysView />))
+    clearGoodDaysAsk()
     expect(page).toContain('What for: Signing a contract or deal · 30 days from 15 Dec 2026')
+    const text = page.replace(/<[^>]*>/g, '')
+    expect(text).toContain('What forSigning a contract or deal')
+    expect(text).toContain('When15 Dec 2026 – 13 Jan 2027')
+    // The row that opens the panel says which town the times are for.
     expect(page).toContain('aria-haspopup="dialog"')
-    expect(page).toContain('The best days')
+    expect(text).toContain('times for Bangkok')
+    expect(text).toMatch(/The best day[^s]/)
   })
 
   it('Birth details uses the same search box', () => {

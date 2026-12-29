@@ -102,13 +102,17 @@ describe('Compatibility in Thai', () => {
     _resetPeopleCache()
     const html = renderToString(<MatchPage />)
     expect(html).toContain('ดวงคู่')
-    // The second person and what the match is for sit behind "เปลี่ยนตัวเลือก" (Adjust), named in the line beside it (J20).
+    // The second person and what the match is for are chosen in the open, over the answer that names them.
     expect(html).toContain('Test กับ Qi')
     expect(html).toContain('แฟนหรือคู่ชีวิต')
-    expect(html).toContain('>เปลี่ยนตัวเลือก<')
+    expect(html).toContain('ดูคู่กับ')
+    expect(html).toContain('ดูในฐานะอะไร')
+    const chosen = [...html.matchAll(/<button[^>]*class="[^"]*\bactive\b[^"]*"[^>]*>(.*?)<\/button>/g)].map((m) => m[1].replace(/<[^>]*>/g, ''))
+    expect(chosen).toEqual(['Qi', 'แฟนหรือคู่ชีวิต'])
     expect(html).toContain('ดวงจีน')
     expect(html).not.toContain('Second person')
-    expect(html).not.toContain('Adjust')
+    expect(html).not.toContain('Compared with')
+    expect(html).not.toContain('Who is this for')
   })
   it('calls people with no name คนที่ 1 and คนที่ 2 on the page, and Person 1 and Person 2 only in the English text (J110)', () => {
     localStorage.setItem('bazi.people.v1', JSON.stringify({ people: [{ id: 'p1', form: form('', '1994-04-15', '09:31', 'male'), updated: 1 }, { id: 'p2', form: form('', '1996-08-20', '14:00', 'female'), updated: 1 }], activeId: 'p1', meId: 'p1' }))

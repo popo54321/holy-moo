@@ -1,0 +1,28 @@
+/* The parts every page shares (mp: main parts): tabs inside a page and "What the others say". */
+.mp-tabs { display: flex; gap: 0.25rem; margin: 0 0 1rem; padding: 0.25rem; background: var(--card); border: 2px solid var(--moo-pink-mid); border-radius: 1.4rem; }
+.mp-tabs button { flex: 1 1 0; min-width: 0; min-height: 2.75rem; padding: 0.3rem 0.5rem; border: 0; border-radius: 1.2rem; background: none; color: var(--text); font: inherit; font-size: 0.95rem; font-weight: 600; line-height: 1.35; cursor: pointer; }
+.mp-tabs button[aria-selected='true'] { background: var(--moo-pink); color: var(--accent); box-shadow: inset 0 0 0 2px var(--accent); }
+.mp-tabs button:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+/* A date in the long list reads in the page's own letters, not the bookish ones (Ploy, Nok). */
+:root .gd-date { font-family: inherit; }
+.mp-more { margin: 0.8rem 0 0; }
+
+.mp-others { margin: 0.8rem 0 0; }
+.mp-differ { margin: 0 0 0.4rem; padding: 0.6rem 0.8rem; border-radius: 12px; background: #fff3dc; color: #4d3606; }
+.mp-others-fold > summary { display: flex; flex-wrap: wrap; align-items: center; gap: 0.1rem 0.5rem; min-height: 2.75rem; padding: 0.3rem 0; cursor: pointer; }
+.mp-others-fold > summary::before { content: '▸'; color: var(--accent); }
+.mp-others-fold[open] > summary::before { content: '▾'; }
+.mp-others-fold ul { display: grid; gap: 0.5rem; margin: 0.3rem 0 0; padding: 0; list-style: none; }
+.mp-others-fold li { padding: 0.5rem 0; border-top: 1px solid var(--border); }
+.mp-say { display: block; }
+.mp-stand { display: inline-block; padding: 0.05rem 0.55rem; border-radius: 999px; border: 1px solid currentcolor; font-size: 0.85rem; font-weight: 600; }
+.mp-stand.good { color: #1d6233; }
+.mp-stand.mid, .mp-stand.none { color: #5b4a53; }
+.mp-stand.avoid { color: #a3241f; border-style: dashed; }
+.mp-add { min-height: 2.75rem; text-align: start; }
+.mp-add-box { margin: 0.6rem 0 0; }
+@media (max-width: 359px) {
+  .mp-tabs button { padding-inline: 0.1rem; font-size: 0.8rem; }
+}
+.mp-others p > .link { min-height: 2.75rem; }
+

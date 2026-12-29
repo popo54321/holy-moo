@@ -8,7 +8,7 @@ vi.hoisted(() => {
   vi.setSystemTime(new Date('2026-12-15T05:00:00Z'))
 })
 import { act, type ReactElement } from 'react'
-import { TEST_PERSON, box, choose, clear, draw, reset, savePeople } from '../../testing/page.tsx'
+import { TEST_PERSON, box, choose, clear, draw, reset, savePeople, showAll } from '../../testing/page.tsx'
 import { homes } from '../../arts/flyingstars/homes.ts'
 import CompassPage from './CompassPage.tsx'
 import { COMPASS_WORLD } from '../../sections/compass/handle.ts'
@@ -44,12 +44,25 @@ const until = async (ok: () => boolean) => {
       await new Promise((r) => setTimeout(r, 20))
     })
 }
-const pick = (index: number) =>
+const setTo = (s: HTMLSelectElement, name: RegExp) =>
   act(() => {
-    const s = box.querySelector<HTMLSelectElement>('.compass-typed select')!
-    s.value = String(index)
+    s.value = [...s.options].find((o) => name.test(o.textContent!))!.value
     s.dispatchEvent(new Event('change', { bubbles: true }))
   })
+/** Picks one of the eight directions by its name. */
+const pick = (name: RegExp) => setTo(box.querySelector('.compass-typed .direction-field select')!, name)
+/** Picks one of the 24 slices, for someone who knows the exact degrees. */
+const pickSlice = (name: RegExp) => {
+  const fold = [...box.querySelectorAll<HTMLDetailsElement>('.compass-typed details')].find((d) => d.querySelector('summary')!.textContent!.includes('I know the exact degrees'))!
+  if (!fold.open)
+    act(() => {
+      fold.open = true
+      fold.dispatchEvent(new Event('toggle'))
+    })
+  setTo(fold.querySelector('select')!, name)
+}
+/** Opens one of the tabs of Lucky home. */
+const tab = (name: string) => act(() => [...box.querySelectorAll<HTMLElement>('[role="tab"]')].find((b) => b.textContent === name)!.click())
 
 /** A window with no compass (a computer), or an iPhone that asks first and then sends `webkitCompassHeading`. */
 function fakeWindow(kind: 'none' | 'iphone') {
@@ -70,13 +83,12 @@ describe('the feng shui compass page', () => {
     const f = fakeWindow('none')
     show(<CompassPage go={() => {}} tabs={[]} win={f.win} />)
     expect(text()).toContain('Which way does your house face?')
-    expect(box.querySelector('.compass-typed')).toBeNull()
     click('Start the compass')
     expect(text()).toContain('This device has no compass the app can read')
     expect(box.querySelector('.compass-typed')).not.toBeNull()
-    // Standing inside with the back to the door, pointing north 2 (子): the front faces south.
+    // Standing inside with the back to the door, pointing north (子): the front faces south.
     click('The way the back faces')
-    pick(1)
+    pick(/^North$/)
     expect(text()).toContain('The front faces south (180°) and the back faces north.')
     click('Use this direction')
     const card = box.querySelector('.compass-answer')!
@@ -99,6 +111,16 @@ describe('the feng shui compass page', () => {
     expect(box.querySelector('.compass-card')).not.toBeNull()
   })
 
+  it('offers the names of the directions at once, with none chosen for the reader', () => {
+    show(<CompassPage go={() => {}} tabs={[]} win={fakeWindow('none').win} />)
+    expect(box.querySelector<HTMLSelectElement>('.compass-typed .direction-field select')!.value).toBe('')
+    expect(text()).not.toContain('The front faces')
+    expect(button('Use this direction').disabled).toBe(true)
+    pick(/^South-east$/)
+    expect(text()).toContain('The front faces south-east (135°) and the back faces north-west.')
+    expect(button('Use this direction').disabled).toBe(false)
+  })
+
   it('reads the iPhone compass after asking, and uses the direction it points', async () => {
     const f = fakeWindow('iphone')
     show(<CompassPage go={() => {}} tabs={[]} win={f.win} />)
@@ -117,21 +139,42 @@ describe('the feng shui compass page', () => {
 
   it('saves the house to the Flying Stars homes', () => {
     show(<CompassPage go={() => {}} tabs={[]} win={fakeWindow('none').win} />)
-    click('Type the direction in')
-    pick(13)
+    pickSlice(/^south 2\b/i)
     click('Use this direction')
     click('Save to my homes')
     expect(text()).toContain('Saved as “Home (compass)”')
     const homes = JSON.parse(localStorage.getItem('bazi.flyingstars.homes.v1')!)
     expect(homes.p0).toEqual([expect.objectContaining({ name: 'Home (compass)', facing: 180, period: 9 })])
-    expect(button('Open my house chart')).toBeTruthy()
+  })
+
+  it('says where the saved house is, and the button goes there', async () => {
+    for (const [lang, south, use, save, said, chart, heading] of [
+      ['en', /^South$/, 'Use this direction', 'Save to my homes', 'You will find it under My homes on the Lucky home page.', 'Open my house chart', 'My homes'],
+      ['th', /^ใต้$/, 'ใช้ทิศนี้', 'บันทึกเป็นบ้านของฉัน', 'ดูได้ที่ “บ้านของฉัน” ในหน้าบ้านมงคล', 'เปิดผังบ้านของฉัน', 'บ้านของฉัน'],
+    ] as const) {
+      const go = vi.fn()
+      show(<CompassPage go={go} tabs={[]} win={fakeWindow('none').win} />, lang)
+      pick(south)
+      click(use)
+      click(save)
+      expect(text()).toContain(said)
+      click(chart)
+      expect(go).toHaveBeenCalledWith('house')
+      show(<HousePage go={go} tabs={[]} />, lang)
+      expect(box.querySelector('[role="tab"][aria-selected="true"]')!.textContent).toBe(heading)
+      // The home's name stands in its box or on its button, once the list has loaded.
+      const names = () => `${text()} ${[...box.querySelectorAll('input')].map((x) => x.value).join(' ')}`
+      await until(() => names().includes(lang === 'th' ? 'บ้าน (เข็มทิศ)' : 'Home (compass)'))
+      expect(names()).toContain(lang === 'th' ? 'บ้าน (เข็มทิศ)' : 'Home (compass)')
+      reset()
+      homes.forget()
+    }
   })
 
   it('tells what other peoples say of the side the front faces, closed, and changes nothing above (J106)', async () => {
     show(<CompassPage go={() => {}} tabs={[]} win={fakeWindow('none').win} />)
     expect(text()).not.toContain('This direction in other traditions')
-    click('Type the direction in')
-    pick(13)
+    pick(/^South$/)
     click('Use this direction')
     const answer = box.querySelector('.compass-answer')!.textContent
     const fold = box.querySelector<HTMLDetailsElement>('details.world-fold')!
@@ -149,9 +192,11 @@ describe('the feng shui compass page', () => {
 
   it('says when the choice of what to see leaves out feng shui', () => {
     show(<CompassPage go={() => {}} tabs={[]} />, 'en', 'culture:thai')
+    click('About this page')
     expect(text()).toContain('outside what you chose to see (Thai)')
     clear()
     show(<CompassPage go={() => {}} tabs={[]} />, 'en', 'culture:chinese')
+    click('About this page')
     expect(text()).not.toContain('outside what you chose to see')
   })
 
@@ -159,7 +204,7 @@ describe('the feng shui compass page', () => {
     show(<CompassPage go={() => {}} tabs={[]} win={fakeWindow('none').win} />, 'th')
     click('เปิดเข็มทิศ')
     expect(text()).toContain('เครื่องนี้ไม่มีเข็มทิศ')
-    pick(13)
+    pick(/^ใต้$/)
     click('ใช้ทิศนี้')
     expect(box.querySelector('.compass-answer h3')?.textContent).toContain('บ้านของคุณหันไปทางใต้ (180°)')
     expect(box.querySelector('.compass-answer')?.textContent).toContain('เหมาะกับทิศเหนือของบ้านที่สุด')
@@ -179,7 +224,7 @@ describe('the feng shui compass page', () => {
     click('Adjust')
     click('Condo or flat')
     expect(text()).toContain('Stand at the balcony or the largest window')
-    click('Type the direction in')
+    pick(/^South$/)
     click('Use this direction')
     expect(text()).toContain('Your condo faces south')
     click('Save to my homes')
@@ -187,10 +232,18 @@ describe('the feng shui compass page', () => {
   })
 
   it('shows Vastu and Japanese tips on Lucky home only when chosen (J42)', () => {
-    show(<HousePage tabs={[]} go={() => {}} />, 'en', 'culture:chinese')
+    // Each time with what the page says of itself and the tab with the beliefs open.
+    const beliefs = (lens: string) => {
+      show(<HousePage tabs={[]} go={() => {}} />, 'en', lens)
+      click('About this page')
+      tab('Beliefs')
+      showAll()
+    }
+    beliefs('culture:chinese')
+    expect(box.querySelectorAll('.shelf-card').length).toBeGreaterThan(5)
     expect(text()).not.toMatch(/Vastu|Japanese home lore/)
     clear()
-    show(<HousePage tabs={[]} go={() => {}} />, 'en', 'culture:indian')
+    beliefs('culture:indian')
     expect(text()).toContain('A kitchen in the south-east')
     expect(text()).not.toContain('Japanese home lore')
   })

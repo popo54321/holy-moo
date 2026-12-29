@@ -49,7 +49,6 @@ const EN: PrayWords = {
     'sacred-nature': 'Sacred rock, mountain or tree',
     'folk-spot': 'Lucky spot',
   },
-  luckySpots: 'Lucky spots',
   luckySpotsNote: 'Statues, stones and streets that people touch or walk round for luck. Nobody is worshipped here.',
   spotNotice: 'Hours and prices change, so look them up before you go.',
   story: 'The story',

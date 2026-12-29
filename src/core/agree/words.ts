@@ -34,7 +34,7 @@ const EN: AgreeWords = {
   noViewFor: (p) => `No tradition reads ${lower(p)} for this day.`,
   fromTopics: ({ good, split, avoid, mixed }) => {
     const parts = [good.length ? `good for ${list(good)}` : '', split.length ? `unclear for ${list(split)}` : '', avoid.length ? `not good for ${list(avoid)}` : ''].filter(Boolean)
-    if (!parts.length) return mixed.length ? 'An ordinary day: nothing stands out.' : 'No tradition reads this day.'
+    if (!parts.length) return mixed.length ? 'Nothing stands out, good or bad.' : 'No tradition reads this day.'
     return `${cap(parts.join('; '))}.`
   },
   mostlySplit: 'The traditions disagree on most things.',

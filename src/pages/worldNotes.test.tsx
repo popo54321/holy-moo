@@ -2,8 +2,8 @@
 // The honest lines on the look-things-up topics (J99, docs/world-2026/sections/fit.md W1): a page that
 // has nothing for the choice says so, and a value a topic doesn't know never borrows another people's custom.
 import { afterEach, describe, expect, it } from 'vitest'
-import { type ReactElement } from 'react'
-import { box, choose, draw, reset } from '../testing/page.tsx'
+import { act, type ReactElement } from 'react'
+import { box, choose, draw, reset, showAll } from '../testing/page.tsx'
 import { _resetPeopleCache } from '../people/people.ts'
 import { visitKindOf } from '../sections/pray/firstVisit.ts'
 import { thanksOf } from '../sections/pray/thanks.ts'
@@ -25,6 +25,20 @@ function show(el: ReactElement, lens: string, lang = 'en'): string {
   return box.textContent!
 }
 const page = { go: () => {}, tabs: [] }
+const press = (text: string) => act(() => [...box.querySelectorAll('button')].find((b) => b.textContent === text)!.click())
+/** The page with what it says of itself open: "About this page". */
+function about(el: ReactElement, lens: string, lang = 'en'): string {
+  show(el, lens, lang)
+  press(lang === 'th' ? 'หน้านี้มีอะไร' : 'About this page')
+  return box.textContent!
+}
+/** Lucky home on the tab with the beliefs, all of them on show. */
+function beliefs(lens: string): string {
+  about(<HousePage {...page} />, lens)
+  press('Beliefs')
+  showAll()
+  return box.textContent!
+}
 
 describe('a page that has only the Thai way', () => {
   // Chants and Lucky numbers have other peoples' entries too since J106, so they say which part is the Thai one.
@@ -32,30 +46,30 @@ describe('a page that has only the Thai way', () => {
     ['Chants', <ChantsPage key="p" {...page} />, 'The chants in these groups are the ones said in Thailand', 'บทในกลุ่มเหล่านี้เป็นบทที่สวดกันในไทย'],
     ['Lucky numbers', <NamesPage key="p" {...page} />, 'The checks on this page are done the Thai way', 'การเช็กเลขในหน้านี้เป็นแบบไทย'],
   ])('%s says so to someone who didn’t choose Thai, and nothing to a Thai reader', (_, el, en, th) => {
-    expect(show(el, 'culture:western')).toContain(en)
-    expect(show(el, 'mix:korean+japanese', 'th')).toContain(th)
-    for (const lens of ['culture:thai', 'mix:thai+western', 'all']) expect(show(el, lens)).not.toContain(en)
+    expect(about(el, 'culture:western')).toContain(en)
+    expect(about(el, 'mix:korean+japanese', 'th')).toContain(th)
+    for (const lens of ['culture:thai', 'mix:thai+western', 'all']) expect(about(el, lens)).not.toContain(en)
   })
 })
 
 describe('Your birthday', () => {
   it('says which part is the Thai way to someone who didn’t choose Thai, now that other peoples’ customs stand beside it (J105)', () => {
-    expect(show(<BirthdayPage {...page} />, 'culture:western')).toContain('the prayer and the chedi are the Thai way')
-    expect(show(<BirthdayPage {...page} />, 'mix:korean+japanese', 'th')).toContain('พระธาตุเป็นแบบไทย')
-    for (const lens of ['culture:thai', 'mix:thai+western', 'all']) expect(show(<BirthdayPage {...page} />, lens)).not.toContain('are the Thai way')
+    expect(about(<BirthdayPage {...page} />, 'culture:western')).toContain('the prayer and the chedi are the Thai way')
+    expect(about(<BirthdayPage {...page} />, 'mix:korean+japanese', 'th')).toContain('พระธาตุเป็นแบบไทย')
+    for (const lens of ['culture:thai', 'mix:thai+western', 'all']) expect(about(<BirthdayPage {...page} />, lens)).not.toContain('are the Thai way')
   })
 })
 
 describe('Lucky home', () => {
   it('says why it shows Thai and Chinese tips to someone who follows the West', () => {
-    expect(show(<HousePage {...page} />, 'culture:western')).toContain('There are no Western home beliefs here yet, so you see the Thai and Chinese ones.')
+    expect(beliefs('culture:western')).toContain('There are no Western home beliefs here yet, so you see the Thai and Chinese ones.')
     for (const lens of ['culture:thai', 'culture:indian', 'all']) {
-      show(<HousePage {...page} />, lens)
+      beliefs(lens)
       expect(box.querySelector('.lens-only'), lens).toBeNull()
     }
   })
   it('puts Korea’s one tip above the Thai and Chinese ones it always showed', () => {
-    show(<HousePage {...page} />, 'culture:korean')
+    beliefs('culture:korean')
     const cards = [...box.querySelectorAll('.shelf-card strong')].map((x) => x.textContent)
     expect(cards[0]).toBe('Carry the rice cooker in first')
     expect(cards).toHaveLength(1 + TIPS.filter((t) => t.tradition === 'thai' || t.tradition === 'chinese').length)

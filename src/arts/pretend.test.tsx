@@ -46,7 +46,8 @@ import { SYSTEMS } from '../systems/systems.ts'
 import { SYSTEMS_TH } from '../systems/systems.th.ts'
 import { TraditionPicker } from '../shared/agree/AgreeBlock.tsx'
 import TodayPage from '../pages/today/TodayPage.tsx'
-import YourDay from '../pages/today/YourDay.tsx'
+import HomePage from '../pages/home/HomePage.tsx'
+import { askTab } from '../shared/main/tabMemory.ts'
 import YearAheadPage from '../pages/yearahead/YearAheadPage.tsx'
 import MatchPage from '../pages/match/MatchPage.tsx'
 import ReadPage from '../pages/readings/ReadPage.tsx'
@@ -76,14 +77,16 @@ describe('an art that has only a reading, chosen alone', () => {
   const PAGES: [string, React.ReactElement, string, string][] = [
     ['Good days', <GoodDaysView key="page" />, 'Pretend art doesn’t say which days are good or bad.', 'ศาสตร์สมมติไม่ได้บอกว่าวันไหนดีหรือไม่ดี'],
     ['Today', <TodayPage key="page" />, 'Pretend art doesn’t say which days are good or bad.', 'ศาสตร์สมมติไม่ได้บอกว่าวันไหนดีหรือไม่ดี'],
-    ['Your day on Home', <YourDay key="page" />, 'Pretend art doesn’t say which days are good or bad.', 'ศาสตร์สมมติไม่ได้บอกว่าวันไหนดีหรือไม่ดี'],
+    ['Home', <HomePage key="page" go={() => {}} tabs={[]} />, 'Pretend art doesn’t say which days are good or bad.', 'ศาสตร์สมมติไม่ได้บอกว่าวันไหนดีหรือไม่ดี'],
     ['Compatibility', <MatchPage key="page" />, 'Pretend art doesn’t compare two people.', 'ศาสตร์สมมติไม่ได้ใช้ดูดวงคู่'],
     ['Export', <ExportPage key="page" />, 'Pretend art can’t be exported yet.', 'ศาสตร์สมมติยังเอาไปถาม AI ไม่ได้'],
     ['Year ahead', <YearAheadPage key="page" />, 'Pretend art doesn’t read the year month by month.', 'ศาสตร์สมมติไม่ได้ดูดวงรายเดือน'],
   ]
   it.each(PAGES)('%s says so', (_, page, en, th) => {
+    askTab('export', 'file')
     expect(show(page, 'art:pretend')).toContain(en)
     clear()
+    askTab('export', 'file')
     expect(show(page, 'art:pretend', 'th')).toContain(th)
     expect(box.querySelectorAll('.no-slot')).toHaveLength(1)
   })
@@ -94,6 +97,7 @@ describe('an art that has only a reading, chosen alone', () => {
     expect(box.textContent).toContain('Pretend art has no calendar of its own.')
   })
   it('Readings opens its reading', () => {
+    askTab('read', 'main')
     expect(show(<ReadPage onEdit={() => {}} />, 'art:pretend')).not.toContain('Could not')
     act(() => box.querySelector<HTMLButtonElement>('#art-pretend .art-toggle')!.click())
     expect(box.textContent).toContain('The pretend reading')
@@ -156,7 +160,13 @@ describe('someone who chooses every art, later ones too', () => {
     expect(pageChoice('vedic', 'all', true)).toBe('vedic')
   })
   it('sees it on Readings', () => {
+    askTab('read', 'others')
     show(<ReadPage onEdit={() => {}} />, 'world')
+    const japan = box.querySelector<HTMLDetailsElement>('#read-other-japanese')!
+    act(() => {
+      japan.open = true
+      japan.dispatchEvent(new Event('toggle'))
+    })
     expect(box.querySelector('#art-pretend')).not.toBeNull()
   })
 })

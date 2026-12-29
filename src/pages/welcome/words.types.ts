@@ -15,10 +15,7 @@ export interface WelcomeWords {
   next: string
   /** The second step: which traditions to see. */
   which: string
-  whichHow: string
   everythingNote: string
-  /** The button was pressed with nothing ticked. */
-  tickOne: string
   back: string
   /** Someone who used the app on another phone. */
   oldPhone: string

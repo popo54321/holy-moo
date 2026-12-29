@@ -3,7 +3,7 @@
 // languages, the rest of the world's too, and the way from one list to the other.
 import { afterEach, beforeAll, describe, expect, it } from 'vitest'
 import { act } from 'react'
-import { box, choose, draw, reset } from '../../testing/page.tsx'
+import { box, choose, draw, reset, showAll } from '../../testing/page.tsx'
 import CharmsPage from './CharmsPage.tsx'
 import { searchBoth } from './search.ts'
 import { stonePeople } from './filters.ts'
@@ -12,7 +12,7 @@ import type { Charm } from '../../sections/charms/charmTypes.ts'
 import { STONES } from '../../sections/charms/data.ts'
 import { CHARM_WORDS } from '../../sections/charms/searchWords.ts'
 import { CHARMS_WORLD } from '../../sections/world.ts'
-import { _resetLensCache } from '../../shared/lens/lens.ts'
+import { last } from '../../shared/main/tabMemory.ts'
 
 const of = (c: Charm) => c.origins
 const charms = (q: string) => searchBoth(CHARMS, [], q, of).own.map((c) => c.id)
@@ -57,6 +57,7 @@ beforeAll(() => {
 })
 afterEach(() => {
   reset()
+  last.clear() // the page remembers its open tab for the visit
   CHARMS_WORLD._set()
 })
 function show(lens: string) {
@@ -85,6 +86,7 @@ describe('the search box', () => {
     type('xylophone')
     expect(box.textContent).toContain('Nothing here about “xylophone”.')
     click('Show everything')
+    showAll()
     expect(cards()).toHaveLength(CHARMS.length)
   })
   it('shows what matches the search and not the filter, and says so', () => {
@@ -94,12 +96,27 @@ describe('the search box', () => {
     expect(cards()).toEqual(['Daruma doll'])
     expect(box.textContent).toContain('These match your search but not the filter you chose.')
   })
-  it('leads to the stones when the word is a stone’s', () => {
+  it('finds a stone with the same search, and says that it is one', () => {
     CHARMS_WORLD._set({})
     show('all')
     type('amethyst')
-    click('See 1 stone for this search')
+    // One search looks through both lists, so the stone comes up under its own heading.
+    expect([...box.querySelectorAll('.shelf-found h3')].map((h) => h.textContent)).toEqual(['Stones'])
     expect(cards()).toEqual(['Amethyst'])
+    click('Amethyst')
+    expect(box.querySelector('.shelf-detail h2')!.textContent).toBe('Amethyst')
+    click('Back')
+    expect(cards()).toEqual(['Amethyst'])
+  })
+  it('shows the charms and the stones for a word that both have, each under its heading', () => {
+    CHARMS_WORLD._set({})
+    show('all')
+    type('protection')
+    expect([...box.querySelectorAll('.shelf-found h3')].map((h) => h.textContent)).toEqual(['Charms', 'Stones'])
+    showAll()
+    const [c, st] = [charms('protection'), stones('protection')]
+    expect(Math.min(c.length, st.length)).toBeGreaterThan(0)
+    expect(cards()).toEqual([...c.map((id) => CHARMS.find((x) => x.id === id)!.names.en), ...st.map((id) => STONES.find((x) => x.id === id)!.names.en)])
   })
   it('opens the rest of the world when the search finds something only there', () => {
     CHARMS_WORLD._set({ charms: [{ ...CHARMS[0], id: 'far', names: { en: 'Zebra stone', th: 'ทดลอง' }, origins: ['maltese'], search: ['quagga'] }] })

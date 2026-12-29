@@ -26,11 +26,12 @@ import { askGoodDays } from '../gooddays/handoff.ts'
 import { goodDaysCard } from '../gooddays/shareCard.ts'
 import { KALA, MONTH_PURPOSES, kalaDates, monthList, monthSearch, type MonthPurpose } from './monthList.ts'
 import { MONTHDAYS_WORDS } from './words.ts'
+import { MonthDayClash, MonthTop } from '../ask/MonthMine.tsx'
 import '../gooddays/gooddays.css'
 import '../../people/people.css'
 import './monthdays.css'
 
-function Days({ days, today }: { days: readonly DayResult[]; today: string }) {
+function Days({ days, today, purpose }: { days: readonly DayResult[]; today: string; purpose: MonthPurpose }) {
   const [lang] = useLang()
   const w = useWords(MONTHDAYS_WORDS)
   return (
@@ -58,6 +59,7 @@ function Days({ days, today }: { days: readonly DayResult[]; today: string }) {
             {anyTime && <span className="small gd-best-time">{anyTime}</span>}
             {/* When to leave home comes from another table, and a second time would crowd the list: Good days has it. */}
             <DayNotes notes={notes?.filter((n) => n.kind !== 'setout')} />
+            <MonthDayClash d={d} purpose={purposeById(purpose)!} />
           </li>
         )
       })}
@@ -85,6 +87,7 @@ export default function MonthDaysPage({ go }: Pick<TabProps, 'go'>) {
     <div className="good-days monthdays" data-ask-in={w.title}>
       <h2>{w.title}</h2>
       <p className="small muted">{w.forEveryone}</p>
+      <MonthTop />
       <div className="gd-arts" role="group" aria-label={w.pickPurpose}>
         <Chips options={MONTH_PURPOSES.map((id) => ({ id, label: w.purpose[id] }))} value={purpose} onChange={setPurpose} />
       </div>
@@ -92,11 +95,11 @@ export default function MonthDaysPage({ go }: Pick<TabProps, 'go'>) {
       <section className="card gd-best" aria-labelledby="md-title" data-ask>
         <h3 id="md-title">{title}</h3>
         {search.from === today && today.slice(8) !== '01' && <p className="small muted">{w.restOfMonth}</p>}
-        <Days days={list.good} today={today} />
+        <Days days={list.good} today={today} purpose={purpose} />
         {list.fair.length > 0 && (
           <>
             <p className="small">{list.good.length ? w.few : w.noGood}</p>
-            <Days days={list.fair} today={today} />
+            <Days days={list.fair} today={today} purpose={purpose} />
           </>
         )}
         {!list.good.length && !list.fair.length && <p className="small">{w.none}</p>}
@@ -113,7 +116,6 @@ export default function MonthDaysPage({ go }: Pick<TabProps, 'go'>) {
       >
         {w.mine}
       </button>
-      <p className="small muted">{w.mineNote}</p>
       <Fold title={w.yearDays(month)}>
         <p className="small muted">{w.yearDaysNote}</p>
         <dl className="md-year">

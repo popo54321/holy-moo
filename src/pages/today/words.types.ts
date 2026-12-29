@@ -70,8 +70,6 @@ export interface TodayPageWords {
   /** The answer card's title when several arts each answer on their own. */
   eachArtSaysToday: string
   eachArtSaysDay: string
-  /** Home: several arts, each with its own answer. */
-  artsDiffer: string
   /** "Each art through the day" when only one art is read. */
   theDayHourByHour: string
   /** Today's and tomorrow's festivals and holy days (J39). */

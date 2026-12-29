@@ -8,7 +8,7 @@ vi.hoisted(() => {
   vi.setSystemTime(new Date('2026-12-22T03:00:00Z'))
 })
 import { act, type ReactElement } from 'react'
-import { box, choose, draw, reset } from '../testing/page.tsx'
+import { box, choose, draw, reset, showAll } from '../testing/page.tsx'
 import { monthFestivals } from '../calendar/month/festivals.ts'
 import type { FromWorker } from '../export/worker/protocol.ts'
 import { createRunner } from '../export/worker/runner.ts'
@@ -31,6 +31,7 @@ import { customsOf } from '../shared/lens/customsOf.ts'
 import { _resetLensCache, getLensState, lensArts, shownOrigins, startFilter } from '../shared/lens/lens.ts'
 import { mineLabel } from '../shared/lens/lensLabel.ts'
 import { LensChoices } from '../shared/lens/LensPanel.tsx'
+import { last } from '../shared/main/tabMemory.ts'
 import type { OriginId } from '../systems/regions.ts'
 import CharmsPage from './charms/CharmsPage.tsx'
 import type { WorldDream } from '../sections/dreams/types.ts'
@@ -51,9 +52,9 @@ const fill = () => {
   CHARMS_WORLD._set({ charms: [{ ...CHARMS[0], id: 'pretend-charm', names: T('Pretend charm'), origins: ['turkish'] }, { ...CHARMS[0], id: 'pretend-lace', names: T('Pretend lace'), origins: ['irish'] }], stones: [{ ...STONES[0], id: 'pretend-stone', names: T('Pretend stone'), origins: ['igbo'] }] })
   FESTIVALS_WORLD._set({ festivals: [festival('pretend-fair', 'Pretend fair', ['turkish', 'kurdish']), festival('pretend-dew', 'Pretend dew', ['lithuanian'])] })
   HOUSE_WORLD._set({ tips: [{ ...TIPS[0], id: 'pretend-tip', names: T('Pretend tip'), tradition: 'latvian' }] })
-  PRAY_WORLD._set({ places: [{ ...PLACES[0], id: 'pretend-rock', names: T('Pretend rock'), search: ['zzyzx'], origins: ['mongolian'] }] })
+  PRAY_WORLD._set({ places: [{ ...PLACES[0], id: 'pretend-rock', names: T('Pretend rock'), search: ['zzyzx'], origins: ['mongolian'] }, { ...PLACES[0], id: 'pretend-statue', kind: 'folk-spot', names: T('Pretend statue'), origins: ['mongolian'] }] })
   SIGNS_WORLD._set({
-    signs: [{ ...SIGNS[0], id: 'pretend-sign', names: T('Pretend cuckoo'), readings: [{ tradition: 'slavic', tone: 'good', meaning: T('A pretend year of money') }] }],
+    signs: [{ ...SIGNS[0], id: 'pretend-sign', names: T('Pretend cuckoo'), readings: [{ tradition: 'slavic', tone: 'good', meaning: T('A pretend year of money') }] }, { ...SIGNS[0], id: 'pretend-dont', topic: 'taboos', names: T('Pretend whistling'), readings: [{ tradition: 'slavic', tone: 'bad', meaning: T('A pretend empty purse') }] }],
     readings: [{ sign: 'black-cat', tradition: 'turkish', tone: 'good', meaning: T('A pretend welcome'), sources: SIGNS[0].sources }],
     undo: [],
   })
@@ -62,6 +63,7 @@ const fill = () => {
 beforeEach(fill)
 afterEach(() => {
   reset()
+  last.clear()
   for (const w of [CHARMS_WORLD, DREAMS_WORLD, FESTIVALS_WORLD, HOUSE_WORLD, PRAY_WORLD, SIGNS_WORLD]) w._set()
 })
 
@@ -80,17 +82,27 @@ const open = (d: HTMLDetailsElement) =>
   })
 const press = (text: string) => act(() => [...box.querySelectorAll<HTMLElement>('button')].find((b) => b.textContent!.includes(text))!.click())
 
+/** Opens one of the page's tabs, with its whole list on show. */
+const tab = (name: string) => {
+  act(() => [...box.querySelectorAll<HTMLElement>('[role="tab"]')].find((b) => b.textContent === name)!.click())
+  showAll()
+}
+
 describe('the closed line at the end of a list', () => {
+  // A page keeps its list in more than one tab where the old one had two kinds of entry in it.
   it.each([
-    ['Charms', <CharmsPage key="p" {...page} />],
-    ['Festivals', <FestivalsPage key="p" {...page} />],
-    ['Lucky home', <HousePage key="p" {...page} />],
-    ['Places to pray', <PrayPage key="p" {...page} />],
-    ['Signs', <SignsPage key="p" />],
-  ])('%s: a Thai reader’s list is what it was, with one closed line more', (_, el) => {
+    ['Charms', 'Charms', <CharmsPage key="p" {...page} />],
+    ['Festivals', 'All year', <FestivalsPage key="p" {...page} />],
+    ['Lucky home', 'Beliefs', <HousePage key="p" {...page} />],
+    ['Places to pray', 'By wish', <PrayPage key="p" {...page} />],
+    ['Places to pray', 'Lucky spots', <PrayPage key="p" {...page} />],
+    ['Signs', 'Signs', <SignsPage key="p" />],
+    ['Signs', 'Don’ts', <SignsPage key="p" />],
+  ])('%s, %s: a Thai reader’s list is what it was, with one closed line more', (_, name, el) => {
     for (const lens of ['culture:thai', 'mix:thai+chinese', 'all']) {
       fill()
       show(el, lens)
+      tab(name)
       const now = cards()
       expect(now.join()).not.toContain('Pretend')
       expect(fold()!.open).toBe(false)
@@ -98,6 +110,7 @@ describe('the closed line at the end of a list', () => {
       const adjust = box.querySelector('.shelf-adjust')!.textContent
       for (const w of [CHARMS_WORLD, FESTIVALS_WORLD, HOUSE_WORLD, PRAY_WORLD, SIGNS_WORLD]) w._set({})
       show(el, lens)
+      tab(name)
       expect(cards()).toEqual(now)
       expect(box.querySelector('.shelf-adjust')!.textContent).toBe(adjust)
     }
@@ -106,6 +119,8 @@ describe('the closed line at the end of a list', () => {
     HOUSE_WORLD._set({})
     PRAY_WORLD._set({})
     show(<HousePage {...page} />, 'culture:thai')
+    tab('Beliefs')
+    expect(cards().length).toBeGreaterThan(0)
     expect(fold()).toBeNull()
     // Places to pray always has one: Shwedagon and the rest of the app's own list that none of the first six keeps (J102).
     show(<PrayPage {...page} />, 'culture:thai')
@@ -115,6 +130,7 @@ describe('the closed line at the end of a list', () => {
   })
   it('opens to a row a region, then the entries with their people’s name; an entry opened from it comes back to the open fold', () => {
     show(<CharmsPage {...page} />, 'culture:thai')
+    tab('Charms')
     open(fold()!)
     const rows = [...fold()!.querySelectorAll<HTMLDetailsElement>('details')]
     // The blue eye bead stands among the app's own charms, but it is Turkish first.
@@ -129,8 +145,11 @@ describe('the closed line at the end of a list', () => {
   })
   it('puts a people that comes under a chosen culture in the list, its own entries first', () => {
     show(<CharmsPage {...page} />, 'culture:western')
+    tab('Charms')
+    expect(cards().length).toBeGreaterThan(1)
     expect(cards().at(-1)).toBe('Pretend lace')
     show(<HousePage {...page} />, 'culture:western')
+    tab('Beliefs')
     expect(cards()).toEqual(['Pretend tip'])
   })
   it('holds what a search finds elsewhere, open when nothing else was found', () => {
@@ -148,8 +167,10 @@ describe('the closed line at the end of a list', () => {
 
 describe('a sign and a dream that another people reads too', () => {
   it('keeps the card and the page as they were, with the new reading folded', () => {
+    const blackCat = () => [...box.querySelectorAll('.shelf-card')].find((c) => c.textContent!.includes('black cat'))!
     show(<SignsPage />, 'culture:thai')
-    const card = [...box.querySelectorAll('.shelf-card')].find((c) => c.textContent!.includes('black cat'))!
+    showAll()
+    const card = blackCat()
     expect(card.textContent).toContain('+1 more')
     expect(card.textContent).not.toContain('Turkish')
     act(() => (card as HTMLElement).click())
@@ -157,7 +178,8 @@ describe('a sign and a dream that another people reads too', () => {
     open(fold()!)
     expect(box.textContent).toContain('A pretend welcome')
     show(<SignsPage />, 'culture:thai', ['turkish'])
-    expect([...box.querySelectorAll('.shelf-card')].find((c) => c.textContent!.includes('black cat'))!.textContent).toContain('Turkish: ')
+    showAll()
+    expect(blackCat().textContent).toContain('Turkish: ')
   })
   it('folds a new book with everything chosen, and opens it for someone who follows its people', () => {
     const snake = (lens: string, followed: OriginId[] = []) => {
@@ -213,7 +235,7 @@ describe('dreams and moles of the rest of the world (J104)', () => {
     SIGNS_WORLD._set({ moles: [{ place: 'forehead', tradition: 'native-hawaiian', tone: 'good', text: T('Pretend mole'), sources: [page1] }] })
     for (const followed of [[], ['native-hawaiian']] as OriginId[][]) {
       show(<SignsPage />, 'culture:thai', followed)
-      act(() => box.querySelector<HTMLElement>('.sign-to-moles')!.click())
+      tab('Moles')
       act(() => [...box.querySelectorAll<HTMLElement>('.mole-places button')].find((b) => b.textContent === 'Forehead')!.click())
       expect(box.textContent!.includes('Pretend mole')).toBe(followed.length > 0)
       expect(fold() === null).toBe(followed.length > 0)
@@ -224,6 +246,7 @@ describe('dreams and moles of the rest of the world (J104)', () => {
 describe('following a people for its customs only', () => {
   it('adds its entries and changes no reading', () => {
     show(<CharmsPage {...page} />, 'culture:thai')
+    tab('Charms')
     const thai = cards()
     open(fold()!)
     open(fold()!.querySelector('details')!)
@@ -231,6 +254,7 @@ describe('following a people for its customs only', () => {
     press('Always show Turkish customs')
     expect(JSON.parse(localStorage.getItem('bazi.customs.v1')!)).toEqual(['turkish'])
     press('Back to the list')
+    showAll()
     expect(cards()).toEqual([...thai, 'Blue eye bead (nazar)', 'Pretend charm'].map((t) => (t.startsWith('Blue') ? CHARMS.find((c) => c.id === 'nazar')!.names.en : t)))
     expect(box.querySelector('.lens-only')!.textContent).toContain('Showing Thai + Turkish only')
     expect(lensArts(getLensState().lens)).toEqual(['thai'])
@@ -240,7 +264,13 @@ describe('following a people for its customs only', () => {
     show(<PrayPage {...page} />, 'all', ['mongolian'])
     expect(cards()[0]).toBe('Pretend rock')
     show(<PrayPage {...page} />, 'culture:western', ['mongolian'])
-    expect(cards().length).toBe(PLACES.length + 1)
+    // The temples are in one tab and the lucky spots in another.
+    tab('By wish')
+    const temples = cards()
+    expect(temples[0]).toBe('Pretend rock')
+    tab('Lucky spots')
+    expect(cards()).toContain('Pretend statue')
+    expect(temples.length + cards().length).toBe(PLACES.length + 2)
   })
   it('works for one of the first six without its arts', () => {
     choose('culture:thai', 'en', false, ['japanese'])
@@ -311,6 +341,7 @@ describe('a festival of a new people on Today, Home, the Calendar and in reminde
   })
   it('still stands in the list to look up for someone who follows the West', () => {
     show(<FestivalsPage {...page} />, 'culture:western')
+    tab('All year')
     const list = cards().join()
     expect(list).toContain('Pretend dew')
     expect(list).not.toContain('Pretend fair')

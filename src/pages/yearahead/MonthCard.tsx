@@ -13,6 +13,8 @@ import { YA_WORDS } from '../../yearahead/words.ts'
 import { monthCardId } from './monthCardId.ts'
 import { monthWord } from './monthWord.ts'
 import { YEARAHEAD_PAGE_WORDS as W } from './words.ts'
+import { Others } from '../../shared/main/Others.tsx'
+import { READ_WORDS } from '../../shared/read/words.ts'
 
 const toneWord = (t: Tone) => tr(YEAR_TONE_WORD[t])
 
@@ -81,7 +83,53 @@ function SplitSides({ m, lang }: { m: YaMonth; lang: Lang }) {
  * what it holds for each topic. Tapped open: the combined headline and topics (when combined), and
  * what each art says.
  */
-export function MonthCard({ m, months, lang, one, runs }: { m: YaMonth; months: YaMonth[]; lang: Lang; one: boolean; runs: Partial<Record<ArtId, Repeat>> }) {
+export function MonthCard(props: { m: YaMonth; months: YaMonth[]; lang: Lang; one: boolean; runs: Partial<Record<ArtId, Repeat>>; /** The art whose word stands on the line. */ lead?: ArtId | null }) {
+  return props.lead ? <LeadMonth {...props} lead={props.lead} /> : <WholeMonth {...props} />
+}
+
+const STAND = { good: 'good', mixed: 'mid', hard: 'avoid', neutral: null } as const
+
+/** A month with several arts on their own: the main tradition's mark and words, then what the others say with their names. */
+function LeadMonth({ m, lang, lead, runs }: { m: YaMonth; lang: Lang; lead: ArtId; runs: Partial<Record<ArtId, Repeat>> }) {
+  const w = pick(YA_WORDS, lang)
+  const own = m.arts.find((a) => a.art === lead)
+  const name = (a: ArtId) => w.art[a]?.name ?? a
+  return (
+    <details id={monthCardId(m)} className={`card ya-month ya-${own?.tone ?? 'neutral'}`} data-ask>
+      <summary className="ya-month-head">
+        <span className="ya-month-name">
+          <b>{m.label}</b> {own && <span className={`ya-tone ${own.tone}`}>{toneWord(own.tone)}</span>}
+        </span>
+        <span className={`ya-month-line small${own ? '' : ' muted'}`}>{own?.title ?? pick(W, lang).quietMonth}</span>
+      </summary>
+      {own && (
+        <ul className="ya-arts">
+          <li>
+            <span className="ya-art-name">{name(lead)}</span>
+            <span className={`ya-tone ${own.tone}`}>{toneWord(own.tone)}</span>
+            <Said title={own.title} text={own.text} term={own.term} lang={lang} run={runs[lead]} />
+          </li>
+        </ul>
+      )}
+      {m.arts.some((a) => a.art !== lead) && (
+        <Others
+          about="month"
+          says={m.arts.map((a) => ({ art: a.art, name: name(a.art), stand: STAND[a.tone], word: toneWord(a.tone), line: <Said title={a.title} text={a.text} term={a.term} lang={lang} run={runs[a.art]} /> }))}
+        />
+      )}
+      {m.arts.length > 0 && <AskAi title={m.label} />}
+    </details>
+  )
+}
+
+/** "Good for everything" in place of a list of all seven subjects, on the closed line only. */
+function everythingLine(m: YaMonth, lang: Lang): string | null {
+  const o = m.together.overall
+  const w = pick(READ_WORDS, lang).everything
+  return (['good', 'avoid', 'mixed', 'split'] as const).filter((k) => o[k].length === DAY_TOPICS.length).map((k) => w[k])[0] ?? null
+}
+
+function WholeMonth({ m, months, lang, one, runs }: { m: YaMonth; months: YaMonth[]; lang: Lang; one: boolean; runs: Partial<Record<ArtId, Repeat>> }) {
   const w = pick(YA_WORDS, lang)
   const rated = m.arts.filter((a) => a.tone !== 'neutral').length
   const nearest = nearestMonth(months, m, lang)
@@ -89,7 +137,7 @@ export function MonthCard({ m, months, lang, one, runs }: { m: YaMonth; months: 
   const mark = monthWord(m, lang)
   /** Each art's own mark, said beside the dots. */
   const marks = m.arts.map((a) => `${w.art[a.art]?.name ?? a.art}: ${toneWord(a.tone)}`).join(', ')
-  const line = !one ? null : m.arts.length > 1 ? overallSentence(m.together.overall, lang) : m.arts[0]?.title
+  const line = !one ? null : m.arts.length > 1 ? (everythingLine(m, lang) ?? overallSentence(m.together.overall, lang)) : m.arts[0]?.title
   return (
     <details id={monthCardId(m)} className={`card ya-month ya-${one ? m.tone : 'neutral'}`} data-ask>
       <summary className="ya-month-head">
@@ -131,14 +179,11 @@ export function MonthCard({ m, months, lang, one, runs }: { m: YaMonth; months: 
   )
 }
 
-/** What the four marks mean, folded under the months. */
-export function ToneKey() {
+/** What each of the four marks means. */
+export function MarkMeanings() {
   const w = pick(W)
   return (
-    <details className="card ya-key small">
-      <summary>
-        <b>{w.howToReadMarks}</b>
-      </summary>
+    <>
       <p>{w.eachArtGivesIts}</p>
       <ul>
         <li>
@@ -155,6 +200,6 @@ export function ToneKey() {
         </li>
       </ul>
       <p>{w.marksHelp}</p>
-    </details>
+    </>
   )
 }

@@ -38,19 +38,32 @@ beforeEach(() => {
 describe('Good days for two', () => {
   it('opens with both people when another page asks for it', () => {
     // The days themselves are read after the first render (pairSlices.test.tsx).
+    const whoFor = (html: string) => /<button[^>]*aria-controls="ap-pill-body"[^>]*>(.*?)<\/button>/.exec(html)![1]
     askGoodDays({ purpose: 'wedding', from: '2027-01-01', days: 60, with: 'p2' })
-    expect(inLang('en', () => text(renderToString(<GoodDaysView />)))).toContain('for Ann and Ben')
+    const en = inLang('en', () => renderToString(<GoodDaysView />))
+    expect(text(whoFor(en))).toBe('Who forAnn and Ben')
+    expect(text(en)).toContain('Checking 60 days for both of you')
+    expect(en).toContain('for Ann and Ben')
     askGoodDays({ purpose: 'wedding', from: '2027-01-01', days: 60, with: 'p2' })
-    expect(inLang('th', () => text(renderToString(<GoodDaysView />)))).toContain('สำหรับ Ann และ Ben')
+    const th = inLang('th', () => renderToString(<GoodDaysView />))
+    expect(text(whoFor(th))).toBe('ดูให้ใครAnn กับ Ben')
+    expect(th).toContain('สำหรับ Ann และ Ben')
   })
 
   it('reads one person unless asked, and offers the second for a wedding', () => {
-    expect(inLang('en', () => text(renderToString(<GoodDaysView />)))).not.toContain('second person too')
-    askGoodDays({ purpose: 'wedding', from: '2027-01-01', days: 30 })
-    const html = inLang('en', () => text(renderToString(<GoodDaysView />)))
-    expect(html).toContain('Check the days for a second person too')
-    expect(html).toContain('No, only Ann')
-    expect(html).not.toContain('Good for both of you.')
+    // Pressing "Who for" and choosing Ben is in pairSlices.test.tsx.
+    const open = (purpose: string) => {
+      askGoodDays({ purpose, from: '2027-01-01', days: 30 })
+      return inLang('en', () => text(renderToString(<GoodDaysView />)))
+    }
+    const contract = open('contract')
+    expect(contract).toContain('Who forJust Ann')
+    expect(contract).not.toContain('a day for two')
+    const wedding = open('wedding')
+    expect(wedding).toContain('Who forJust Ann')
+    expect(wedding).toContain('This is usually a day for two. Tap “Who for” to check it for somebody else as well.')
+    expect(wedding).toContain('Checking 30 days…')
+    expect(wedding).not.toContain('both of you')
   })
 
   it('asks for the other person’s details when only one is saved', () => {

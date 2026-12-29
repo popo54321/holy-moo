@@ -16,7 +16,6 @@ export interface MonthdaysWords {
   none: string
   restOfMonth: string
   mine: string
-  mineNote: string
   yearDays: (month: string) => string
   yearDaysNote: string
   kala: Record<Kala, { name: string; what: string }>

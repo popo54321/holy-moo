@@ -42,7 +42,6 @@ export interface ReadingsPageWords {
   /** The heading of the Adjust panel. */
   adjustTitle: string
   familyLabel: string
-  cultureLabel: string
   everything: string
   all: string
   /** The line beside Adjust: what the page shows now. */
@@ -52,9 +51,6 @@ export interface ReadingsPageWords {
   /** The fold at the foot of "Everything" that holds the All systems page. */
   howEachArtWorks: string
   howEachArtWorksNote: string
-  moreAboutYou: string
-  /** The row of links to each culture, on a page that shows several. */
-  jumpTo: string
   /** Life at a glance: five parts of life as bars. */
   glance: {
     title: string

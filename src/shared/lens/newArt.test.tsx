@@ -33,7 +33,8 @@ import { box, clear, draw, reset } from '../../testing/page.tsx'
 import { SYSTEMS } from '../../systems/systems.ts'
 import { SYSTEMS_TH } from '../../systems/systems.th.ts'
 import type { ArtId } from '../../arts/ids.ts'
-import { FIRST_NINE, ORDER } from '../../arts/base.ts'
+import { ART_BASE, FIRST_NINE, ORDER } from '../../arts/base.ts'
+import { THEMES } from '../../systems/themes.ts'
 import { _resetLensCache, getLensState, lensArts, setLens, toggled, wholeCultures, withArt, withoutArt, type Lens } from './lens.ts'
 import { lensLabel, shortLensLabel } from './lensLabel.ts'
 import { LensPanel } from './LensPanel.tsx'
@@ -43,6 +44,8 @@ import { _resetNewArtsCache } from './newArts.ts'
 const PRETEND = 'pretend' as ArtId
 beforeAll(() => {
   SYSTEMS.push({ ...SYSTEMS.find((s) => s.id === 'ninestar')!, id: PRETEND, name: 'Pretend art' })
+  // The panel still names the cultures whose arts are left out above, in their own colours.
+  for (const a of Object.values(ART_BASE)) THEMES[a.id] ??= a.theme
   ;(SYSTEMS_TH as Record<string, unknown>).pretend = { ...SYSTEMS_TH.ninestar, name: 'ศาสตร์สมมติ' }
 })
 const forget = () => {
@@ -147,5 +150,13 @@ describe('the panel, with an art that came later', () => {
     press('Everything')
     expect(getLensState().lens).toBe('world')
     expect(pressed()).toEqual([['Everything', 'true']])
+  })
+  it.each(['mix:thai+chinese', 'all'])('goes back from Everything to %s at a second press, as it says', (lens) => {
+    show(<LensPanel lang="en" onClose={() => {}} />, { lens })
+    press('Everything')
+    expect(getLensState().lens).toBe('world')
+    expect(box.querySelector('.lens-choices > .lens-row')!.textContent).toContain('Press “Everything” again to go back to what you had')
+    press('Everything')
+    expect(getLensState().lens).toBe(lens)
   })
 })

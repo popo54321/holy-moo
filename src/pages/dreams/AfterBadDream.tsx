@@ -40,7 +40,7 @@ function Custom({ c }: { c: BadDreamCustom }) {
   )
 }
 
-export function AfterBadDream({ back, onBack, onDiary }: { back?: string; onBack: () => void; onDiary: () => void }) {
+export function AfterBadDream({ back, onBack, onDiary }: { back?: string; /** Left out in a tab of its own. */ onBack?: () => void; onDiary: () => void }) {
   const [lang] = useLang()
   const w = useWords(DREAMS_WORDS).after
   const { customs: world } = useWorld(DREAMS_WORLD)

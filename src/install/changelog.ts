@@ -10,6 +10,35 @@ export interface ChangeEntry {
 
 export const CHANGELOG: ChangeEntry[] = [
   {
+    date: '2026-12-29',
+    en: {
+      title: 'One main tradition answers first, and a page to ask on',
+      notes: [
+        'If you follow several traditions, your main one now answers first. The others are in “What the others say”, right under it. Nothing you ticked has changed.',
+        'To pick another main tradition, or keep them all open, press “What to see” at the top.',
+        'Home and Today are one page with two tabs. The list of every page is in More, which has a search.',
+        'New page, “Ask a question”: jobs, business, money, home, love, weddings and health, with 26 smaller questions and good days for each.',
+        'Colours to wear now follow the day itself. The colours of your birthday are still there, for things you keep, such as a wallet.',
+        'Good days asks what you are planning first. It shows days to avoid too, and remembers your last search.',
+        'Born on a Wednesday? The app asks whether it was day or night, as Thai astrology reads them differently.',
+        '“Ask AI” is now one button at the foot of each page, called “Copy to ask an AI”.',
+      ],
+    },
+    th: {
+      title: 'ตำราหลักตอบก่อน และมีหน้าสำหรับถามเรื่องที่อยากรู้',
+      notes: [
+        'ถ้าดูหลายตำรา ตำราหลักของคุณจะตอบก่อน ตำราอื่นอยู่ใต้คำตอบ ที่ “ตำราอื่นว่ายังไง” ตำราที่เคยเลือกไว้ยังอยู่ครบ',
+        'อยากเปลี่ยนตำราหลัก หรืออยากเปิดทุกตำราไว้เสมอ กด “ดูดวงแบบไหน” ด้านบน',
+        'หน้าแรกกับหน้าวันนี้รวมเป็นหน้าเดียว มี 2 แท็บ ส่วนรายชื่อทุกหน้าอยู่ใน “เพิ่มเติม” ซึ่งมีช่องค้นหาแล้ว',
+        'มีหน้าใหม่ “มีเรื่องจะถาม” ถามได้ทั้งเรื่องงาน กิจการ เงิน บ้าน ความรัก งานแต่ง และสุขภาพ มีคำถามย่อย 26 ข้อ พร้อมวันดีของแต่ละเรื่อง',
+        'สีที่ควรใส่ดูตามวันนั้นๆ แล้ว ส่วนสีประจำวันเกิดยังอยู่ ใช้กับของติดตัว เช่น กระเป๋าเงิน',
+        'หน้าหาฤกษ์ถามก่อนว่าจะทำเรื่องอะไร บอกวันที่ควรเลี่ยงด้วย และจำเรื่องที่หาไว้ครั้งก่อน',
+        'ถ้าเกิดวันพุธ แอปจะถามว่าเกิดกลางวันหรือกลางคืน เพราะโหราศาสตร์ไทยดูไม่เหมือนกัน',
+        '“ถาม AI” เหลือปุ่มเดียวที่ท้ายหน้า ชื่อ “คัดลอกไปถาม AI”',
+      ],
+    },
+  },
+  {
     date: '2026-12-25',
     en: {
       title: 'Only your traditions in the list, and a new web address',

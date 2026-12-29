@@ -74,8 +74,6 @@ export const TH: SubjectWords = {
   share: (theme, arts) => `${arts} ต่างพูดถึง${theme}`,
   page: {
     how: 'วิธีดู',
-    byArt: 'ดูทีละศาสตร์',
-    bySubject: 'ดูทีละเรื่อง',
     pick: 'เรื่องที่อยากดู',
     unrated: 'ศาสตร์ที่เลือกไว้เล่าเรื่องนี้ แต่ไม่ได้บอกว่าง่ายหรือยาก',
     toDo: 'สิ่งที่ควรทำ',

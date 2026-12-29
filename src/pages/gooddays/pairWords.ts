@@ -1,11 +1,7 @@
 // The words for Good days for two people (ROADMAP J38), English and Thai.
 
 interface PairWords {
-  /** The choice of a second person, in Adjust and next to the answer. */
-  alsoFor: string
-  justOne: (name: string) => string
   addOther: string
-  addOtherButton: string
   missing: (name: string) => string
   searchFor: (a: string, b: string) => string
   title: (a: string, b: string) => string
@@ -15,8 +11,6 @@ interface PairWords {
   avoid: string
   nothingSpecial: string
   oneTitle: string
-  noneButNear: (days: number) => string
-  none: (days: number) => string
   found: (both: number, days: number) => string
   hours: (text: string) => string
   noHours: string
@@ -32,10 +26,7 @@ interface PairWords {
 }
 
 const EN: PairWords = {
-  alsoFor: 'Check the days for a second person too',
-  justOne: (name) => `No, only ${name}`,
   addOther: 'This is usually a day for two. Add the other person’s birth details and each day is checked for both of you.',
-  addOtherButton: 'Add a person',
   missing: (name) => `${name}'s birth details are not complete, so these days are for one person only.`,
   searchFor: (a, b) => `for ${a} and ${b}`,
   title: (a, b) => `The best days for ${a} and ${b}`,
@@ -45,8 +36,6 @@ const EN: PairWords = {
   avoid: 'Better to pick another day.',
   nothingSpecial: 'Little in its favour.',
   oneTitle: 'Good for one of you only',
-  noneButNear: (days) => `No day in these ${days} days is good for both of you. These come closest. For more to choose from, press Adjust and search more days.`,
-  none: (days) => `No day in these ${days} days works for both of you. Press Adjust to search more days.`,
   found: (both, days) => `${both} of the ${days} days searched ${both === 1 ? 'is' : 'are'} good for both of you.`,
   hours: (text) => `Best hours for both: ${text}`,
   noHours: 'No daytime hours are good for both of you, so choose the time that is easiest for everyone.',
@@ -67,10 +56,7 @@ const EN: PairWords = {
 }
 
 const TH: PairWords = {
-  alsoFor: 'ดูวันให้อีกคนด้วย',
-  justOne: (name) => `ไม่ ดูให้ ${name} คนเดียว`,
   addOther: 'เรื่องนี้มักเป็นวันของสองคน ใส่ข้อมูลวันเกิดของอีกคน แล้วจะดูให้ว่าวันไหนดีกับทั้งคู่',
-  addOtherButton: 'เพิ่มคน',
   missing: (name) => `ข้อมูลวันเกิดของ ${name} ยังไม่ครบ ตอนนี้จึงดูให้คนเดียวก่อน`,
   searchFor: (a, b) => `สำหรับ ${a} และ ${b}`,
   title: (a, b) => `วันที่ดีที่สุดของ ${a} และ ${b}`,
@@ -80,8 +66,6 @@ const TH: PairWords = {
   avoid: 'เลือกวันอื่นดีกว่า',
   nothingSpecial: 'ไม่มีอะไรช่วยเสริมมากนัก',
   oneTitle: 'วันที่ดีกับคนเดียว',
-  noneButNear: (days) => `ใน ${days} วันนี้ไม่มีวันที่ดีกับทั้งคู่ วันข้างล่างนี้ใกล้เคียงที่สุด ถ้าอยากได้วันเลือกมากขึ้น กด “เปลี่ยนตัวเลือก” แล้วค้นให้หลายวันขึ้น`,
-  none: (days) => `ใน ${days} วันนี้ไม่มีวันที่เหมาะกับทั้งคู่ กด “เปลี่ยนตัวเลือก” เพื่อค้นให้หลายวันขึ้น`,
   found: (both, days) => `ค้น ${days} วัน มีวันที่ดีกับทั้งคู่ ${both} วัน`,
   hours: (text) => `เวลาที่ดีกับทั้งคู่ ${text}`,
   noHours: 'ช่วงกลางวันไม่มีเวลาที่ดีตรงกันทั้งคู่ เลือกเวลาที่ทุกคนสะดวกได้เลย',

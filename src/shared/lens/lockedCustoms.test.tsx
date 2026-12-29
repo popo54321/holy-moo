@@ -2,7 +2,7 @@
 // Choosing a tradition also chooses its customs, and they can't be taken off (J124).
 import { afterEach, beforeAll, describe, expect, it } from 'vitest'
 import { act, type ReactElement } from 'react'
-import { box, choose, draw, reset } from '../../testing/page.tsx'
+import { box, choose, draw, reset, showAll } from '../../testing/page.tsx'
 import { ART_BASE, ORDER } from '../../arts/base.ts'
 import type { ArtId } from '../../arts/ids.ts'
 import { _resetPeopleCache } from '../../people/people.ts'
@@ -129,34 +129,46 @@ describe('the list of customs in “What to see”', () => {
 
 describe('the pages under More', () => {
   const cards = () => [...box.querySelectorAll('.shelf-card')].filter((c) => !c.closest('.world-fold')).map((c) => c.querySelector('strong')!.textContent!)
+  const tab = (text: string) => {
+    act(() => [...box.querySelectorAll<HTMLButtonElement>('[role="tab"]')].find((b) => b.textContent === text)!.click())
+    // The lists start short.
+    showAll()
+  }
   const press = (text: string) => act(() => [...box.querySelectorAll('button')].find((b) => b.textContent === text)!.click())
   const charm = (id: string, origins: OriginId[]) => ({ ...CHARMS[0], id, names: T(id), origins })
 
   it('“Show all” puts the person’s own first and keeps those of a later art out of the fold', () => {
     CHARMS_WORLD._set({ charms: [charm('Pretend owl', ['burmese']), charm('Pretend eye', ['turkish'])], stones: [{ ...STONES[0], id: 'pretend-stone', names: T('Pretend stone'), origins: ['burmese'] }] })
     show(<CharmsPage {...page} />, 'mix:korean+burmese')
+    tab('Charms')
     const own = cards()
     expect(own).toContain('Pretend owl')
     press('Show all')
+    showAll()
     expect(cards().slice(0, own.length)).toEqual(own)
     expect(cards()).toHaveLength(CHARMS.length + 1)
     // Opened again, the page starts on the person's own.
     show(<CharmsPage {...page} />, 'mix:korean+burmese')
+    tab('Charms')
     expect(cards()).toEqual(own)
   })
   it('keeps a later culture’s entries in the list with Everything, and leaves a people without an art in the fold', () => {
     CHARMS_WORLD._set({ charms: [charm('Pretend owl', ['burmese']), charm('Pretend eye', ['turkish']), charm('Pretend lace', ['irish'])] })
     show(<CharmsPage {...page} />, 'world')
+    tab('Charms')
     expect(cards()).toHaveLength(CHARMS.length + 1)
     expect(cards()).toContain('Pretend owl')
     show(<CharmsPage {...page} />, 'all')
+    tab('Charms')
     expect(cards()).toHaveLength(CHARMS.length)
   })
   it('shows the one Korean tip to someone who chose Korean beside Thai', () => {
     const tip = TIPS.find((t) => t.tradition === 'korean')!.names.en
     show(<HousePage {...page} />, 'mix:thai+korean')
+    tab('Beliefs')
     expect(cards()).toContain(tip)
     show(<HousePage {...page} />, 'culture:korean')
+    tab('Beliefs')
     expect(cards()[0]).toBe(tip)
     expect(cards().length).toBeGreaterThan(3)
   })
@@ -164,6 +176,7 @@ describe('the pages under More', () => {
     const d: WorldDream = { id: 'pretend-kite', theme: 'nature', icon: '🪁', names: T('Pretend kite'), keywords: ['zzyzx'], calm: T('Pretend calm'), sources: [], readings: [{ tradition: 'burmese', says: T('Pretend wind'), sources: [] }] }
     DREAMS_WORLD._set({ dreams: [d] })
     show(<DreamsPage />, 'culture:burmese')
+    showAll()
     expect(cards()).toHaveLength(DREAMS.length + 1)
     expect(cards()[0]).toContain('Pretend kite')
     expect(box.querySelector('.world-fold')).toBeNull()

@@ -54,7 +54,7 @@ function Reason({ s }: { s: string }) {
 }
 
 /** The firm don'ts of a result, always shown. */
-function FirmWarnings({ r, lang }: { r: RowResult; lang: Lang }) {
+export function FirmWarnings({ r, lang }: { r: RowResult; lang: Lang }) {
   if (!r.firm.length) return null
   const w = words(lang)
   return (

@@ -131,7 +131,7 @@ describe('privacy', () => {
   const files = import.meta.glob<string>('../**/*.{ts,tsx}', { query: '?raw', import: 'default', eager: true })
   const uses = Object.entries(files).filter(([f, t]) => !/\.test\.tsx?$/.test(f) && /dreamDiary\.ts'/.test(t)).map(([f]) => f)
   it('only the people file and the Dreams page touch the diary', () => {
-    expect(uses.sort()).toEqual(['../pages/dreams/Diary.tsx', './people.ts'])
+    expect(uses.sort()).toEqual(['../pages/dreams/Diary.tsx', '../pages/dreams/DreamsPage.tsx', '../shared/shelf/DreamAgain.tsx', './people.ts'])
   })
   it('nothing in the diary’s files goes to the network', () => {
     for (const f of ['./dreamDiary.ts', '../pages/dreams/Diary.tsx', '../pages/dreams/suggest.ts', '../pages/dreams/filters.ts', '../pages/dreams/near.ts', '../core/text/search.ts'])

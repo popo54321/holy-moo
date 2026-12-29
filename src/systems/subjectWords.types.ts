@@ -52,8 +52,6 @@ export interface SubjectWords {
   /** The page itself. */
   page: {
     how: string
-    byArt: string
-    bySubject: string
     pick: string
     /** No chosen art rates the subject; each still describes it. */
     unrated: string

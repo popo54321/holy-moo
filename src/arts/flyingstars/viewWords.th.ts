@@ -14,7 +14,6 @@ export const TH: FlyingstarsViewWords = {
   profileReading: 'คำทำนายดวงกำเนิด',
   yourDirections: 'ทิศของคุณ ทิศใต้อยู่ด้านบน',
   name: 'ชื่อ',
-  facingDegrees: 'องศาหน้าบ้าน',
   get yearBuiltOrMoved() {
     return `ปีที่สร้างหรือย้ายเข้า (${eraName(getYears('th'), 'th')})`
   },

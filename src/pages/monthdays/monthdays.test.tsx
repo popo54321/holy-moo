@@ -13,6 +13,8 @@ import { clearGoodDaysAsk, peekGoodDaysAsk } from '../gooddays/handoff.ts'
 import MonthDaysPage from './MonthDaysPage.tsx'
 import { MONTH_PURPOSES, kalaDates, monthList } from './monthList.ts'
 
+vi.mock('../../shared/useInSteps.ts', () => import('../../shared/atOnce.ts'))
+
 let went = ''
 beforeAll(() => {
   vi.useFakeTimers({ toFake: ['Date'], now: new Date('2027-05-01T03:00:00Z') })
@@ -31,6 +33,13 @@ const page = (lang?: Lang) => show(<MonthDaysPage go={(t) => (went = t)} />, lan
 const tap = (text: string) => act(() => [...box.querySelectorAll('button')].find((b) => b.textContent!.includes(text))!.click())
 /** What each day of a list on screen says, by its date. */
 const said = () => new Map([...box.querySelectorAll('.gd-best .gd-best-list > li')].map((li) => [li.querySelector('b')!.textContent!, { grade: li.querySelector('.grade')!.textContent, time: li.querySelector('.gd-best-time')!.textContent }]))
+/** The words of a time, without the art's own term, the picture before it and the marks between its parts, which the two pages set differently. */
+const plain = (time: Element) => {
+  const at = time.cloneNode(true) as Element
+  at.querySelectorAll('.gd-term').forEach((x) => x.remove())
+  return at.textContent!.replace(/🕐| น\.|:(?!\d)/g, ' ').replace(/\s+/g, ' ').trim()
+}
+const wordOf = (day: Element, time: string) => ({ grade: day.querySelector('.grade')!.textContent, time: plain(day.querySelector(time)!) })
 const TIMES = /\d\d:\d\d/
 
 describe('the list', () => {
@@ -80,16 +89,20 @@ describe('the page', () => {
     for (const lang of ['en', 'th'] as const) {
       localStorage.setItem('bazi.goodDaysArt.v1', 'bazi')
       page(lang)
-      const list = said()
+      const list = new Map([...box.querySelectorAll('.gd-best-list > li')].map((li) => [li.querySelector('b')!.textContent, wordOf(li, '.gd-best-time')]))
       expect(list.size).toBe(5)
       tap(lang === 'th' ? 'หาวันที่เหมาะกับฉัน' : 'Find days that suit me')
       expect(went).toBe('gooddays')
       expect(peekGoodDaysAsk()).toMatchObject({ purpose: 'car', from: '2027-05-01', days: 31, art: 'thai' })
       clear()
       show(<GoodDaysView />, lang)
-      const there = said()
+      // The best day large, and the next two under it.
+      const there = new Map([...box.querySelectorAll('.ap-first, .ap-next > li')].map((d) => [d.querySelector('.ap-date b')!.textContent, wordOf(d, '.ap-time')]))
       expect(there.size).toBe(3)
-      for (const [day, v] of there) expect(list.get(day)).toEqual(v)
+      for (const [day, v] of there) {
+        expect(v.time).toMatch(TIMES)
+        expect(list.get(day)).toEqual(v)
+      }
       clear()
     }
   })

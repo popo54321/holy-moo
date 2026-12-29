@@ -103,6 +103,12 @@ export function compare(a: MatchPerson, b: MatchPerson, purpose: Purpose, today 
     if (r) arts.push(r)
     else skipped.push({ name: tr(art.names.name, lang), why: w.skip[art.skip] })
   }
+  return joinArts(arts, purpose, a.timeKnown && b.timeKnown, own, skipped)
+}
+
+/** The arts' own answers as one: for a page that reads an art at a time, so that it says what `compare` says of all of them. */
+export function joinArts(read: readonly ArtMatch[], purpose: Purpose, timesKnown: boolean, own: TraditionId | null = null, skipped: Match['skipped'] = []): Match {
+  const arts = ORDER.culture.flatMap((id) => read.filter((m) => m.art === id))
   // Rules two arts share count once, for the art that had them first.
   arts.forEach((m, k) => {
     const { sharedWith } = m
@@ -112,7 +118,7 @@ export function compare(a: MatchPerson, b: MatchPerson, purpose: Purpose, today 
   return {
     purpose,
     arts,
-    ...overallTone(arts, a.timeKnown && b.timeKnown, own),
+    ...overallTone(arts, timesKnown, own),
     score: averageScore(arts),
     strengths: onePerArt(all.filter((p) => p.tone === 'good' && p.weight >= 8).sort((x, y) => y.weight - x.weight)),
     cautions: onePerArt(all.filter((p) => p.tone === 'hard' && p.weight <= -6).sort((x, y) => x.weight - y.weight)),

@@ -17,12 +17,12 @@ Holy Moo (มู as in มูเตลู; "Destiny Atlas" until December 2026) 
 |---|---|---|
 | Offline, install, Android, updates, fonts, builds | [platform](docs/handover/platform.md) | `public/sw.js`, `src/install/`, `android/`, `vite.config.ts` |
 | Look, colours, the cow, panels, menus, the computer layout | [look](docs/handover/look.md) | `src/app/`, `src/shared/`, `src/mascot/` |
-| Which arts and customs show, peoples, new arts' card | [what-to-see](docs/handover/what-to-see.md) | `src/shared/lens/`, `src/systems/regions.ts` |
+| Which arts and customs show, the main tradition, peoples, new arts' card | [what-to-see](docs/handover/what-to-see.md) | `src/shared/lens/`, `src/shared/main/`, `src/systems/regions.ts` |
 | Thai and English, plain words, years, "today", search | [language](docs/handover/language.md) | `src/i18n/`, `src/core/time/` |
 | Saved people, storage, the people file, diary, vows, privacy | [people](docs/handover/people.md) | `src/people/`, `src/core/store/` |
 | Birth details and how each art counts the time | [birth-time](docs/handover/birth-time.md) | `src/chart/` |
-| Today, Home, the welcome screen, long sums | [today-home](docs/handover/today-home.md) | `src/pages/today/`, `src/pages/home/` |
-| Good days, the Calendar, calendar files | [calendar-gooddays](docs/handover/calendar-gooddays.md) | `src/calendar/` |
+| Today, Home, the welcome screen, long sums | [today-home](docs/handover/today-home.md) | `src/shared/day/`, `src/pages/today/` |
+| Good days, Ask a question, the Calendar, calendar files | [calendar-gooddays](docs/handover/calendar-gooddays.md) | `src/pages/ask/`, `src/calendar/` |
 | How several arts give one answer | [combine](docs/handover/combine.md) | `src/core/agree/` |
 | Readings, by subject, lucky colours, Year ahead, Compatibility | [readings](docs/handover/readings.md) | `src/reading/`, `src/systems/`, `src/yearahead/`, `src/match/` |
 | Export, "Ask AI" | [export-ai](docs/handover/export-ai.md) | `src/export/`, `src/shared/askai/` |
@@ -45,7 +45,7 @@ Other documents: [docs/README.md](docs/README.md).
 7. Two people are called by name, never "you".
 8. No text tells of death, illness or having children, or tells a couple to part or stay.
 9. Text on any background reaches 4.5:1.
-10. One question has one answer. Two pages that say the same thing call the same function.
+10. One question has one answer. Two pages that say the same thing call the same function (`src/shared/lens/oneAnswer.test.tsx`).
 11. When sources disagree, say so. Our own numbers and choices are called ours.
 12. A golden file changes only on purpose, with the reason in the pull request.
 

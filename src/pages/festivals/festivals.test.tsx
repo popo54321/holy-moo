@@ -3,7 +3,7 @@
 // tradition filter, the year switch, the detail, and the link to Good days.
 import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest'
 import { act } from 'react'
-import { box, clear, drawLoaded } from '../../testing/page.tsx'
+import { box, choose, clear, drawLoaded, reset, showAll } from '../../testing/page.tsx'
 import FestivalsPage from './FestivalsPage.tsx'
 import { dateLabel, festivalsOf, nextFestivals, yearAhead } from './list.ts'
 import { FESTIVALS_WORLD } from '../../sections/world.ts'
@@ -14,6 +14,8 @@ import { festivalDates } from '../../sections/festivals/dates.ts'
 import { FESTIVAL_WORDS } from './words.ts'
 import { FESTIVALS } from '../../sections/festivals/data.ts'
 import { clearGoodDaysAsk, peekGoodDaysAsk } from '../gooddays/handoff.ts'
+import { kindOf } from '../../sections/festivals/upcoming.ts'
+import { last } from '../../shared/main/tabMemory.ts'
 
 vi.mock('../../shared/useInSteps.ts', () => import('../../shared/atOnce.ts'))
 
@@ -22,9 +24,10 @@ beforeAll(() => {
   window.scrollTo = () => {}
 })
 afterEach(() => {
-  localStorage.clear()
+  reset()
   clearGoodDaysAsk()
   clearFestivalAsk()
+  last.clear()
   went = []
 })
 async function show(lang: 'en' | 'th' = 'en') {
@@ -38,6 +41,17 @@ const click = (text: string) => {
   if (!b) throw new Error(`no button “${text}”`)
   act(() => b.click())
 }
+
+const tab = (name: string) => act(() => [...box.querySelectorAll<HTMLElement>('[role="tab"]')].find((b) => b.textContent === name)!.click())
+/** The page on the tab with the year's list, all of it on show. */
+async function showYear() {
+  await show()
+  tab('All year')
+  showAll()
+}
+/** The cards of the list itself, without what is already over. */
+const cards = () => [...box.querySelectorAll('.shelf-card')].filter((c) => !c.closest('.festival-past'))
+const monthly = FESTIVALS.filter((f) => kindOf(f) === 'monthly')
 
 describe('festival list', () => {
   it('puts a year’s festivals in date order', () => {
@@ -130,10 +144,9 @@ describe('the calendar file', () => {
 
 describe('festivals page', () => {
   it('lists the festivals, filters by tradition and opens one', async () => {
-    await show()
+    await showYear()
     expect(box.textContent).toContain('Festivals and offerings')
-    const open = () => [...box.querySelectorAll('.shelf-card')].filter((c) => !c.closest('.festival-past')).length
-    expect(open()).toBe(FESTIVALS.length)
+    expect(cards().length).toBe(FESTIVALS.length - monthly.length)
     // The year and the culture sit behind Adjust (J20); the line beside it says what shows.
     expect(box.querySelector('.shelf-adjust')!.textContent).toContain(`${FESTIVALS.length} festivals and holy days, counting from today`)
     expect(box.querySelector('.festival-year')).toBeNull()
@@ -145,7 +158,8 @@ describe('festivals page', () => {
       whose.dispatchEvent(new Event('change', { bubbles: true }))
     })
     click('Done')
-    expect(open()).toBe(FESTIVALS.filter((f) => f.origins.includes('japanese')).length)
+    showAll()
+    expect(cards().length).toBe(FESTIVALS.filter((f) => f.origins.includes('japanese')).length)
     expect(box.querySelector('.shelf-adjust')!.textContent).toContain('Japanese')
     click('Obon')
     expect(box.textContent).toContain('What to offer')
@@ -153,19 +167,42 @@ describe('festivals page', () => {
     expect(box.textContent).toContain('Where this comes from')
   })
 
+  it('counts New Year’s Day with the rest for someone whose own list leaves it out', async () => {
+    for (const lens of ['culture:thai', 'culture:japanese', 'culture:western']) {
+      choose(lens)
+      await FESTIVALS_WORLD.load()
+      await drawLoaded(<FestivalsPage go={() => {}} tabs={[]} />)
+      tab('All year')
+      showAll()
+      const list = cards().filter((c) => !c.closest('.world-fold')).map((c) => c.textContent!)
+      expect(list.filter((x) => x.includes(FESTIVALS.find((f) => f.id === 'western-new-year')!.names.en)), lens).toHaveLength(1)
+      const monthlyToo = Number(/\((\d+)\)/.exec([...box.querySelectorAll('.shelf-line-btn')].map((b) => b.textContent).join())?.[1] ?? 0)
+      expect(box.querySelector('.shelf-adjust')!.textContent, lens).toMatch(new RegExp(`\\b${list.length + monthlyToo} festivals and holy days`))
+    }
+  })
+
+  it('has the days that come every month a tap from the year’s list, in a tab of their own', async () => {
+    await showYear()
+    click(`${FESTIVAL_WORDS.en.monthlyTitle} (${monthly.length})`)
+    // Wan Phra stands open there, and the others are cards.
+    expect(box.querySelector('.shelf-detail h2')!.textContent).toContain(FESTIVALS.find((f) => f.id === 'wan-phra')!.names.en)
+    expect(cards()).toHaveLength(monthly.length - 1)
+  })
+
   it('switches the year and shows that year’s date in the detail', async () => {
-    await show()
+    await showYear()
     click('Adjust')
     const now = Number(box.querySelector('.festival-year-now')!.textContent)
     click(`${now + 1} ›`)
     expect(box.querySelector('.festival-year-now')!.textContent).toBe(String(now + 1))
     click('Done')
+    showAll()
     click('Loy Krathong')
     expect(box.textContent).toContain(`November ${now + 1}`)
   })
 
   it('opens Good days with the festival’s purpose and days', async () => {
-    await show()
+    await showYear()
     click('Diwali, ')
     click('Open Good days')
     expect(went).toEqual(['gooddays'])
@@ -192,21 +229,25 @@ describe('festivals page', () => {
     clearFestivalAsk()
     askFestival({ id: 'easter', year: 2027 })
     await show()
+    expect(box.querySelector('.shelf-detail')).toBeNull()
+    showAll()
     expect(box.querySelectorAll('.shelf-card').length).toBeGreaterThan(20)
   })
 
   it('narrows to the days that come every month', async () => {
-    await show()
+    await showYear()
     click('Adjust')
     click('Every month')
     click('Done')
-    expect([...box.querySelectorAll('.shelf-card')].filter((c) => !c.closest('.festival-past')).length).toBe(5)
+    expect(cards()).toHaveLength(5)
     expect(box.querySelector('.festival-past')).toBeNull()
   })
 
   it('reads in Thai', async () => {
     await show('th')
     expect(box.textContent).toContain('เทศกาลและของไหว้')
+    tab('ทั้งปี')
+    showAll()
     click('ลอยกระทง')
     expect(box.textContent).toContain('พระแม่คงคา')
     expect(box.textContent).toContain('ของไหว้')

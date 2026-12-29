@@ -15,6 +15,7 @@ import { useFollowed } from '../../shared/lens/customs.ts'
 import { sortWorld, useWorld } from '../../shared/lens/useWorld.ts'
 import { useFolds } from '../shelf/useFolds.ts'
 import { ShelfResults } from '../shelf/ShelfResults.tsx'
+import { WorldFold } from '../shelf/WorldFold.tsx'
 import { keepTyped } from '../shelf/keepTyped.ts'
 import { PRAY_ORIGINS, traditionsOfPlace } from '../../sections/pray/traditions.ts'
 import { useLang } from '../../i18n/lang.ts'
@@ -38,6 +39,13 @@ import { searchPlaces } from './search.ts'
 import { PRAY_WORDS } from './words.ts'
 import './pray.css'
 import { ORIGIN_NAMES, originsIn, type OriginId } from '../../systems/regions.ts'
+import { PageTabs } from '../../shared/main/PageTabs.tsx'
+import { ByProvince } from '../../shared/shelf/ByProvince.tsx'
+import { ShelfNotice } from '../../shared/shelf/ListParts.tsx'
+import { askArea } from '../../shared/shelf/provinceAsk.ts'
+import { provinceNamed } from '../../shared/shelf/provinces.ts'
+import { useTabs } from '../../shared/shelf/useTabs.ts'
+import { SHELF_NEW_WORDS } from '../../shared/shelf/words.ts'
 
 /** An icon per topic, beside its name on the topic buttons. */
 const WISH_ICON: Record<PrayWish, string> = {
@@ -187,6 +195,8 @@ export default function PrayPage({ go }: Partial<TabProps>) {
   // Starts on the tradition chosen in the header, in whatever country its places stand (ROADMAP J22).
   // The rest of the world's places come once the page has drawn (J100).
   const { places: world } = useWorld(PRAY_WORLD)
+  const nw = useWords(SHELF_NEW_WORDS)
+  const [tabKey, openTab] = useTabs('pray')
   useFollowed()
   const folds = useFolds()
   const every = world.length ? [...PLACES, ...world] : PLACES
@@ -220,6 +230,7 @@ export default function PrayPage({ go }: Partial<TabProps>) {
     reset()
     setDeity(id)
     show(null)
+    openTab('wish')
   }
   const place = open ? every.find((p) => p.id === open) : undefined
   if (place)
@@ -266,61 +277,118 @@ export default function PrayPage({ go }: Partial<TabProps>) {
     <ShelfCard key={p.id} title={t(p.names)} sub={[...(p.origins ? [p.origins.map((o) => names[o]).join(', ')] : []), w.kind[p.kind], `${t(p.region)}, ${w.countries[p.country]}`].join(' · ')} text={t(firstLine(p))} tags={p.askFor.map((x) => w.wish[x])} onOpen={() => show(p.id)} />
   )
   // The temples and shrines, then the lucky spots under their own heading.
-  const grouped = (l: readonly Place[], cards: (c: ReactNode) => ReactNode) => {
-    const spots = l.filter((p) => p.kind === 'folk-spot')
-    const pray = l.filter((p) => p.kind !== 'folk-spot')
-    return (
-      <>
-        {(pray.length > 0 || !spots.length) && cards(pray.map(card))}
-        {spots.length > 0 && (
-          <section className="pray-spots">
-            <h3>{w.luckySpots}</h3>
-            <p className="small muted">{w.luckySpotsNote}</p>
-            <div className="shelf-cards">{spots.map(card)}</div>
-          </section>
-        )}
-      </>
-    )
-  }
-  return (
-    <div className="shelf-page pray-page">
-      <ShelfIntro pose="wai" cowAlt={w.cowAlt} title={w.title} notice={w.notice}>
-        <p>{w.intro}</p>
-      </ShelfIntro>
-      <div className="shelf-filters">
-        <ShelfSearch label={w.search} hint={w.searchHint} value={query} onChange={setQuery} />
-      </div>
-      <Topics
-        id="pray-topics-title"
-        title={w.topicsTitle}
-        options={PRAY_WISHES.map((id) => ({ id, icon: WISH_ICON[id], label: w.wish[id], count: counts[id], countLabel: w.places(counts[id]) }))}
-        value={wish}
-        onChange={pickWish}
-      />
-      {/* The god, the tradition and the country sit behind Adjust (ROADMAP J20). */}
-      <ShelfAdjust shown={places.length} total={Math.max(PLACES.length, places.length)} on={on} onClear={clear}>
+  const isSpot = (p: Place) => p.kind === 'folk-spot'
+    const listKey = [tradition, country, wish, deity].join('|')
+    const adjust = (l: readonly Place[], total: number) => (
+      <ShelfAdjust shown={l.length} total={Math.max(total, l.length)} on={on} onClear={clear}>
         <div className="shelf-filters">
           <Picker label={w.deity} options={deityCounts.map(({ id, n }) => ({ id, label: `${t(DEITIES[id].names)} (${n})` }))} value={deity} onChange={pickDeity} />
           <OriginPicker label={w.tradition} options={origins} names={names} value={tradition} onChange={pickTradition} />
           <Picker label={w.country} options={placeCountries(every).map((id) => ({ id, label: w.countries[id] }))} value={country} onChange={pickCountry} />
         </div>
       </ShelfAdjust>
-      <LensNote options={origins} filter={tradition} names={names} onAll={() => setTradition(null)} lang={lang} />
-      {wish && !outside && (
-        <p className="pray-chosen" ref={chosen}>
-          <strong>
-            {WISH_ICON[wish]} {w.wish[wish]}
-          </strong>{' '}
-          <span className="muted">{w.wishNote[wish]}</span>
-          <br />
-          <span className="small muted">{w.mainFirst}</span>
-        </p>
-      )}
+    )
+    const lensNote = <LensNote options={origins} filter={tradition} names={names} onAll={() => setTradition(null)} lang={lang} />
+    const list = (l: readonly Place[], away: readonly Place[], foldId: string, other?: ReactNode) => (
       <ShelfResults
-        query={query} meant={meant} note={near ? w.near : undefined} outside={outside} shown={places} rest={rest} peopleOf={traditionsOfPlace} folds={folds}
-        cards={grouped} offers={COMMON.map((id) => ({ id, label: t(DEITIES[id].names) }))} tip={w.searchTip} onOpen={(id) => showDeity(id as DeityId)}
-        onReset={reset}
+        query={query} meant={meant} note={near ? w.near : undefined} outside={outside} shown={l} rest={away} peopleOf={traditionsOfPlace} folds={folds} foldId={foldId} listKey={listKey}
+        cards={(x, frame) => frame(x.map(card))} offers={COMMON.map((id) => ({ id, label: t(DEITIES[id].names) }))} tip={w.searchTip} onOpen={(id) => showDeity(id as DeityId)}
+        onReset={reset} other={other}
       />
-    </div>
-  )
+    )
+    const temples = places.filter((p) => !isSpot(p))
+    const templesAway = rest.filter((p) => !isSpot(p))
+    const spots = places.filter(isSpot)
+    const spotsAway = rest.filter(isSpot)
+    const typed = provinceNamed(query)
+    const area = typed && (
+      <p className="shelf-note">
+        {!all.length && `${nw.pray.noneIn(t(typed.names))} `}
+        <button type="button" className="btn secondary shelf-line-btn" onClick={() => {
+          askArea(typed.region, all.length ? typed.names.en : null)
+          setQuery('')
+          openTab('area')
+        }}>
+          {nw.pray.openArea(nw.pray.region[typed.region])}
+        </button>
+      </p>
+    )
+    return (
+      <div className="shelf-page pray-page">
+        <ShelfIntro pose="wai" cowAlt={w.cowAlt} title={w.title} notice={w.notice} noticeBelow>
+          <p>{w.intro}</p>
+        </ShelfIntro>
+        <ShelfSearch label={w.search} hint={w.searchHint} value={query} onChange={setQuery} />
+        {query.trim() ? (
+          <div className="shelf-found">
+            {list([...temples, ...spots], rest, 'world', area)}
+            {adjust(places, PLACES.length)}
+            {lensNote}
+          </div>
+        ) : (
+          <PageTabs
+            key={tabKey}
+            page="pray"
+            label={nw.pray.tabs}
+            tabs={[
+              {
+                id: 'wish',
+                label: nw.pray.wish,
+                body: () => (
+                  <>
+                    <Topics
+                      id="pray-topics-title"
+                      title={w.topicsTitle}
+                      options={PRAY_WISHES.map((id) => ({ id, icon: WISH_ICON[id], label: w.wish[id], count: counts[id], countLabel: w.places(counts[id]) }))}
+                      value={wish}
+                      onChange={pickWish}
+                    />
+                    {wish && !outside && (
+                      <p className="pray-chosen" ref={chosen}>
+                        <strong>
+                          {WISH_ICON[wish]} {w.wish[wish]}
+                        </strong>{' '}
+                        <span className="muted">{w.wishNote[wish]}</span>
+                        <br />
+                        <span className="small muted">{w.mainFirst}</span>
+                      </p>
+                    )}
+                    {adjust(temples, PLACES.filter((p) => !isSpot(p)).length)}
+                    {(temples.length > 0 || !spots.length) && list(temples, templesAway, 'world')}
+                    {/* Someone who follows the West has no temples, so the lucky spots are what the page has for them. */}
+                    {(wish || country || deity || !temples.length) && spots.length > 0 && (
+                      <button type="button" className="btn secondary shelf-line-btn" onClick={() => openTab('spots')}>
+                        {nw.pray.spotsHere(spots.length)}
+                      </button>
+                    )}
+                    {!temples.length && spots.length > 0 && (
+                      <WorldFold entries={templesAway} peopleOf={traditionsOfPlace} folds={folds}>
+                        {(l) => <div className="shelf-cards">{l.map(card)}</div>}
+                      </WorldFold>
+                    )}
+                    {lensNote}
+                  </>
+                ),
+              },
+              { id: 'area', label: nw.pray.area, body: () => <ByProvince places={every} card={card} countLabel={w.places} /> },
+              {
+                id: 'spots',
+                label: nw.pray.spots,
+                body: () => (
+                  <>
+                    <p className="small muted">
+                      {w.luckySpotsNote}
+                    </p>
+                    {adjust(spots, PLACES.filter(isSpot).length)}
+                    {list(spots, spotsAway, 'spots')}
+                    {lensNote}
+                  </>
+                ),
+              },
+            ]}
+          />
+        )}
+        <ShelfNotice>{w.notice}</ShelfNotice>
+      </div>
+    )
 }

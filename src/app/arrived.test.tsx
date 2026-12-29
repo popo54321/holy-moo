@@ -38,13 +38,13 @@ describe('a new page', () => {
     expect(document.title).toBe('More · Holy Moo')
     // Nobody has gone anywhere yet: the first page leaves the focus alone.
     expect(document.activeElement).toBe(document.body)
-    await press(box.querySelectorAll('.more-row')[2])
+    await press(box.querySelectorAll('.day-page-row')[2])
     await until(() => expect(document.activeElement?.tagName).toBe('H2'))
     const label = TABS.find((t) => `#${t.id}` === location.hash)!.label.en
     expect(document.title).toBe(`${label} · Holy Moo`)
-    await press(box.querySelector('.bottom-bar button'))
-    await until(() => expect(document.activeElement!.matches('.page-today h2')).toBe(true))
-    expect(document.title).toBe('Today · Holy Moo')
+    await press(box.querySelectorAll('.bottom-bar button')[2])
+    await until(() => expect(document.activeElement!.matches('.page-calendar h2')).toBe(true))
+    expect(document.title).toBe('Calendar · Holy Moo')
   }, 60000)
 
   it('keeps its place when the language changes, and says so in that language', async () => {
@@ -66,6 +66,7 @@ describe('a new page', () => {
 
   it('opens an entry on its heading and goes back to its card', async () => {
     await open('#charms')
+    await press([...box.querySelectorAll('[role=tab]')].find((t) => t.textContent!.includes('Charms')))
     const card = box.querySelectorAll('.shelf-card')[3]
     const title = card.querySelector('strong')!.textContent!
     await press(card)

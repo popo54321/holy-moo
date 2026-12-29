@@ -19,14 +19,14 @@ It is built with Vite, React and TypeScript. The live site is https://popo54321.
 
 ## Where it stands now
 
-As of 24 December 2026:
+As of 29 December 2026:
 
-- **Live:** the web app was last changed by #235 on 24 December.
-- **Android:** version 2.2.0 came out on 23 December (release `android-v2.2.0`). It must be installed by hand once, over the old app. After that most updates arrive by themselves (#229, #138).
+- **Live:** the web app was last changed by #238 on 29 December.
+- **Android:** version 2.2.1 came out on 25 December (release `android-v2.2.1`). It must be installed by hand once, over the old app. After that most updates arrive by themselves (#229, #138).
 - **Contents:** thirteen arts, 25 short readings, and sections for charms, places, chants, dreams, signs, the home, festivals, numbers, a compass, reminders and wallpaper (`README.md`).
-- **Work waiting:** none. The graphs and flags (#234) and the new front page (#235) went live on 24 December. Jobs J1 to J125 are done and the job board is empty (#230). Of 230, 224 were merged and 6 were closed without merging.
+- **Work waiting:** nothing. The friendlier version went live on 29 December (#238). Jobs J1 to J126 are done and the job board is empty. Three questions are open for Po (`docs/prototype-six-testers.md`). Of 230, 224 were merged and 6 were closed without merging.
 - **Old branches:** about 100 remain on GitHub. Most work was merged as single combined commits, so an old branch can look unmerged when its content is in. The half-built year setting and newcomer rewrite went in through #186 and #190.
-- **Tests:** 3,723 automatic tests passed at #229.
+- **Tests:** 3,993 automatic tests passed at #238.
 
 **Known problems and limits** (from `ROADMAP.md` unless marked)
 
@@ -38,6 +38,28 @@ As of 24 December 2026:
 ## Latest changes
 
 Newest first. Every pull request or push adds an entry here, with what was asked, added, changed, removed and kept, the decisions and their reasons, and what was and wasn't checked.
+
+### 2026-12-29: The friendlier version goes live (#238)
+
+- **Asked for:** "Holy moo approve. Fix now" (Po), after trying the version below on a phone. Before that, the same morning: the good-day button must "make it clear this is going to lead to bigger section", the question page "look so little", and "Should have hours of day already open on first page?"
+- **Added:** one main tradition that answers first on every page, with the others under it. "Ask a question", a page with seven questions and 26 smaller ones. A search on More and on the list of purposes. Days to avoid, and the hours a person can use, on Good days. "Day or night?" for Wednesday births. Places to pray by province.
+- **Changed:** Home and Today are one page with two tabs. The first screen asks for one main tradition. The colours to wear are the day's own. Long lists start short. "Ask AI" is one button at the foot of each page.
+- **Put right on the way:** the question page and Good days could name different best days; the question page and Compatibility could differ on two people; Life at a glance could open another art's answer than its bars; New Year was missing from the Thai festivals; "Add a person" opened one's own form; a condo was read by a balcony direction nobody gave; a month was called "an ordinary day"; the privacy note said "your phone" on a computer.
+- **Removed:** no feature. The old front page, the tick-first welcome step and the switch between old and new are out of the code.
+- **Kept:** every saved choice, person, promise and diary entry, every address and storage name. Somebody with several traditions keeps them all; the app works out the main one from what they had, and says so once.
+- **Decisions:**
+  - No limit on how many arts can be chosen, because three still contradict each other on over half of days.
+  - No new Android app: version 2.2.1 fetches the new pages by itself, as nothing in the Android part changed.
+- **Checked:** the whole test suite, types and lint; every page opened as six kinds of earlier users, on a phone and a computer width, in Thai and English, with what they had saved unchanged after; the readable-colours check, now also over the tabs inside pages and with several traditions; the no-internet check. **Not checked:** a real phone, real users, an astrologer.
+
+### 2026-12-28: A try-out of a friendlier version, not merged (branch `prototype-six-testers`)
+
+- **Asked for:** "Is it possible to make Holy Moo look more friendly and easier to use? I want you to build a prototype for me to try and test first." Then six testers playing Thai women, a prototype from what they found, and a look into a real user's comment "that can select too many Arts at once make user confusing" (Po).
+- **Added, in the try-out only:** one main tradition that answers first, one Today page, a page for one question, the day's own colour, hours I can use, days to avoid, a search on More and on the list of purposes. `docs/prototype-six-testers.md` has all of it.
+- **Changed in the live app:** nothing. The new version is only ever on in a build made with `VITE_PROTO=1`.
+- **Removed:** nothing.
+- **Decisions:** no limit on how many arts can be chosen, because three still contradict each other on over half of days. The testers were AI, so the one real user's comment counts for more.
+- **Checked:** the whole test suite, types and lint; every line of today's text looked for in the new version; about 3,500 presses at two widths in both languages. **Not checked:** a real phone, real users, an astrologer.
 
 ### 2026-12-25: Only the chosen traditions in the drop-down, a question for new people, and the new address (#236)
 

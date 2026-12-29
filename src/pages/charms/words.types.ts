@@ -18,8 +18,6 @@ export interface CharmsWords {
   search: string
   searchHint: Record<'charms' | 'stones', string>
   searchTip: string
-  /** The way to the other list, when a search finds something there. */
-  inOther: Record<'charms' | 'stones', (n: number) => string>
   /** The charm finder (ROADMAP J34). */
   use: Record<CharmUse, string>
   kept: Record<CharmPlace, string>

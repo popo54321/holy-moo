@@ -19,6 +19,7 @@ import './readings.css'
 import { READINGS_PAGE_WORDS as W } from './words.ts'
 import { goTo } from '../../core/ui/goTo.ts'
 import { Native } from '../../shared/Native.tsx'
+import { Fold } from '../../shared/answer/Fold.tsx'
 
 /** One art's full existing view. */
 function ArtView({ id, chart, name, personId }: { id: ArtId; chart: ChartResult; name?: string; personId: string }): ReactNode {
@@ -36,6 +37,7 @@ export default function GroupPage({
   only,
   extra,
   elements,
+  foldExtra,
 }: {
   group: GroupInfo
   chart: ChartResult
@@ -50,6 +52,8 @@ export default function GroupPage({
   extra?: readonly ArtId[]
   /** What to do with your elements: under the card that names them, for the culture that has Bazi. */
   elements?: ReactNode
+  /** Keep the `extra` arts closed and last, under this title. */
+  foldExtra?: { title: string; note: string }
 }) {
   const [lang] = useLang()
   const w = pick(W)
@@ -100,6 +104,30 @@ export default function GroupPage({
   // A single art chosen in the header has no culture to compare with, so its notes are left out.
   const notes = !(only && arts.length === 1)
 
+  /** Kept closed and last. */
+  const inFold = foldExtra ? arts.filter((a) => extra?.includes(a)) : []
+  const section = (id: ArtId) => {
+    const s = systemText(id, lang)
+    const open = opened.includes(id)
+    return (
+      <section key={id} id={`art-${id}`} className={`art-section art-theme${open ? '' : ' closed'}`} style={themeStyle(id)} data-art={id} data-ask-in={s.name}>
+        <div className="art-head">
+          <h2>
+            {s.name} <Native of={s.native.split(' · ')[0]} name={s.name} className="native" />
+          </h2>
+          <button className="btn secondary art-toggle" aria-expanded={open} aria-controls={`art-body-${id}`} onClick={() => setOpen(id, !open)}>
+            {open ? w.hide : w.readFull}
+          </button>
+        </div>
+        {open && (
+          <div className="art-body" id={`art-body-${id}`}>
+            <ArtView id={id} chart={chart} name={name} personId={personId} />
+          </div>
+        )}
+      </section>
+    )
+  }
+
   return (
     <div className="group-page">
       <header id={groupHeadId(group.id)} tabIndex={-1} className="card group-head art-theme" style={groupThemeStyle(group.id)} data-art={GROUP_THEME[group.id]}>
@@ -116,30 +144,17 @@ export default function GroupPage({
         </details>
       </header>
 
-      {together.arts.length > 0 && <TogetherCard group={g} together={notes ? together : { ...together, notes: [] }} onJump={(id) => jump(id as ArtId)} />}
+      {inFold.length === 0 && together.arts.length > 0 && <TogetherCard group={g} together={notes ? together : { ...together, notes: [] }} onJump={(id) => jump(id as ArtId)} />}
+      {inFold.length > 0 && <TogetherCard group={g} together={{ ...together, arts: together.arts.filter((a) => !inFold.includes(a.id as ArtId)), notes: [] }} onJump={(id) => jump(id as ArtId)} />}
       {arts.includes('bazi') && elements}
 
-      {arts.map((id) => {
-        const s = systemText(id, lang)
-        const open = opened.includes(id)
-        return (
-          <section key={id} id={`art-${id}`} className={`art-section art-theme${open ? '' : ' closed'}`} style={themeStyle(id)} data-art={id} data-ask-in={s.name}>
-            <div className="art-head">
-              <h2>
-                {s.name} <Native of={s.native.split(' · ')[0]} name={s.name} className="native" />
-              </h2>
-              <button className="btn secondary art-toggle" aria-expanded={open} aria-controls={`art-body-${id}`} onClick={() => setOpen(id, !open)}>
-                {open ? w.hide : w.readFull}
-              </button>
-            </div>
-            {open && (
-              <div className="art-body" id={`art-body-${id}`}>
-                <ArtView id={id} chart={chart} name={name} personId={personId} />
-              </div>
-            )}
-          </section>
-        )
-      })}
+      {arts.filter((id) => !inFold.includes(id)).map(section)}
+      {foldExtra && inFold.length > 0 && (
+        <Fold title={foldExtra.title} note={foldExtra.note} className="read-extra" startOpen={!!focus && inFold.includes(focus)}>
+          <TogetherCard group={g} together={{ ...together, arts: together.arts.filter((a) => inFold.includes(a.id as ArtId)), notes: notes ? together.notes : [] }} onJump={(id) => jump(id as ArtId)} />
+          {inFold.map(section)}
+        </Fold>
+      )}
     </div>
   )
 }

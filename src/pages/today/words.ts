@@ -62,7 +62,6 @@ const EN: TodayPageWords = {
   whyMore: 'Every art, hour by hour',
   hideWhy: 'Hide the details',
   eachArtSaysToday: 'What each art says about today',
-  artsDiffer: 'The arts you chose each see today in their own way:',
   theDayHourByHour: 'The day, hour by hour',
   eachArtSaysDay: 'What each art says about the day',
   festTitle: 'Festivals and holy days',

@@ -2,7 +2,7 @@
 // What a page says agrees with itself and with the choice of what to see (ROADMAP J110): each case here
 // was seen wrong in the audit of 23 December 2026 (docs/audit-2026-12-23/).
 import { act, type ReactElement } from 'react'
-import { box, clear, draw, redraw, reset } from '../testing/page.tsx'
+import { box, clear, draw, drawLoaded, redraw, reset } from '../testing/page.tsx'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 vi.hoisted(() => {
   vi.useFakeTimers({ toFake: ['Date'] })
@@ -15,6 +15,7 @@ import SideBar from '../app/SideBar.tsx'
 import { TABS } from '../app/tabs.tsx'
 import { DEFAULT_FORM } from '../chart/formState.ts'
 import { AGREE_WORDS } from '../core/agree/index.ts'
+import { KEYS, writeJson } from '../core/store/index.ts'
 import { setLang, type Lang } from '../i18n/lang.ts'
 import { _resetPeopleCache } from '../people/people.ts'
 import ProfilePage from '../people/ProfilePage.tsx'
@@ -24,10 +25,12 @@ import LensSwitch from '../shared/lens/LensSwitch.tsx'
 import ChongPage from './birth/ChongPage.tsx'
 import CalendarPage from './calendar/CalendarPage.tsx'
 import CompassPage from './compass/CompassPage.tsx'
+import MoreList from '../shared/day/MoreList.tsx'
 import GoodDaysView from './gooddays/GoodDaysView.tsx'
 import { askGoodDays } from './gooddays/handoff.ts'
 import HomePage from './home/HomePage.tsx'
 import { openHouseChart } from './house/links.ts'
+import HousePage from './house/HousePage.tsx'
 import { Directions } from './house/Directions.tsx'
 import MatchPage from './match/MatchPage.tsx'
 import ReadPage from './readings/ReadPage.tsx'
@@ -62,6 +65,8 @@ const wait = async (ok: () => boolean) => {
 const buttons = () => [...box.querySelectorAll('button')]
 const button = (text: string) => buttons().find((b) => b.textContent?.trim() === text)!
 const noop = () => {}
+const tab = (text: string) => act(() => [...box.querySelectorAll<HTMLButtonElement>('[role="tab"]')].find((b) => b.textContent === text)!.click())
+const unfold = (d: HTMLDetailsElement) => act(() => void ((d.open = true), d.dispatchEvent(new Event('toggle'))))
 
 describe('words that must match what is shown', () => {
   it.each(['en', 'th'] as const)('Calendar’s best days are days with a green dot (%s)', async (lang) => {
@@ -80,10 +85,12 @@ describe('words that must match what is shown', () => {
     expect(box.querySelector('.mg-legend')!.textContent).not.toContain('ของคุณ')
   }, 60_000)
 
-  it.each([['en', /\bToday\b/i], ['th', /วันนี้/]] as const)('no best day in January says it is today (%s)', (lang, today) => {
+  it.each([['en', /\bToday\b/i], ['th', /วันนี้/]] as const)('no best day in January says it is today (%s)', async (lang, today) => {
     askGoodDays({ purpose: 'contract', from: '2027-01-01', days: 10 })
     show(<GoodDaysView />, lang)
-    const best = box.querySelector('.gd-best-list')!.textContent!
+    await wait(() => !!box.querySelector('.gd-best-list'))
+    // The best days, the next ones and, beside them, the days to avoid.
+    const best = box.querySelector('.ap-two')!.textContent!
     expect(best).toMatch(lang === 'th' ? /วันนั้น/ : /This day is/)
     expect(best).not.toMatch(today)
   })
@@ -110,7 +117,7 @@ describe('words that must match what is shown', () => {
   })
 
   it('Home’s heading follows Today, Tomorrow and 7 days', async () => {
-    show(<HomePage sections={[]} more={[]} onGo={noop} />, 'en', { lens: 'art:thai' })
+    show(<HomePage go={noop} tabs={[]} />, 'en', { lens: 'art:thai' })
     await wait(() => !!button('Tomorrow'))
     act(() => button('Tomorrow').click())
     expect(box.querySelector('.moo-hero h2')!.textContent).toBe('Tomorrow’s luck for Person 1')
@@ -136,6 +143,8 @@ describe('people with no name', () => {
 describe('buttons that do what they say', () => {
   const later = ['พม่า', 'ทิเบต', 'ชวาและบาหลี']
   it('Good days offers no art outside “What to see”', () => {
+    // With a matter to look for: until then the page only asks for one.
+    askGoodDays({ purpose: 'contract', from: '2027-01-01', days: 10 })
     show(<GoodDaysView />, 'th', { lens: 'all' })
     act(() => button('เปลี่ยนตัวเลือก').click())
     const names = [...document.querySelectorAll('.gd-cultures button')].map((b) => b.textContent!)
@@ -143,28 +152,50 @@ describe('buttons that do what they say', () => {
     for (const x of [...later, 'ซูกูโย']) expect(names.some((n) => n.startsWith(x)), x).toBe(false)
   })
 
-  const charts = [{ id: 'charts', name: 'Destiny', note: '', links: [{ id: 'read', label: 'Readings', note: '', icon: '' }] }]
   const cultures = () => [...box.querySelectorAll('.moo-culture')].map((b) => b.textContent)
-  it('Home shows a button for each tradition in the choice, and no row for one', () => {
-    show(<HomePage sections={charts} more={[]} onGo={noop} />, 'en', { lens: 'mix:thai+japanese' })
+  it('More shows a button for each tradition in the choice, and no row for one', () => {
+    const go = vi.fn()
+    show(<MoreList go={go} tabs={TABS} />, 'en', { lens: 'mix:thai+japanese' })
     expect(cultures()).toEqual(['Thai', 'Japanese'])
+    act(() => box.querySelector<HTMLButtonElement>('[aria-label="Japanese readings"]')!.click())
+    expect(go).toHaveBeenCalledWith('read')
+    // Thai answers first, so the Japanese reading is among the others, and it is the one that is open.
+    redraw(<ReadPage onEdit={noop} />)
+    expect([...box.querySelectorAll('.mp-other[open] .group-head h2')].map((h) => h.textContent)).toEqual(['Japanese tradition 日本'])
+    // Only once: the next visit opens as usual.
+    redraw(<ReadPage key="again" onEdit={noop} />)
+    expect(box.querySelector('[role="tab"][aria-selected="true"]')!.textContent).toBe('Overview')
     clear()
-    show(<HomePage sections={charts} more={[]} onGo={noop} />, 'en', { lens: 'culture:thai' })
+    show(<MoreList go={noop} tabs={TABS} />, 'en', { lens: 'culture:thai' })
     expect(box.querySelector('.moo-cultures')).toBeNull()
   })
 
-  it('“Open my house chart” adds feng shui to the choice and opens the chart', () => {
+  it('“Read with” in the list of arts opens that art’s own reading, and no other', () => {
+    show(<ReadPage onEdit={noop} />, 'en', { lens: 'world', combine: false })
+    tab('Others')
+    unfold(box.querySelector('details.read-systems')!)
+    act(() => buttons().find((b) => b.closest('.system-card')?.getAttribute('data-art') === 'ninestar')!.click())
+    expect([...box.querySelectorAll('.mp-other[open] .group-head h2')].map((h) => h.textContent)).toEqual(['Japanese tradition 日本'])
+    expect(box.querySelector('#art-ninestar .art-toggle')!.getAttribute('aria-expanded')).toBe('true')
+    expect(box.querySelector('#art-sukuyo .art-toggle')!.getAttribute('aria-expanded')).toBe('false')
+  })
+
+  it('“Open my house chart” opens the chart of the home, whatever the choice, and changes nothing in it', async () => {
     show(<p />, 'en', { lens: 'culture:thai', combine: false })
+    writeJson(KEYS.flyingstarsHomes, { p0: [{ id: 'h', name: 'Our condo', facing: 180, period: 9 }] })
     const go = vi.fn()
     act(() => openHouseChart(go))
-    expect(go).toHaveBeenCalledWith('read')
-    expect(getLensState().lens).toBe('mix:thai+art.flyingstars')
-    redraw(<ReadPage onEdit={noop} />)
-    expect(box.querySelector('#art-flyingstars .art-toggle')!.getAttribute('aria-expanded')).toBe('true')
-    expect(box.querySelector('#art-thai .art-toggle')!.getAttribute('aria-expanded')).toBe('false')
+    expect(go).toHaveBeenCalledWith('house')
+    expect(getLensState().lens).toBe('culture:thai')
+    const at = () => box.querySelector('[role="tab"][aria-selected="true"]')!.textContent
+    await drawLoaded(<HousePage go={noop} tabs={TABS} />)
+    expect(at()).toBe('My homes')
+    await wait(() => !!box.querySelector('.fs-home'))
+    expect(box.querySelector('.fs-home-tabs .active')!.textContent).toBe('Our condo')
+    expect(box.querySelector('.fs-home')!.textContent).toContain('the front faces south')
     // Only once: the next visit opens as usual.
-    redraw(<ReadPage key="again" onEdit={noop} />)
-    expect(box.querySelector('#art-flyingstars .art-toggle')!.getAttribute('aria-expanded')).toBe('false')
+    redraw(<HousePage key="again" go={noop} tabs={TABS} />)
+    expect(at()).toBe('Using them')
   })
 
   it('a page that crashed forgets its own saved view, and never the people', () => {
@@ -218,12 +249,19 @@ describe('the two panels in the header', () => {
 describe('Thai pages', () => {
   it('show no name of a tradition in English letters', () => {
     show(<ReadPage onEdit={noop} />, 'th')
-    const heads = [...box.querySelectorAll('.group-head h2, .family-head h2, .together-art .native, .art-head h2')].map((h) => h.textContent!)
+    const heads: string[] = []
+    // The main tradition's own tab, then every other tradition's, each opened.
+    for (const name of ['ไทย', 'ตำราอื่น']) {
+      tab(name)
+      box.querySelectorAll<HTMLDetailsElement>('.mp-other').forEach(unfold)
+      heads.push(...[...box.querySelectorAll('.group-head h2, .mp-family > .read-origin summary, .mp-other > summary .fold-title, .together-art .native, .art-head h2')].map((h) => h.textContent!))
+    }
     expect(heads.length).toBeGreaterThan(10)
     for (const h of heads) expect(h).not.toMatch(/[A-Za-z]/)
     expect(heads.map((h) => h.trim())).toContain('ศาสตร์ไทย')
-    // A family of one tradition has no card of its own over that tradition's.
-    expect(box.querySelectorAll('.family-head')).toHaveLength(2)
+    // One line for each other tradition of the choice, and a family of one tradition has no words of its own over that tradition's.
+    expect(box.querySelectorAll('.mp-other')).toHaveLength(8)
+    expect(box.querySelectorAll('.mp-family > .read-origin')).toHaveLength(2)
   })
 
   it('has the long names of both languages in “What to see” without a stray quote', async () => {

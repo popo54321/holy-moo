@@ -12,5 +12,6 @@ export function initialOf(name: string): string {
       ? [...new Intl.Segmenter(undefined, { granularity: 'grapheme' }).segment(text)].map((s) => s.segment)
       : Array.from(text)
   const first = LEADING_VOWEL.test(parts[0]) && parts[1] ? parts[0] + parts[1] : parts[0]
-  return first.toLocaleUpperCase()
+  // "ฟ้า" gives "ฟ", as a vowel sign or tone mark alone over the letter reads as a slip.
+  return first.replace(/[\u0E31\u0E34-\u0E3A\u0E47-\u0E4E]/g, '').toLocaleUpperCase()
 }

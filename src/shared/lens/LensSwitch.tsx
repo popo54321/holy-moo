@@ -1,33 +1,30 @@
 // The "What to see" button in the header, its panel, the first-launch question and the
 // small note a page shows when several arts answer on their own (ROADMAP J16).
 import { useEffect, useRef } from 'react'
-import { createStore } from '../../core/store/createStore.ts'
 import { useStore } from '../../core/store/hooks.ts'
 import { pick, useLang, type Lang } from '../../i18n/lang.ts'
-import { cultureName, lensLabel, shortLensLabel } from './lensLabel.ts'
+import { cultureName, lensLabel, mainLensLabel } from './lensLabel.ts'
 import { groupInfo } from '../../systems/groups.ts'
 import { groupThemeStyle } from '../../systems/themes.ts'
 import { EVERYTHING, lensCultures, setCombine, setLens, useLens, THAI_CHINESE } from './lens.ts'
 import { LensPanel } from './LensPanel.tsx'
+import { lensPanel, setLensPanel } from './lensOpen.ts'
+import { useMain } from '../main/main.ts'
 import { LENS_WORDS } from './words.ts'
 import './lens.css'
 import { Native } from '../Native.tsx'
 
-// Whether the panel is open. The first-launch question opens the header's panel too: the page under it
-// starts afresh at the first tick, so a panel of its own would close there.
-let isOpen = false
-const panel = createStore(() => isOpen)
-const setOpen = (open: boolean) => {
-  isOpen = open
-  panel.notify()
-}
+const setOpen = setLensPanel
 
 /** The header button: "What to see" in small type over the current choice's name; it opens the panel of choices. */
 export default function LensSwitch() {
   const [lang] = useLang()
   const w = pick(LENS_WORDS, lang)
   const { lens } = useLens()
-  const open = useStore(panel, () => false)
+  const main = useMain()
+  // The main tradition stands first in the button.
+  const label = mainLensLabel(lens, main.culture, lang)
+  const open = useStore(lensPanel, () => false)
   const button = useRef<HTMLButtonElement>(null)
   const close = () => {
     setOpen(false)
@@ -36,13 +33,13 @@ export default function LensSwitch() {
   useEffect(() => () => setOpen(false), [])
   return (
     <div className="lens-switch">
-      <button ref={button} type="button" className="lens-pill" aria-expanded={open} aria-haspopup="dialog" aria-label={`${w.whatToSee}: ${lensLabel(lens, lang)}`} onClick={() => setOpen(!open)}>
+      <button ref={button} type="button" className="lens-pill" aria-expanded={open} aria-haspopup="dialog" aria-label={`${w.whatToSee}: ${label}`} onClick={() => setOpen(!open)}>
         <span className="lens-pill-label">
           <span aria-hidden="true">👁️ </span>
           {w.whatToSee}
           <span aria-hidden="true"> ▾</span>
         </span>
-        <span className="lens-pill-name">{shortLensLabel(lens, lang)}</span>
+        <span className="lens-pill-name">{label}</span>
       </button>
       {open && <LensPanel lang={lang} onClose={close} />}
     </div>

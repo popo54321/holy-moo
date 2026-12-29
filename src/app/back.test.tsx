@@ -41,8 +41,9 @@ describe('what the back button does', () => {
 describe('the places', () => {
   it('sends new sections to More, after the known ones', () => {
     expect(moreTabs(['home', 'today', 'spells', 'charms', 'settings', 'more', 'read'])).toEqual(['charms', 'settings', 'spells'])
-    expect(MORE_ORDER.every((id) => placeOf(id)?.id === 'more')).toBe(true)
-    expect(placeOf('home')).toBeNull()
+    expect(MORE_ORDER.every((id) => placeOf(id).id === 'more')).toBe(true)
+    // Home and Today are one page, under one button.
+    expect(placeOf('home').id).toBe('today')
   })
 })
 
@@ -52,7 +53,9 @@ describe('the avatar letter', () => {
     expect(initialOf('  Qiqi ')).toBe('Q')
     expect(initialOf('เอ')).toBe('เอ')
     expect(initialOf('สมชาย')).toBe('ส')
-    expect(initialOf('น้ำ')).toBe('น้ำ')
+    // A tone or vowel mark alone over the letter reads as a slip.
+    expect(initialOf('ฟ้า')).toBe('ฟ')
+    expect(initialOf('น้ำ')).toBe('นำ')
     expect(initialOf('')).toBe('')
   })
 })
@@ -142,7 +145,7 @@ describe('in the app', () => {
     // Going on from a panel: Back returns to the page without it.
     press('.avatar-button')
     await settle()
-    press('.moo-sheet .btn.secondary')
+    press('.moo-sheet .btn.secondary:nth-of-type(2)')
     await settle()
     expect(at()).toEqual(['#people', 0, 2])
     await goBack()

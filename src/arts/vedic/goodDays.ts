@@ -17,7 +17,7 @@ import { WAKING, addDays, fmtTime } from '../../core/time/index.ts'
 import { specialFor, specialRuns } from './specialDays.ts'
 import { SPECIAL_DAYS } from './specialDaysWords.ts'
 
-/** Days worked out in one go: a whole month at once would hold up a slow phone (usePairDays.ts). */
+/** Days worked out in one go: a whole month at once would hold up a slow phone. */
 const CHUNK = 4
 const cache = new Map<string, PanchangDay[]>()
 function panchangDay(d: { year: number; month: number; day: number }, place: Place): PanchangDay {

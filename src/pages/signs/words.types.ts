@@ -10,7 +10,6 @@ export interface SignsWords {
   cowAlt: string
   /** The switch between the signs and the ways to undo bad luck. */
   signs: string
-  undoWays: string
   moles: string
   /** The search box: its label and the example in it. */
   search: string

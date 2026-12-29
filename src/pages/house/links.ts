@@ -1,17 +1,13 @@
-// Where the Lucky home page sends people: the Flying Stars house chart (on
-// Readings) and Good days, opened on a purpose.
-import { getLensState, lensArts, setLens, withArt } from '../../shared/lens/lens.ts'
-import { groupOfArt } from '../../systems/groups.ts'
-import { askReading } from '../readings/handoff.ts'
+// Where the Lucky home page sends people: its own list of homes, each with its house chart, and
+// Good days, opened on a purpose.
 import { askGoodDays } from '../gooddays/handoff.ts'
+import { askTab } from '../../shared/main/tabMemory.ts'
 import { todayIso } from '../../core/time/index.ts'
 
-/** Opens Readings with the house chart open. Readings shows only what is in "What to see", so feng shui joins it first. */
+/** Opens Lucky home on "My homes", where the house charts are. */
 export function openHouseChart(go: (tab: string) => void): void {
-  const { lens } = getLensState()
-  if (!lensArts(lens).includes('flyingstars')) setLens(withArt(lens, 'flyingstars'))
-  askReading({ culture: groupOfArt('flyingstars'), art: 'flyingstars' })
-  go('read')
+  askTab('house', 'homes')
+  go('house')
 }
 
 /** Opens Good days on a purpose (an id from calendar/purposes.ts), searching the next 30 days. */

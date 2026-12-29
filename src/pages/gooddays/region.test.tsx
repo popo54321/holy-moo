@@ -16,6 +16,9 @@ import TodayArt from '../today/TodayArt.tsx'
 import { askGoodDays } from './handoff.ts'
 import GoodDaysView from './GoodDaysView.tsx'
 
+// The days are read at once here, so a choice can be checked the moment it is made.
+vi.mock('../../shared/useInSteps.ts', () => import('../../shared/atOnce.ts'))
+
 beforeAll(() => {
   vi.useFakeTimers({ toFake: ['Date'], now: new Date('2027-01-01T03:00:00Z') })
 })
@@ -35,6 +38,15 @@ const goodDays = (purpose: string, lens?: string) => {
 }
 const fold = () => [...box.querySelectorAll<HTMLDetailsElement>('details.fold')].find((d) => /Isan/.test(d.querySelector('summary')!.textContent!))
 const tap = (text: string) => act(() => [...box.querySelectorAll('button')].find((b) => b.textContent === text)!.click())
+/** Opens "Every day", and all 60 of them: the list starts short. */
+const everyDay = () => {
+  const every = box.querySelector<HTMLDetailsElement>('.gd-every')!
+  act(() => {
+    every.open = true
+    every.dispatchEvent(new Event('toggle'))
+  })
+  tap('Show all 60')
+}
 
 describe('the fold on Good days', () => {
   it('asks, and counts Isan at once when it is chosen', () => {
@@ -46,14 +58,7 @@ describe('the fold on Good days', () => {
     })
     expect([...fold()!.querySelectorAll('.settings-langs button')].map((b) => b.textContent)).toEqual(['Don’t count', 'Northern', 'Isan'])
     const best = () => box.querySelector('.gd-best')!.textContent!
-    const every = () => {
-      const f = box.querySelector<HTMLDetailsElement>('.gd-every')!
-      act(() => {
-        f.open = true
-        f.dispatchEvent(new Event('toggle'))
-      })
-    }
-    every()
+    everyDay()
     expect(box.querySelector('.good-list')!.textContent).not.toContain('Isan')
     tap('Isan')
     expect(getThaiRegion()).toBe('isan')
@@ -96,11 +101,7 @@ describe('the north (J57)', () => {
       fold()!.open = true
       fold()!.dispatchEvent(new Event('toggle'))
     })
-    const every = box.querySelector<HTMLDetailsElement>('.gd-every')!
-    act(() => {
-      every.open = true
-      every.dispatchEvent(new Event('toggle'))
-    })
+    everyDay()
     expect(box.querySelector('.good-list')!.textContent).not.toContain('Northern')
     tap('Northern')
     expect(getThaiRegion()).toBe('chiangmai')
@@ -113,11 +114,7 @@ describe('the north (J57)', () => {
   it('tells of a cremation day on Good days and not on Today, with no question about regions', () => {
     goodDays('cremation')
     expect(fold()).toBeUndefined()
-    const every = box.querySelector<HTMLDetailsElement>('.gd-every')!
-    act(() => {
-      every.open = true
-      every.dispatchEvent(new Event('toggle'))
-    })
+    everyDay()
     expect(box.querySelector('.good-list')!.textContent).toContain('northern calendars')
     clear()
     const day: ArtDay = { art: 'thai', score: 0, grade: 'Fair', reasons: ['Why'], warnings: [], notes: [{ kind: 'cremation', text: 'Told elsewhere' }] }

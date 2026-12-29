@@ -7,6 +7,7 @@ import { box, draw } from '../../testing/page.tsx'
 import { setLang } from '../../i18n/lang.ts'
 import { setLens } from '../../shared/lens/lens.ts'
 import { MOLES, MOLE_SOURCES, nearestMole } from '../../sections/signs/moles.ts'
+import { last } from '../../shared/main/tabMemory.ts'
 import SignsPage from './SignsPage.tsx'
 
 beforeAll(() => {
@@ -20,11 +21,19 @@ beforeEach(() => {
 afterEach(() => {
   setLang('en')
   setLens('all')
+  last.clear() // the page remembers its open tab for the visit
 })
 const tap = (label: string) => {
   const b = [...box.querySelectorAll('button')].find((x) => x.textContent!.trim() === label)
   expect(b, label).toBeTruthy()
   act(() => b!.click())
+}
+const type = (q: string) => {
+  const input = box.querySelector<HTMLInputElement>('input[type=search]')!
+  act(() => {
+    Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!.set!.call(input, q)
+    input.dispatchEvent(new Event('input', { bubbles: true }))
+  })
 }
 const readings = () => Object.fromEntries([...box.querySelectorAll('[data-tradition]')].map((x) => [x.getAttribute('data-tradition'), x.textContent!]))
 
@@ -55,8 +64,14 @@ describe('mole data', () => {
 })
 
 describe('the Moles shelf', () => {
-  it('opens from the list of signs', () => {
-    tap('Do you have a mole?Show where it is on a drawing, and see what Thai and Chinese belief say about it.')
+  it.each(['mole', 'ไฝ'])('opens from a search for “%s” among the signs, and from no other search', (q) => {
+    const toMoles = () => box.querySelector<HTMLButtonElement>('.sign-to-moles')
+    type('owl')
+    expect(toMoles()).toBeNull()
+    type(q)
+    expect(toMoles()!.textContent).toBe('Do you have a mole?Show where it is on a drawing, and see what Thai and Chinese belief say about it.')
+    act(() => toMoles()!.click())
+    expect(box.querySelector('[role=tab][aria-selected=true]')!.textContent).toBe('Moles')
     expect(box.textContent).toContain('Tap the spot nearest your mole')
   })
   it('answers from a button, Thai and Chinese apart, with the doctor line', () => {

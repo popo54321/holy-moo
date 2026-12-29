@@ -130,6 +130,8 @@ describe('the way there', () => {
     setLens(lens)
     for (const page of ['read', 'year']) {
       draw(page === 'read' ? <ReadPage onEdit={() => {}} /> : <YearAheadPage />)
+      // On Readings the small arts have a tab, with the life periods and the lucky colours.
+      if (page === 'read') act(() => [...box.querySelectorAll<HTMLButtonElement>('[role=tab]')].find((b) => b.textContent === 'Life & luck')!.click())
       expect(box.querySelector('a[href="#short"]')?.textContent).toBe('See all short readings')
       clear()
     }

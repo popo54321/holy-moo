@@ -69,21 +69,30 @@ describe('Year ahead, answer first', () => {
     expect(months()[0].querySelector('summary')!.textContent).toContain('January 2027')
   })
 
-  it('lets each art speak for itself when the arts are not combined', () => {
+  it('gives the main art’s year when the arts are not combined, and lets each art speak for itself under it', () => {
     show('en', { lens: 'culture:western', combine: false, chosen: true })
-    expect(box.querySelector('.lens-own')).not.toBeNull()
-    const year = box.querySelector('.ya-year')!
+    const top = box.querySelector('.ya-year')!
+    expect(top.querySelector('h3')!.textContent).toBe('Western: the next 12 months')
+    expect(top.querySelectorAll('.ya-graph')).toHaveLength(1)
+    const others = top.nextElementSibling!.querySelector<HTMLDetailsElement>('details.mp-others-fold')!
+    expect(others.open).toBe(false)
+    expect(others.querySelector('summary')!.textContent).toContain('What its other arts say')
+    expect(others.querySelector('.lens-own')).not.toBeNull()
+    const year = others.querySelector('.ya-year')!
     expect(year.textContent).toContain('What each art says about the year')
-    // Western alone rates the months, so there is one graph; both arts keep their line under it.
-    expect(year.querySelectorAll('.ya-graph')).toHaveLength(1)
+    // Western alone rates the months and its graph stands above, so there is no second one; both arts keep their line.
+    expect(year.querySelector('.ya-graph')).toBeNull()
     expect(year.querySelector('.ya-graph-arts')).toBeNull()
     expect(year.querySelectorAll('.ya-art-year li')).toHaveLength(2)
     expect(year.textContent).toContain('Says what each month is about')
-    // No mark on a month: one coloured dot per art instead, named for screen readers.
-    const head = months()[0].querySelector('summary')!
-    expect(head.querySelector('.ya-tone')).toBeNull()
-    expect(head.querySelectorAll('.ya-dot')).toHaveLength(2)
-    expect(head.querySelector('.said-only')!.textContent).toContain('Western')
+    // A month's line carries the main art's mark and words, and opens to its own and then the other's, each by name.
+    for (const m of months()) {
+      const own = m.querySelector('.ya-arts li')!
+      expect(m.querySelector('summary .ya-tone')!.textContent).toBe(own.querySelector('.ya-tone')!.textContent)
+      expect(own.querySelector('.ya-art-name')!.textContent).toBe('Western')
+      expect(own.textContent).toContain(m.querySelector('.ya-month-line')!.textContent)
+      expect([...m.querySelectorAll('.mp-others-fold li b')].map((b) => b.textContent)).toContain('Numerology')
+    }
   })
 
   it('draws the marks the months themselves carry, and opens a month at a tap', () => {
@@ -99,17 +108,26 @@ describe('Year ahead, answer first', () => {
 
   it('shows one art at a time when several rate the months, the reader’s own first', () => {
     act(() => setTradition('thaiIndian'))
-    show('en', { lens: 'mix:thai+western', combine: false, chosen: true })
-    const chips = () => [...box.querySelectorAll('.ya-graph-arts button')]
+    show('en', { lens: 'mix:thai+western+chinese', combine: false, chosen: true })
+    const cols = (el: Element) => [...el.querySelectorAll('.ya-col')].map((c) => c.getAttribute('aria-label')).join()
+    const [top, under] = box.querySelectorAll('.ya-year')
+    expect(top.querySelector('h3')!.textContent).toBe('Thai: the next 12 months')
+    // The others' graphs are one tap down, one art at a time, and never the main one's again.
+    const chips = () => [...under.querySelectorAll('.ya-graph-arts button')]
     expect(chips().length).toBeGreaterThan(1)
-    expect(chips().find((c) => c.getAttribute('aria-pressed') === 'true')!.textContent).toBe('Thai')
+    expect(chips().map((c) => c.textContent)).not.toContain('Thai')
+    expect(chips().map((c) => c.textContent)).toContain('Western')
+    expect(chips().filter((c) => c.getAttribute('aria-pressed') === 'true')).toHaveLength(1)
     // The list under the graph names every art's months, whichever art the graph shows.
-    const list = box.querySelector('.ya-art-year')!.textContent
+    const list = under.querySelector('.ya-art-year')!.textContent
     expect(list).toMatch(/Western.*(Good|Needs care):.*Thai.*(Good|Needs care):|Thai.*(Good|Needs care):.*Western.*(Good|Needs care):/)
-    const before = [...box.querySelectorAll('.ya-col')].map((c) => c.getAttribute('aria-label')).join()
-    act(() => button('Western').click())
-    expect([...box.querySelectorAll('.ya-col')].map((c) => c.getAttribute('aria-label')).join()).not.toBe(before)
-    expect(box.querySelector('.ya-art-year')!.textContent).toBe(list)
+    const main = cols(top)
+    const before = cols(under)
+    expect(before).not.toBe(main)
+    act(() => (chips().find((c) => c.getAttribute('aria-pressed') === 'false') as HTMLButtonElement).click())
+    expect(cols(under)).not.toBe(before)
+    expect(cols(top)).toBe(main)
+    expect(under.querySelector('.ya-art-year')!.textContent).toBe(list)
     act(() => setTradition(null))
   })
 

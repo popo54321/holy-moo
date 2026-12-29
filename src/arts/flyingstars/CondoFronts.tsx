@@ -10,20 +10,23 @@ import { PLACE_WORDS } from './placeWords.ts'
 import { ROOM_WORDS } from './roomWords.ts'
 import { chartSummary } from './reading.ts'
 import { AskAi } from '../../shared/askai/AskAi.tsx'
+import { SHELF_NEW_WORDS } from '../../shared/shelf/words.ts'
+import { withoutBalcony } from '../../shared/shelf/noBalcony.ts'
 
 export function CondoFronts({ home, kua, today }: { home: Home; kua: KuaProfile; today: Date }) {
   const [lang] = useLang()
   const w = pick(ROOM_WORDS, lang)
-  const t = twoFronts(home, kua, today)
+  const shut = withoutBalcony(home)
+  const t = shut && home.entrance === undefined ? null : twoFronts(shut ? { ...home, facing: home.door! } : home, kua, today)
   if (!t)
     return (
       <p className="small">
-        {home.shut ? PLACE_WORDS[lang].doorMissing : `${w.condoFront} ${w.addEntrance}`}
+        {shut ? `${SHELF_NEW_WORDS[lang].sides.noBalcony} ${w.addEntrance}` : home.shut ? PLACE_WORDS[lang].doorMissing : `${w.condoFront} ${w.addEntrance}`}
       </p>
     )
   const agree = w.agree(t)
   const other = home.entrance === undefined ? null : natalChart(home.period, norm(home.entrance))
-  const rows = ([[w.byBalcony, t.balcony], [w.byBuilding, t.building], [w.byDoor, t.door]] as const).flatMap(([side, a]) => (a ? [{ side, a }] : []))
+  const rows = ([[w.byBalcony, t.balcony], [w.byBuilding, t.building], [w.byDoor, t.door]] as const).flatMap(([side, a]) => (a && !(shut && a === t.balcony) ? [{ side, a }] : []))
   return (
     <section className="fs-fronts" aria-label={w.frontsTitle} data-ask>
       <h4>{w.frontsTitle}</h4>

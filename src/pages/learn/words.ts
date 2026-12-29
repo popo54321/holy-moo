@@ -4,7 +4,6 @@ import { TH } from './words.th.ts'
 
 const EN: LearnPageWords = {
   sections: 'Sections',
-  onThisPage: 'On this page',
   wordsToKnow: 'Words to know',
   furtherReading: 'Further reading',
   aboutTheArts: 'About the arts',

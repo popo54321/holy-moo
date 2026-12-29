@@ -25,7 +25,11 @@ afterEach(() => {
   setLens('all')
 })
 function show(ids?: string[]) {
-  draw(<ShortPage go={() => {}} list={ids ? SMALL_ARTS.filter((a) => ids.includes(a.id)) : SMALL_ARTS} />)
+  draw(
+    <main>
+      <ShortPage go={() => {}} list={ids ? SMALL_ARTS.filter((a) => ids.includes(a.id)) : SMALL_ARTS} />
+    </main>,
+  )
 }
 const titles = () => [...box.querySelectorAll('.short-part > details .fold-title')].map((t) => t.textContent)
 async function card(id: string): Promise<HTMLElement> {
@@ -133,7 +137,12 @@ describe('the nine-day count of Bénin', () => {
   it('names today and the next nine days, with no birth details', async () => {
     const c = await card('benin-days')
     expect(c.textContent).toMatch(/^A good dayToday is day 5 of nine, called Vo\.What the day suitsPutting something rightThis line is the app’s own/)
-    expect(c.querySelector('.ask-ai')).not.toBeNull()
+    // "Copy to ask an AI" is one button at the foot of the page: it offers this day, and nobody's birth.
+    act(() => document.querySelector<HTMLButtonElement>('.ask-ai-btn')!.click())
+    const sheet = document.querySelector('.sheet')!
+    expect(sheet.querySelector('.ask-ai-text')!.textContent).toMatch(/Today is day 5 of nine, called Vo\.[^]*Putting something right/)
+    expect(sheet.querySelector('.ask-ai-who')).toBeNull()
+    act(() => sheet.querySelector<HTMLButtonElement>('.sheet-done')!.click())
     on('2027-01-07')
     expect((await card('benin-days')).textContent).toContain('called Mêdjo')
   })

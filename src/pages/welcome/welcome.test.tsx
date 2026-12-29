@@ -12,6 +12,7 @@ import { _resetPeopleCache, activePerson, addPerson, exportPeople, getPeople, re
 import { PRIVACY_NOTE } from '../../people/privacyNote.ts'
 import { EMPTY_VOW, addVow, vowsOf } from '../../people/vows.ts'
 import { _resetLensCache, getLensState } from '../../shared/lens/lens.ts'
+import { _resetMainCache } from '../../shared/main/main.ts'
 
 const native = vi.hoisted(() => ({ on: false, back: null as null | (() => void), exit: vi.fn() }))
 vi.mock('../../install/native.ts', async (load) => ({ ...(await load<typeof import('../../install/native.ts')>()), isNative: () => native.on }))
@@ -19,7 +20,7 @@ vi.mock('@capacitor/app', () => ({ App: { addListener: async (_: string, fn: () 
 
 let root: Root | null = null
 let box: HTMLDivElement
-const forget = () => (_resetPeopleCache(), _resetLensCache())
+const forget = () => (_resetPeopleCache(), _resetLensCache(), _resetMainCache())
 beforeEach(() => {
   vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true)
   vi.stubGlobal('scrollTo', () => {})
@@ -63,10 +64,14 @@ const typeDate = (d: string, m: string, y: string) => {
 }
 const send = () => act(() => box.querySelector<HTMLButtonElement>('button[type=submit]')!.click())
 const row = (text: string) => [...box.querySelectorAll<HTMLButtonElement>('.lens-row')].find((b) => b.querySelector('b')!.textContent === text)!
-/** The birth date's button, then the question about traditions, answered with "Everything". */
-const sendBoth = (tradition = 'Everything') => {
+/** The birth date's button, then the main tradition, and "Everything" beside it unless one is enough. */
+const sendBoth = (main = 'Western', alone = false) => {
   send()
-  act(() => row(tradition).click())
+  act(() => row(main).click())
+  if (!alone) {
+    act(() => button('I want several').click())
+    act(() => row('Everything').click())
+  }
   send()
 }
 const button = (text: string) => [...box.querySelectorAll('button')].find((b) => b.textContent!.includes(text))!
@@ -136,8 +141,8 @@ describe('with nobody saved', () => {
     await open()
     await until(welcome)
     typeDate('14', '02', '1997')
-    sendBoth('Thai') // with Everything, React's test queue leaves the loading cow up when the arts came in an earlier test; a browser doesn't
-    await until(() => box.querySelector('.moo-home'))
+    sendBoth('Thai', true) // with Everything, React's test queue leaves the loading cow up when the arts came in an earlier test; a browser doesn't
+    await until(() => box.querySelector('.day-mine'))
   })
   it('keeps everything given, and a tap on Male is an answer', async () => {
     await open()
@@ -194,50 +199,56 @@ describe('with nobody saved', () => {
   })
 })
 
-describe('which traditions to see (Po, 25 December 2026)', () => {
+describe('which tradition answers first (Po, 29 December 2026)', () => {
   const ask = async (lang: string, year: string) => {
     await open('read', lang)
     await until(welcome)
     typeDate('14', '02', year)
     send()
   }
-  it('is asked after the birth date, and nobody gets in without an answer', async () => {
+  const main = () => JSON.parse(localStorage.getItem(KEYS.main) ?? 'null') as { c?: string } | null
+  const pressed = () => [...box.querySelectorAll('.lens-row')].filter((r) => r.getAttribute('aria-pressed') === 'true').map((r) => r.querySelector('b')!.textContent)
+  it('is asked after the birth date, one pick, and nobody gets in without it', async () => {
     await ask('en', '1997')
-    expect(box.querySelector('h1')!.textContent).toBe('Which traditions do you want to see?')
+    expect(box.querySelector('h1')!.textContent!.trim()).toBe('Which tradition should answer first?')
     expect(document.activeElement).toBe(box.querySelector('h1'))
-    expect([...box.querySelectorAll('.lens-row')]).toHaveLength(10)
-    expect(box.querySelectorAll('.lens-row.on')).toHaveLength(0)
+    expect(box.querySelectorAll('.lens-row')).toHaveLength(9)
+    expect(pressed()).toEqual([])
     send()
-    expect(box.querySelector('[role=alert]')!.textContent).toContain('Tick at least one')
+    expect(box.querySelector('[role=alert]')!.textContent).toContain('Pick one first')
     expect(welcome()).not.toBeNull()
     expect(getLensState().chosen).toBe(false)
     act(() => row('Chinese').click())
     act(() => row('Japanese').click())
+    // One takes the other's place.
+    expect(pressed()).toEqual(['Japanese'])
     expect(box.querySelector('[role=alert]')!.textContent).toBe('')
     send()
     expect(welcome()).toBeNull()
     // Japanese comes with its later art, as a tap in "What to see" gives it.
-    expect(getLensState()).toMatchObject({ lens: 'mix:chinese+japanese+art.sukuyo', combine: false, chosen: true })
+    expect(getLensState()).toMatchObject({ lens: 'mix:japanese+art.sukuyo', combine: false, chosen: true })
+    expect(main()).toMatchObject({ c: 'japanese' })
   })
-  it('has Thai first and ticked for a Thai reader, who can take it off', async () => {
+  it('several can be ticked from the start, one link further on, and the main one still answers first', async () => {
+    await ask('en', '1997')
+    act(() => row('Chinese').click())
+    act(() => button('I want several').click())
+    // The main one isn't offered twice.
+    expect([...box.querySelectorAll('.lens-row b')].filter((b) => b.textContent === 'Chinese')).toHaveLength(1)
+    const extra = (name: string) => [...box.querySelectorAll<HTMLButtonElement>('.lens-row')].filter((b) => b.querySelector('b')!.textContent === name).at(-1)!
+    act(() => extra('Thai').click())
+    send()
+    expect(getLensState()).toMatchObject({ lens: 'mix:chinese+thai', chosen: true })
+    expect(main()).toMatchObject({ c: 'chinese' })
+  })
+  it('has Thai first and picked for a Thai reader, who can pick another', async () => {
     await ask('th', '2540')
-    const rows = () => [...box.querySelectorAll<HTMLButtonElement>('.lens-row')]
-    expect(rows().map((r) => r.getAttribute('aria-pressed'))).toEqual(['false', 'true', ...Array(8).fill('false')])
-    expect(rows()[1].textContent).toContain('ไทย')
-    act(() => rows()[1].click())
+    expect(pressed()).toEqual(['ไทย'])
+    expect(box.querySelector('.lens-row')!.textContent).toContain('ไทย')
     act(() => row('เกาหลี').click())
+    expect(pressed()).toEqual(['เกาหลี'])
     send()
     expect(getLensState()).toMatchObject({ lens: 'culture:korean', chosen: true })
-  })
-  it('“Everything” and single traditions take each other’s place', async () => {
-    await ask('en', '1997')
-    act(() => row('Thai').click())
-    act(() => row('Everything').click())
-    expect(row('Thai').getAttribute('aria-pressed')).toBe('false')
-    act(() => row('Thai').click())
-    expect(row('Everything').getAttribute('aria-pressed')).toBe('false')
-    send()
-    expect(getLensState().lens).toBe('culture:thai')
   })
   it('goes back to the birth date with everything still there, by its own button and by Android’s', async () => {
     native.on = true
@@ -330,7 +341,7 @@ describe('who meets it', () => {
     expect(location.hash).toBe('#home')
     typeDate('14', '02', '1997')
     sendBoth()
-    await until(() => box.querySelector('.moo-home'))
+    await until(() => box.querySelector('.day-mine'))
   })
   it('an empty person beside a real one never locks the app; both empty does', async () => {
     save(ANN)

@@ -11,8 +11,11 @@ import { peekPlaceAsk } from '../pray/handoff.ts'
 import YearAheadPage from '../yearahead/YearAheadPage.tsx'
 import { setLang } from '../../i18n/lang.ts'
 import { setLens } from '../../shared/lens/lens.ts'
+import { last } from '../../shared/main/tabMemory.ts'
 import BirthdayPage from './BirthdayPage.tsx'
 import ChongPage from './ChongPage.tsx'
+import { CUSTOM_WORDS } from './customWords.ts'
+import { BIRTH_WORDS } from './words.ts'
 
 vi.mock('../../shared/useInSteps.ts', () => import('../../shared/atOnce.ts'))
 
@@ -25,6 +28,8 @@ beforeAll(() => {
 beforeEach(() => {
   vi.useFakeTimers({ toFake: ['Date'], now: new Date('2026-12-22T05:00:00Z') })
   go.mockClear()
+  // Each test is a first visit: the page opens on its first tab.
+  last.clear()
   setLang('en')
 })
 afterEach(() => {
@@ -38,6 +43,11 @@ const tap = (label: string | RegExp) => {
 }
 const chong = () => draw(<ChongPage go={go} tabs={[]} />)
 const birthday = () => draw(<BirthdayPage go={go} tabs={[]} />)
+/** Your birthday on the tab with the chedi of the birth year. */
+const year = () => {
+  birthday()
+  tap('Your year')
+}
 
 describe('with nobody’s birth details', () => {
   it('asks for the animal and the day, and answers from a tap', () => {
@@ -49,8 +59,15 @@ describe('with nobody’s birth details', () => {
     expect(box.textContent).toContain('Which day of the week were you born on?')
     tap('Friday')
     expect(box.textContent).toContain('Pang Ramphueng')
+    // The chedi goes with the year, which has a tab of its own.
+    tap('Your year')
     tap('Rat')
     expect(box.textContent).toContain('Wat Phra That Si Chom Thong')
+  })
+  it('gets to the clash year in one tap from Year ahead', () => {
+    draw(<YearAheadPage go={go} />)
+    tap('Check the clash year')
+    expect(go).toHaveBeenCalledWith('chong')
   })
 })
 
@@ -120,10 +137,13 @@ describe('the clash year', () => {
     expect(peekPlaceAsk()).toBeNull()
   })
   it('is one tap from Year ahead', () => {
+    // A link beside the other ways to look further ahead.
     born('1994-04-15')
     draw(<YearAheadPage go={go} />)
-    tap('Check the clash year')
-    expect(go).toHaveBeenCalledWith('chong')
+    const link = [...box.querySelectorAll('a')].find((a) => a.textContent!.trim() === 'Check the clash year')!
+    expect(link.getAttribute('href')).toBe('#chong')
+    expect(link.closest('details')).toBeNull()
+    expect(link.closest('section')!.textContent).toContain(BIRTH_WORDS.en.fromYearAhead.text)
   }, 30_000)
 })
 
@@ -131,7 +151,9 @@ describe('the birthday', () => {
   it('gives the image, prayer, rounds, colour and chedi', () => {
     born('1994-04-15', '09:31')
     birthday()
-    for (const x of ['Born on Friday', 'Pang Ramphueng', 'Say the prayer 21 times', 'light blue', 'วา โธ โน อะ มะ มะ วา', 'wa · tho · no', 'Year of the Dog', 'Wat Ket Karam']) expect(box.textContent).toContain(x)
+    for (const x of ['Born on Friday', 'Pang Ramphueng', 'Say the prayer 21 times', 'light blue', 'วา โธ โน อะ มะ มะ วา', 'wa · tho · no', 'Year of the Dog']) expect(box.textContent).toContain(x)
+    tap('Your year')
+    for (const x of ['Your birth-year chedi: Year of the Dog', 'Wat Ket Karam']) expect(box.textContent).toContain(x)
   })
   it('counts a birth before 06:00 as the day before, and says when the day starts', () => {
     born('1994-04-15', '03:00')
@@ -152,32 +174,39 @@ describe('the birthday', () => {
   })
   it('names the same animal as the Thai chart, and the other chedi where another count gives one', () => {
     born('1994-03-20')
-    birthday()
+    year()
     expect(box.textContent).toContain('Your birth-year chedi: Year of the Rooster')
     expect(box.textContent).toContain('By Chinese New Year you are the Dog, whose chedi is Wat Ket Karam')
     expect(box.textContent).toContain('Your birth certificate may say Dog')
     expect(box.textContent).not.toContain('In the north')
     // 11 April 1994 is the first day of the fifth month: the Dog on the chart, still the Rooster at Songkran (J69).
     born('1994-04-11')
-    birthday()
+    year()
     expect(box.textContent).toContain('Your birth-year chedi: Year of the Dog')
     expect(box.textContent).toContain('By that count you are the Rooster')
     expect(box.textContent).not.toContain('Your birth certificate may say')
     // Born before 06:00 on that day: the day before counts, as on the chart.
     born('1994-04-11', '05:00')
-    birthday()
+    year()
     expect(box.textContent).toContain('Your birth-year chedi: Year of the Rooster')
     // Away from the turn of the year there is nothing to explain.
     born('1994-08-01')
-    birthday()
+    year()
     expect(box.textContent).not.toContain('near the turn of the year')
   })
   it('reads in Thai, without the English sounds', () => {
     born('1994-04-15')
     setLang('th')
     birthday()
-    for (const x of ['คนเกิดวันศุกร์', 'ปางรำพึง', 'สวด 21 จบ', 'พระธาตุประจำปีจอ']) expect(box.textContent).toContain(x)
-    expect(box.textContent!.replace('Nid', '').replaceAll('ถาม AI', '')).not.toMatch(/[A-Za-z]{2,}/)
+    const noEnglish = () => expect(box.textContent!.replace('Nid', '').replaceAll('ถาม AI', '')).not.toMatch(/[A-Za-z]{2,}/)
+    for (const x of ['คนเกิดวันศุกร์', 'ปางรำพึง', 'สวด 21 จบ']) expect(box.textContent).toContain(x)
+    noEnglish()
+    tap('ปีเกิด')
+    expect(box.textContent).toContain('พระธาตุประจำปีจอ')
+    noEnglish()
+    tap('ที่อื่นในโลก')
+    expect(box.textContent).toContain(CUSTOM_WORDS.th.birthdayTitle)
+    noEnglish()
   })
 })
 

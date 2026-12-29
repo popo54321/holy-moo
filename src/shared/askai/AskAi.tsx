@@ -3,17 +3,8 @@
 // mark the part with `data-ask`: the button takes the text of the nearest marked element around it, just
 // as it is on the screen, so the two never differ. An element around it with `data-ask-in="Thai astrology"`
 // says what the part belongs to. The Export tab still makes the full file.
-import { useId, useRef, useState } from 'react'
-import { createPortal } from 'react-dom'
-import { useWords } from '../../core/text/index.ts'
-import { useLang } from '../../i18n/lang.ts'
-import { todayIso } from '../../core/time/index.ts'
-import { usePeople, activePerson, type Person } from '../../people/people.ts'
-import { Sheet } from '../sheet/Sheet.tsx'
-import { askText, birthLine } from './askText.ts'
-import { SendText } from './SendText.tsx'
-import { sectionText } from './sectionText.ts'
-import { ASK_AI_WORDS } from './words.ts'
+import { type Person } from '../../people/people.ts'
+import { AskNew } from '../shelf/AskNew.tsx'
 import './askai.css'
 
 interface Props {
@@ -25,60 +16,6 @@ interface Props {
   whole?: 'page' | 'all'
 }
 
-function Panel({ title, body, within, people }: { title: string; body: string; within: readonly string[]; people: readonly string[] }) {
-  const w = useWords(ASK_AI_WORDS)
-  const [lang] = useLang()
-  const id = useId()
-  const [withPeople, setWithPeople] = useState(true)
-  const [question, setQuestion] = useState('')
-  const text = askText({ title, body, within, people: withPeople ? people : [], question, lang, today: todayIso() })
-  return (
-    <div className="ask-ai-panel">
-      <p className="small">{w.intro(title)}</p>
-      <label htmlFor={id}>{w.question}</label>
-      <textarea id={id} rows={2} value={question} placeholder={w.usualQuestion} onChange={(e) => setQuestion(e.target.value)} />
-      {people.length > 0 && (
-        <label className="ask-ai-who">
-          <input type="checkbox" checked={withPeople} onChange={() => setWithPeople(!withPeople)} /> {w.addPeople(people.length > 1)}
-        </label>
-      )}
-      <p className="small muted">{w.addPeopleNote}</p>
-      <SendText text={text} />
-      <details>
-        <summary>{w.see}</summary>
-        <pre className="ask-ai-text" tabIndex={0}>{text}</pre>
-      </details>
-    </div>
-  )
-}
+/** The part goes into the one button at the foot of the page (src/shared/shelf/). */
+export const AskAi = (p: Props) => <AskNew {...p} />
 
-export function AskAi({ title, people, whole }: Props) {
-  const w = useWords(ASK_AI_WORDS)
-  const [lang] = useLang()
-  const all = usePeople()
-  const at = useRef<HTMLDivElement>(null)
-  const [body, setBody] = useState<{ text: string; within: string[] } | null>(null)
-  const lines = (people ?? [activePerson(all)]).map((p) => birthLine(p, all.people.indexOf(p), lang)).filter((x): x is string => x !== null)
-  const open = () => {
-    const part = at.current?.closest('[data-ask]')
-    if (!part) return
-    const within: string[] = []
-    for (let el = part.closest('[data-ask-in]'); el; el = el.parentElement?.closest('[data-ask-in]') ?? null) within.unshift(el.getAttribute('data-ask-in')!)
-    setBody({ text: sectionText(part), within })
-  }
-  return (
-    <div className={`ask-ai${whole ? ' ask-whole' : ''}`} ref={at}>
-      <button type="button" className="ask-ai-btn" aria-label={whole ? `${w.buttonWhole[whole]}: ${title}` : w.about(title)} onClick={open}>
-        <span aria-hidden="true">💬</span> {whole ? w.buttonWhole[whole] : w.button}
-      </button>
-      {/* Drawn at the end of the page, so no card or column can cover it. */}
-      {body !== null &&
-        createPortal(
-          <Sheet open onClose={() => setBody(null)} title={w.title} done={w.close}>
-            <Panel title={title} body={body.text} within={body.within} people={lines} />
-          </Sheet>,
-          document.body,
-        )}
-    </div>
-  )
-}

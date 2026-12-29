@@ -29,6 +29,7 @@ export const IN_FILE: Record<keyof typeof KEYS, 'person' | 'choice' | (string & 
   chantSize: 'choice',
   readingMode: 'choice',
   homeArt: 'choice',
+  main: 'choice',
   vedicStyle: 'choice',
   westernHouses: 'choice',
 
@@ -51,6 +52,7 @@ export const IN_FILE: Record<keyof typeof KEYS, 'person' | 'choice' | (string & 
   calendarArt: 'the page last open',
   calendarView: 'the page last open',
   goodDaysArt: 'the page last open',
+  goodDaysSearch: 'the filters of a page',
   today: 'the filters of a page',
   yearAhead: 'the filters of a page',
   match: 'the filters of a page',

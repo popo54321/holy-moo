@@ -50,8 +50,6 @@ const EN: MatchPageWords = {
   compatibilityNeedsTwoPeople: 'Compatibility needs two people. Add the second person’s birth details first.',
   firstPerson: 'First person:',
   changeAtTheTop: '(change at the top of the page)',
-  secondPerson: 'Second person',
-  matchFor: 'Match for',
   oneOfThesePeople: 'One of these people has no birth details yet, or they are incomplete.',
   copyTheComparison: 'Copy the comparison',
   howTheScoresWork: 'How the scores work',

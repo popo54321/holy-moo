@@ -249,7 +249,7 @@ export function BraceletMaker({ choices, onChoices, onOpen }: { choices: MakerCh
           <Lines items={Object.entries({ ...PRECIOUS, ...SOFT }).filter(([, x]) => x.length).map(([id, x]) => w.standIn(w.list(x.map(stoneName)), stoneName(id)))} />
         </Part>
       </Fold>
-      <Sources sources={dedupe(sources)} />
+      <Sources closed sources={dedupe(sources)} />
     </>
   )
 }

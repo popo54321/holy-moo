@@ -92,7 +92,7 @@ export function DiaryDoor({ onOpen }: { onOpen: () => void }) {
   return <button type="button" className="btn secondary" onClick={onOpen}>📔 {w.title}{draft && ` (${w.unsaved})`}</button>
 }
 
-type DiaryProps = { start?: { dreams: string[] }; back?: string; onBack: () => void; onDream: (id: string) => void }
+type DiaryProps = { start?: { dreams: string[] }; back?: string; /** Left out in a tab of its own. */ onBack?: () => void; onDream: (id: string) => void }
 
 /** `start` opens the form at once: from a dream's page, with that dream linked. */
 export function Diary(p: DiaryProps) {

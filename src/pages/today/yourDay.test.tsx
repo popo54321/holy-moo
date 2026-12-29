@@ -27,7 +27,7 @@ import type { Saved } from './dayParts.ts'
 import { holyToday } from './holyToday.ts'
 import { nextGoodDaySteps } from './nextGoodDay.ts'
 import { nextGoodHoursSteps } from './nextGoodHours.ts'
-import YourDay from './YourDay.tsx'
+import MyDay from '../../shared/day/MyDay.tsx'
 import { YOUR_DAY_WORDS } from './yourDayWords.ts'
 
 const FORM = { ...DEFAULT_FORM, name: 'Ann', date: '1994-04-15', time: '09:31', gender: 'female' as const }
@@ -48,7 +48,7 @@ async function show(lens: Lens, combine = false, lang = 'en', today = '2026-12-2
   vi.setSystemTime(new Date(`${today}T${clock}:00Z`))
   choose(lens, lang, combine)
   savePeople(FORM)
-  draw(<YourDay />)
+  draw(<MyDay go={() => {}} onView={() => {}} />)
   const first = box.textContent!
   const wait = async (done: () => boolean) => {
     for (let i = 0; i < 600 && !done(); i++) await act(() => new Promise((r) => setTimeout(r, 5)))
@@ -185,20 +185,17 @@ describe('the card', () => {
     await show('art:thai', false, 'th', had, '16:59')
     expect(box.textContent).toMatch(/ช่วงดีของวันนี้ผ่านไปแล้วช่วงดีถัดไปคือ.+ \d\d:\d\d–\d\d:\d\d น\./)
   })
-  it('opens every lucky colour in the card, with the table to share, and closes it again', async () => {
+  it('keeps every lucky colour in a fold of the card, with the table to share', async () => {
     await show('art:thai')
-    const button = () => box.querySelector<HTMLButtonElement>('.yd-colours-btn')!
-    expect(button().getAttribute('aria-expanded')).toBe('false')
-    expect(box.querySelector('.luck-day')).toBeNull()
-    act(() => button().click())
-    expect(button().getAttribute('aria-expanded')).toBe('true')
-    expect(box.querySelectorAll('.luck-day tbody tr')).toHaveLength(8)
-    expect(box.textContent).toContain('Share the day’s colours')
-    // The two on the card are the first two of the person's own in the table.
-    const own = [...box.querySelectorAll('.luck-day tbody tr td:last-child')].map((x) => x.textContent!)
-    for (const c of box.querySelectorAll('.yd-colour .luck-swatch')) expect(own.some((x) => x.startsWith(c.textContent!) && !x.includes('(avoid)'))).toBe(true)
-    act(() => button().click())
-    expect(box.querySelector('.luck-day')).toBeNull()
+    const fold = [...box.querySelectorAll('details')].find((d) => d.querySelector('summary')!.textContent!.includes(YOUR_DAY_WORDS.en.allColours) && d.classList.contains('day-sub'))!
+    expect(fold.open).toBe(false)
+    expect(fold.querySelectorAll('.luck-day tbody tr')).toHaveLength(8)
+    expect(fold.textContent).toContain('Share the day’s colours')
+    // What to wear is the day's own colour for each use, as the table's column for the day has it (testers, December 2026).
+    const day = [...fold.querySelectorAll('.luck-day tbody tr')].map((tr) => tr.textContent!)
+    const wear = [...box.querySelectorAll('.day-wear li')].map((li) => li.querySelector('b, strong')?.textContent ?? '')
+    expect(wear.length).toBeGreaterThan(0)
+    for (const c of wear) expect(day.some((x) => x.includes(c)), c).toBe(true)
   })
   it('draws the day’s hours as a graph, and none for an art that reads no hours', async () => {
     await show('art:thai')
@@ -224,7 +221,10 @@ describe('the card', () => {
     await show('art:thai', false, 'th')
     // "AI" is always written so, on the button that copies the card.
     expect(box.textContent!.replace('ถาม AI', '')).not.toMatch(/[A-Za-z]/)
-    expect(box.textContent).not.toMatch(/กาลกิณี|ทักษา/)
+    // The tables behind the folds give the art's own terms beside the plain words.
+    const seen = box.cloneNode(true) as HTMLElement
+    for (const d of seen.querySelectorAll('details:not([open])')) d.remove()
+    expect(seen.textContent).not.toMatch(/กาลกิณี|ทักษา/)
   })
 })
 

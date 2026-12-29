@@ -30,7 +30,7 @@ export const TH: AgreeWords = {
   noViewFor: (p) => `ไม่มีตำราไหนดูเรื่อง${p}`,
   fromTopics: ({ good, split, avoid, mixed }) => {
     const parts = [good.length ? `ดีเรื่อง${thaiList(good)}` : '', split.length ? `เรื่อง${thaiList(split)}แต่ละตำราเห็นไม่ตรงกัน` : '', avoid.length ? `ไม่เหมาะกับ${thaiList(avoid)}` : ''].filter(Boolean)
-    if (!parts.length) return mixed.length ? 'วันธรรมดา ไม่มีเรื่องไหนเด่น' : 'ไม่มีตำราไหนดูวันนี้'
+    if (!parts.length) return mixed.length ? 'ไม่มีเรื่องไหนเด่นเป็นพิเศษ' : 'ไม่มีตำราไหนดูวันนี้'
     return parts.join(' ')
   },
   mostlySplit: 'แต่ละตำราเห็นไม่ตรงกันเกือบทุกเรื่อง',

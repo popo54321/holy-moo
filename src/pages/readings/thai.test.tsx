@@ -2,6 +2,8 @@ import { afterAll, describe, expect, it, vi } from 'vitest'
 import '../../arts/everyArt.ts'
 import { renderToString } from 'react-dom/server'
 import { computeChart } from '../../chart/engine/chart.ts'
+import { TABS } from '../../app/tabs.tsx'
+import MoreList from '../../shared/day/MoreList.tsx'
 import HomePage from '../home/HomePage.tsx'
 import GroupPage from './GroupPage.tsx'
 import { lensCultures } from '../../shared/lens/lens.ts'
@@ -82,7 +84,7 @@ describe('shared pages in Thai', () => {
     expect(en.arts[0].name).toBe('Bazi')
   })
 
-  it('shows the All systems page, the culture pages and the home page in Thai', () => {
+  it('shows the All systems page, the culture pages, the home page and More in Thai', () => {
     localStorage.setItem('bazi.lang.v1', 'th')
     const all = renderToString(<SystemsPage onPick={() => {}} onPickGroup={() => {}} />)
     for (const g of GROUPS) expect(all).toContain(groupText(g, 'th').name)
@@ -94,11 +96,17 @@ describe('shared pages in Thai', () => {
     for (const t of ['Read together', 'Full reading', 'Where they meet', 'Where it comes from']) expect(group).not.toContain(t)
 
     const home = renderToString(
-      <HomePage sections={[{ id: 'charts', name: 'ดวงชะตา', note: 'x', links: [] }]} more={[]} onGo={() => {}} />,
+      <HomePage go={() => {}} tabs={[]} />,
     )
     for (const t of ['สวัสดีจ้า', 'ดวงวันนี้', 'วันนี้มีเรื่องอะไรในใจ', 'โปรดใช้วิจารณญาณ']) expect(home).toContain(t)
-    for (const g of lensCultures('all')) expect(home).toContain(`ดูดวงแบบ${groupText(groupInfo(g), 'th').name}`)
-    for (const t of [' readings', 'Hello']) expect(home).not.toContain(t)
+    // The list of pages, with a button to each culture's reading, is on More.
+    const more = renderToString(<MoreList go={() => {}} tabs={TABS} />)
+    for (const t of ['หาหน้าที่อยากดู', 'ขอพรและทำบุญ']) expect(more).toContain(t)
+    for (const g of lensCultures('all')) expect(more).toContain(`ดูดวงแบบ${groupText(groupInfo(g), 'th').name}`)
+    for (const t of [' readings', 'Hello', 'Find a page']) {
+      expect(home).not.toContain(t)
+      expect(more).not.toContain(t)
+    }
     localStorage.removeItem('bazi.lang.v1')
   })
 })

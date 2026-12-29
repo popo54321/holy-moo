@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import ChartForm from '../chart/ChartForm.tsx'
 import { BRANCH_INFO, STEM_INFO } from '../core/ganzhi/index.ts'
-import { addPerson, downloadPeople, formShown, isUnfilled, personLabel, removePerson, setActive, setLocked, setMe, updatePerson } from './people.ts'
+import { downloadPeople, formShown, isUnfilled, personLabel, removePerson, setActive, setLocked, setMe, updatePerson } from './people.ts'
 import { vowsOf } from './vows.ts'
 import { birthCount } from './personChart.ts'
 import { usePersonChart } from './usePerson.ts'
@@ -15,6 +15,8 @@ import './people.css'
 import { PROFILE_WORDS as W } from './profileWords.ts'
 import { TraditionPicker } from '../shared/agree/AgreeBlock.tsx'
 import { useLens } from '../shared/lens/lens.ts'
+import AddPerson from '../shared/day/AddPerson.tsx'
+import { addSecond, useAdding } from '../shared/day/adding.ts'
 
 const PILLAR_TH: Record<string, string> = { year: 'ปี', month: 'เดือน', day: 'วัน', hour: 'ยาม' }
 const ELEMENT_EN: Record<string, string> = { Wood: 'wood', Fire: 'fire', Earth: 'earth', Metal: 'metal', Water: 'water' }
@@ -37,6 +39,7 @@ export default function ProfilePage({ onRead }: { onRead: () => void }) {
   const count = useMemo(() => birthCount(form, lang), [form, lang])
   const label = personLabel(person, result.index, lang)
   const [msg, setMsg] = useState(justOpened)
+  const { adding } = useAdding()
 
   const onAnswer = (a: FileAnswer) => {
     setMsg(a)
@@ -46,12 +49,14 @@ export default function ProfilePage({ onRead }: { onRead: () => void }) {
   }
 
   const c = result.chart
+  // A blank form of its own, so that nobody types over the person being read.
+  if (adding) return <div className="profile-page"><AddPerson adding={adding} /></div>
   return (
     <div className="profile-page">
       <section className="card people-bar">
         <div className="people-list">
           <PersonSelect value={person.id} onChange={setActive} lang={lang} chips />
-          <button className="person-chip add" onClick={() => addPerson()}>
+          <button className="person-chip add" onClick={() => addSecond('people')}>
             {w.addPerson}
           </button>
         </div>
