@@ -4,7 +4,7 @@ import { act } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { setLang } from '../i18n/lang.ts'
-import { ANDROID_APK_URL } from './android.ts'
+import { ANDROID_GET_PAGE } from './android.ts'
 import { INSTALL_WORDS } from './words.ts'
 
 const phone = vi.hoisted(() => ({ native: true, version: '2.1.0', saved: 0, asked: 0 }))
@@ -58,7 +58,7 @@ describe('a new Android app to install by hand', () => {
   it('is told in plain words, in both languages, with the people saved to a file and the new app a tap away', async () => {
     await open()
     expect(box.textContent).toContain(w.newApkText)
-    expect(box.querySelector('a')!.href).toBe(ANDROID_APK_URL)
+    expect(box.querySelector('a')!.href).toBe(ANDROID_GET_PAGE)
     act(() => button(w.savePeopleFirst).click())
     expect(phone.saved).toBe(1)
     setLang('th')

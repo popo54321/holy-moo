@@ -16,6 +16,7 @@ on:
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   group: android-${{ github.ref }}
@@ -129,3 +130,5 @@ jobs:
             --target "$GITHUB_SHA" --latest \
             --title "Holy Moo for Android $VERSION" \
             --notes-file .github/android-release-notes.md
+          # The site carries the newest APK (deploy.yml), so it is put out again with this one.
+          gh workflow run deploy.yml --ref main

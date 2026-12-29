@@ -33,6 +33,14 @@ jobs:
       - run: npm run lint
       - run: npm test
       - run: npm run build
+      # The newest Android app beside its page (public/android/index.html). After the build, so it is not in version.json
+      # and nobody's phone fetches it as part of an update.
+      - name: Put the Android app on the site
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download --pattern destiny-atlas.apk --output dist/android/holy-moo.apk
+          unzip -tq dist/android/holy-moo.apk
       # Readable colours: every page in Chromium, no text below 4.5:1 (HANDOVER "Readable colours").
       - run: npx playwright install --with-deps --only-shell chromium
       - run: npm run contrast
