@@ -225,6 +225,7 @@ function DayCard({ ask, when, minute, clock, artOf, mainArt, look, go, seeTomorr
 
       {colours ? <Wear colours={colours} when={when} from={from(colours.art)} lang={lang} share={share} /> : share}
 
+      {hours.read && <HoursGraph slots={slotsOf(answer, own)} waking={ask.saved.waking} now={minute} />}
       <dl className="yd-rows day-rows">
         <Row icon="⏰" label={careful ? w.saferHours : n.goodHours}>
           {!hours.read ? (
@@ -262,7 +263,6 @@ function DayCard({ ask, when, minute, clock, artOf, mainArt, look, go, seeTomorr
           </label>
         )}
         {split && <p className="small muted">{on(split)}</p>}
-        {hours.read && <HoursGraph slots={slotsOf(answer, own)} waking={ask.saved.waking} now={minute} />}
         <dl className="yd-rows">
           {when === 'today' && thai && (
             <Row icon="🚪" label={pick(SET_OUT_WORDS, lang).row}>

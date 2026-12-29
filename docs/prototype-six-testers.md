@@ -29,6 +29,7 @@ Po liked the rest. Two parts changed, and one was added:
 
 - **Home's wedding tile** opened the whole of Good days, which covers far more than weddings. It is now a wide button, "Find a good day for anything" (`src/proto/day/AllGoodDays.tsx`), and nothing in Good days was cut. Weddings are there and among the questions on `#ask`.
 - **`#ask` looked too small.** It now opens on seven questions, each with today's outlook from the main tradition and its smaller questions, 26 in all, with a search over them (`src/proto/ask/QuestionCards.tsx`, `questions.ts`).
+- **The hours of the day** are open on Home again, as in today's app, above the good hours (`MyDay.tsx`). The first prototype had them in "More about today".
 - **The computer version from a phone:** the Computer button on the prototype's bar shows the page as it looks on a 1280-pixel screen (`src/proto/PcView.tsx`). It is only for trying the prototype.
 
 ## Waiting for Po
