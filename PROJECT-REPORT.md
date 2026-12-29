@@ -39,6 +39,13 @@ As of 29 December 2026:
 
 Newest first. Every pull request or push adds an entry here, with what was asked, added, changed, removed and kept, the decisions and their reasons, and what was and wasn't checked.
 
+### 2026-12-29: Technical work never waits for Po
+
+- **Asked for (Po):** AIs should do the coding, merging, building and other production work "right ahead instead of pause and wait for me". He asked for this rule in every project.
+- **Changed:** the block "Po's rules for every AI" in `CLAUDE.md` is now the newest shared version. It adds this standing permission and a short summary of his design rules.
+- **Kept:** the app and this project's own rules. Money, other people and anything that can't be undone still need his yes.
+- **Checked:** only `CLAUDE.md` and this report changed.
+
 ### 2026-12-29: The Android download has a page of its own (#239)
 
 - **Asked for:** "Fail, make sure the lastest version link won't make this happened" (Po), with a picture of the download stopping at 9.18 of 9.18 MB, then failing.
