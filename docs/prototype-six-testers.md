@@ -23,6 +23,14 @@ Po's rule from an earlier redesign holds here: same look, every feature kept, on
 
 Page heights, in phone screens (390 × 844, Thai, three traditions, everything folded): Home 6.1 to 3.0, Readings 6.9 to 1.7, Places to pray 33.2 to 2.7, Dreams 31.2 to 2.7, Signs 18.5 to 2.8, Festivals 14.5 to 3.0, Learn 13.7 to 2.4, Lucky home 11.2 to 2.7. Year ahead, Calendar, Compatibility and Settings are a little longer, as advice came into the open.
 
+## Po's notes after trying it on a phone, 29 December
+
+Po liked the rest. Two parts changed, and one was added:
+
+- **Home's wedding tile** opened the whole of Good days, which covers far more than weddings. It is now a wide button, "Find a good day for anything" (`src/proto/day/AllGoodDays.tsx`), and nothing in Good days was cut. Weddings are there and among the questions on `#ask`.
+- **`#ask` looked too small.** It now opens on seven questions, each with today's outlook from the main tradition and its smaller questions, 26 in all, with a search over them (`src/proto/ask/QuestionCards.tsx`, `questions.ts`).
+- **The computer version from a phone:** the Computer button on the prototype's bar shows the page as it looks on a 1280-pixel screen (`src/proto/PcView.tsx`). It is only for trying the prototype.
+
 ## Waiting for Po
 
 1. One main tradition on the first screen, in place of the tick list Po chose on 25 December.
