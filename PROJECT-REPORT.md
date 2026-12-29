@@ -21,7 +21,7 @@ It is built with Vite, React and TypeScript. The live site is https://popo54321.
 
 As of 29 December 2026:
 
-- **Live:** the web app was last changed by #PRNUM on 29 December.
+- **Live:** the web app was last changed by #239 on 29 December.
 - **Android:** version 2.2.1 came out on 25 December (release `android-v2.2.1`). It must be installed by hand once, over the old app. After that most updates arrive by themselves (#229, #138).
 - **Contents:** thirteen arts, 25 short readings, and sections for charms, places, chants, dreams, signs, the home, festivals, numbers, a compass, reminders and wallpaper (`README.md`).
 - **Work waiting:** nothing. The friendlier version went live on 29 December (#238). Jobs J1 to J126 are done and the job board is empty. Three questions are open for Po (`docs/prototype-six-testers.md`). Of 230, 224 were merged and 6 were closed without merging.
@@ -39,7 +39,7 @@ As of 29 December 2026:
 
 Newest first. Every pull request or push adds an entry here, with what was asked, added, changed, removed and kept, the decisions and their reasons, and what was and wasn't checked.
 
-### 2026-12-29: The Android download has a page of its own (#PRNUM)
+### 2026-12-29: The Android download has a page of its own (#239)
 
 - **Asked for:** "Fail, make sure the lastest version link won't make this happened" (Po), with a picture of the download stopping at 9.18 of 9.18 MB, then failing.
 - **Added:** a download page on our own site, in Thai and English, with the file beside it, the steps, and what to do when it stops.
