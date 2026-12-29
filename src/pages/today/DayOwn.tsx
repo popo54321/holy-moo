@@ -14,22 +14,23 @@ import './dayown.css'
 
 const ICON = { money: '💰', work: '💼', love: '❤️' }
 
-/** `named` puts the art's name to its sentence, where several arts answer together. */
-export default function DayOwn({ daily, iso, when, lang, named = false, best = true }: { daily: Daily; iso: string; when: When; lang: Lang; named?: boolean; best?: boolean }) {
+/** `named` puts the art's name to its sentence, where several arts answer together. `part` splits it for My day: the sentence and the three rows in front, the rest in a fold. */
+export default function DayOwn({ daily, iso, when, lang, named = false, best = true, part }: { daily: Daily; iso: string; when: When; lang: Lang; named?: boolean; best?: boolean; part?: 'front' | 'rest' }) {
   const w = useWords(DAILY_WORDS)
   const { own, rows, art, careful } = daily
   if (!rows.length && !own) return null
   const say = (s: string) => sayOn(when, s)
   const from = (a: ArtId | null) => named && a && <span className="own-from"> ({artName(a)})</span>
-  const later = own?.later
+  const later = part !== 'front' && own?.later
+  const front = part !== 'rest'
   return (
     <div className="day-own">
       {own?.lead && (
-        <p className="own-lead">
-          {tr(own.lead.text, lang)} <span className="own-because">{tr(own.lead.why, lang)}{from(art)}</span>
+        <p className={front ? 'own-lead' : 'small'}>
+          {front && tr(own.lead.text, lang)} {part !== 'front' && <span className="own-because">{tr(own.lead.why, lang)}{from(art)}</span>}
         </p>
       )}
-      {rows.length > 0 && (
+      {front && rows.length > 0 && (
         <ul className="own-rows">
           {rows.map((r) => (
             <li key={r.area} className={`own-row own-${r.level}`}>
@@ -42,7 +43,7 @@ export default function DayOwn({ daily, iso, when, lang, named = false, best = t
           ))}
         </ul>
       )}
-      {best && own?.best && (
+      {part !== 'front' && best && own?.best && (
         <p className="own-best">
           <b>⭐ {careful ? say(w.bestCareful) : w.best}</b> <span>{tr(careful ? own.best.small : own.best.text, lang)}{from(art)}</span>
         </p>
@@ -52,12 +53,12 @@ export default function DayOwn({ daily, iso, when, lang, named = false, best = t
           {w.from(hm(later.from))} {tr(later.why, lang)} {tr(later.text, lang)}
         </p>
       )}
-      {own?.needsTime && (
+      {part !== 'front' && own?.needsTime && (
         <p className="small own-more" data-no-ask>
           {w.addTime} <a href="#people">{w.addTimeLink}</a>
         </p>
       )}
-      {own && (
+      {part !== 'front' && own && (
         <details className="own-why small">
           <summary>{w.why}</summary>
           <Reasons rows={rows} w={w} lang={lang} say={say} careful={careful} />

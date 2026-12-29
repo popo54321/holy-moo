@@ -3,7 +3,6 @@ import type { LearnPageWords } from './words.types.ts'
 
 export const TH: LearnPageWords = {
   sections: 'หัวข้อ',
-  onThisPage: 'ในหน้านี้',
   wordsToKnow: 'ศัพท์ที่ควรรู้',
   furtherReading: 'อ่านเพิ่มเติม',
   aboutTheArts: 'ที่มาของแต่ละศาสตร์',

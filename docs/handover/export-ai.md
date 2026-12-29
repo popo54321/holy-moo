@@ -2,20 +2,23 @@
 
 ## Ask AI on every reading
 
+**One button a page.** `<AskAi>` draws nothing where it stands: it tells the foot of the page about its part (`src/shared/shelf/askStore.ts`), and `AskFoot.tsx` draws one "Copy to ask an AI" button there. It opens `AskPanel.tsx`, which lists the parts and "All of this". A panel over the page gets a button of its own. The name and birth details are left out until ticked. Six testers all lost their way among a button on nearly every card. Give each part a `title` of its own: two with the same name can't be told apart in the list.
+
 Po: "I want every page every section about reading have it own export to AI button... just what it is on that section." The code is `src/shared/askai/`.
 
 - **To add one:** put `data-ask` on the element that is the section and `<AskAi title="…" />` inside it. The button turns that element into text as it stands on the screen (`sectionText.ts`), folded parts included, so the copy and the page never differ. It is in the reader's language. In lists and detail pages, `Part` and `ShelfDetail` (`src/pages/shelf/Shelf.tsx`) take `ask`.
-- **A button that takes parts with buttons of their own** needs `whole="page"` or `whole="all"`, so it says how much it takes and stands apart in the middle. Two buttons that look the same confused Po (#203).
+- **A part that takes in other parts** needs `whole="page"` or `whole="all"`, so the list says how much it takes.
 - **What the text doesn't say itself** (the art, date, purpose, animal, year) goes in `data-ask-in` on an element around it.
 - **Inside a card,** `AskPart` marks a part. A new art view puts its chart cards inside `ChartPart` (`src/reading/ChartPart.tsx`).
 - **To adjust a copy** (the full list is at the top of `sectionText.ts`): `data-no-ask` leaves something out, `data-ask-cols` turns a grid into a table, `data-ask-as="line"` puts a card on one line, `data-ask-keep` keeps a button or hidden part that holds reading text, and `data-ask-say="…"` puts given words in place of an element. Anything told only by a colour or a shape needs words this way.
-- **Who it is about:** the person in the header, or `people={[a, b]}` for a couple, or `people={[]}` for nobody. The reader can leave out the name and birth details. A bank account's digits are never copied, and diary dreams that show the "whom to call" card have no button.
+- **Who it is about:** the person in the header, or `people={[a, b]}` for a couple, or `people={[]}` for nobody. The reader can put in the name and birth details. A bank account's digits are never copied, and diary dreams that show the "whom to call" card have no button.
 - **The panel** is drawn at the end of the page (a portal), so no column can cover it. In the Android app "Send to another app" uses the share sheet (`shareText` in `native.ts`).
 - `SendText.tsx` holds the copy, send and save buttons. Copy with `copyText` (`src/core/text/copy.ts`), never `navigator.clipboard`: a phone can refuse, and then the old way is tried and the reader is told.
 
 ## One question
 
-- **One question** is the first card on the Export page: `src/pages/export/OneQuestion.tsx` (card), `oneQuestion.ts` (facts and text) and `oneQuestionWords*.ts`. It works out nothing new. The subject comes from `src/systems/subjects.ts`, "today" from the Today page's `dayAnswer` (read for no one purpose, so each subject has its own row), and the months from Year ahead. It follows What to see and Combine the arts: with Combine off, each art answers by itself.
+- The page has two tabs, One question and The whole file.
+- **One question** is the first of them: `src/pages/export/OneQuestion.tsx` (card), `oneQuestion.ts` (facts and text) and `oneQuestionWords*.ts`. It works out nothing new. The subject comes from `src/systems/subjects.ts`, "today" from the Today page's `dayAnswer` (read for no one purpose, so each subject has its own row), and the months from Year ahead. It follows What to see and Combine the arts: with Combine off, each art answers by itself.
 - **Under 3,000 characters** (`ONE_MAX`): each art gets its first line, then the arts take turns adding a reason or a further line while there is room. One reason is cut at 260 characters. A new art with a long first line can use up the room; the test tries every subject, time and language with all the arts and the longest question allowed.
 - The name is left out unless ticked. Birth details are in unless unticked. The text stands in full above the Copy button. It ends by asking for a calm answer with no death, illness or paid rites.
 - The tab is called "Ask AI" in English, and its buttons say "Copy for AI".

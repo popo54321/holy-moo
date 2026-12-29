@@ -39,7 +39,7 @@ function open(what: 'home' | 'profile', { lens = 'culture:thai' as Lens, lang = 
   if (people.length) localStorage.setItem('bazi.people.v1', JSON.stringify({ people, activeId: 'p0', meId: 'p0' }))
   _resetLensCache()
   _resetPeopleCache()
-  draw(what === 'home' ? <HomePage sections={[]} more={[]} onGo={(t) => void went.push(t)} /> : <ProfilePage onRead={() => {}} />)
+  draw(what === 'home' ? <HomePage go={(t) => void went.push(t)} tabs={[]} /> : <ProfilePage onRead={() => {}} />)
 }
 const set = (el: HTMLInputElement | HTMLSelectElement, v: string) =>
   act(() => {

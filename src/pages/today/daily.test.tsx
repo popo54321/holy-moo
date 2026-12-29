@@ -21,7 +21,7 @@ import { DAILY_WORDS } from './dailyWords.ts'
 import type { AreaLevel } from './dailyWords.types.ts'
 import type { Saved } from './dayParts.ts'
 import TodayPage from './TodayPage.tsx'
-import YourDay from './YourDay.tsx'
+import MyDay from '../../shared/day/MyDay.tsx'
 
 const saved: Saved = { purpose: 'any', place: 'bangkok', waking: false, hidden: [] }
 type Who = Parameters<typeof dayAnswer>[0]['who']
@@ -152,7 +152,7 @@ const close = () => {
 
 describe('on the pages', () => {
   it('Home, Today and the week say the same of today and of tomorrow', async () => {
-    await show(<YourDay />)
+    await show(<MyDay go={() => {}} onView={() => {}} />)
     const today = rows()
     tab(1)
     await settle(() => !!box.querySelector('.day-own'))
@@ -172,7 +172,7 @@ describe('on the pages', () => {
   })
   it('tomorrow never calls itself today, and has no hour of now', async () => {
     for (const lang of ['en', 'th']) {
-      await show(<YourDay />, lang)
+      await show(<MyDay go={() => {}} onView={() => {}} />, lang)
       tab(1)
       await settle(() => !!box.querySelector('.day-own'))
       const text = box.querySelector('.your-day')!.textContent!
@@ -191,11 +191,11 @@ describe('on the pages', () => {
     expect(box.querySelectorAll('.week-day')).toHaveLength(7)
   })
   it('in the evening shows tomorrow’s colours and leads there', async () => {
-    await show(<YourDay />)
+    await show(<MyDay go={() => {}} onView={() => {}} />)
     expect(box.querySelector('.day-evening')).toBeNull()
     close()
     vi.setSystemTime(new Date(2026, 11, 22, 18, 5))
-    await show(<YourDay />)
+    await show(<MyDay go={() => {}} onView={() => {}} />)
     const line = box.querySelector('.day-evening')!
     expect(line.textContent).toMatch(/Tomorrow’s lucky colour: \w+/)
     act(() => line.querySelector('button')!.click())
@@ -203,7 +203,7 @@ describe('on the pages', () => {
     expect(box.querySelectorAll('.day-tabs button')[1].getAttribute('aria-pressed')).toBe('true')
   })
   it('with no birth time asks for it, and gives no sentence of the Moon’s house', async () => {
-    await show(<YourDay />, 'en', 'art:thai', { time: '', timeUnknown: true })
+    await show(<MyDay go={() => {}} onView={() => {}} />, 'en', 'art:thai', { time: '', timeUnknown: true })
     expect(box.querySelector('.own-lead')).toBeNull()
     expect(box.textContent).toContain('Add your birth time')
   })

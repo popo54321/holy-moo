@@ -4,6 +4,7 @@
 import type { ReactNode } from 'react'
 import { useWords } from '../../core/text/t.ts'
 import type { OriginId } from '../../systems/regions.ts'
+import { ShortShelf } from '../../shared/shelf/ListParts.tsx'
 import { ShelfList, ShelfNote, ShelfNotFound } from './Shelf.tsx'
 import type { Folds } from './useFolds.ts'
 import { WorldFold } from './WorldFold.tsx'
@@ -34,11 +35,18 @@ interface Props<T> {
   onReset: () => void
   /** Over the results, and enough of an answer when nothing is found: the way to another list, a word of care. */
   other?: ReactNode
+  /** The filters on. The list starts short: another choice starts it short again. */
+  listKey?: string
 }
 
-export function ShelfResults<T>({ query, meant, note, outside, shown, rest, peopleOf, folds, foldId, cards, offers, near = false, tip, onOpen, onReset, other }: Props<T>) {
+export function ShelfResults<T extends { id: string }>({ query, meant, note, outside, shown, rest, peopleOf, folds, foldId, cards, offers, near = false, tip, onOpen, onReset, other, listKey = '' }: Props<T>) {
   const w = useWords(SHELF_WORDS)
   const searching = !!query.trim()
+  const frame = (list: ReactNode) => (
+    <ShelfList shown={shown.length} onReset={onReset}>
+      {list}
+    </ShelfList>
+  )
   return (
     <>
       {meant && <ShelfNote>{w.didYouMean(meant.join(' '))}</ShelfNote>}
@@ -51,10 +59,12 @@ export function ShelfResults<T>({ query, meant, note, outside, shown, rest, peop
         <>
           {/* A search that found something only in the rest of the world opens the fold and leaves out the empty list. */}
           {(shown.length > 0 || !rest.length || !searching) &&
-            cards(shown, (list) => (
-              <ShelfList shown={shown.length} onReset={onReset}>
-                {list}
-              </ShelfList>
+            (shown.length > 0 ? (
+              <ShortShelf items={shown} resetKey={`${query}|${listKey}`}>
+                {(l) => cards(l, frame)}
+              </ShortShelf>
+            ) : (
+              cards(shown, frame)
             ))}
           <WorldFold id={foldId} entries={rest} peopleOf={peopleOf} folds={folds} startOpen={searching && !shown.length}>
             {(l) => cards(l, (list) => <div className="shelf-cards">{list}</div>)}

@@ -17,7 +17,11 @@
 - Each art's hours are folded (`HoursFold.tsx`) and open for `beforeprint`.
 - A day the Thai and Indian arts disagree on gets one line (`thaiIndian.ts`).
 
-- The page keeps its search as one object (`useSearch.ts`); `saveDays` and `savePairDays` in `calendarFile.ts` write the files. A file works the days out as the screen did, the followed tradition included.
+- **The page** (`src/pages/ask/NewGoodDays.tsx`) asks in the open what for, who for, when and which hours (`SearchPills.tsx`); which art, the order and the town are under Adjust. `DayPicks.tsx` draws the answer: the best day, the next ones, and the days to avoid with a reason each. `dayFacts.ts` works out what it says and changes no grade.
+- **The search is remembered** (`goodDaysSearch.ts`, `bazi.goodDaysSearch.v1`), over another person and the next visit. A first day that has passed becomes today.
+- **"Hours I can use"** only picks which of the art's good hours to show, and says so when none fits.
+- `useSlow.ts` adds a line when the good day falls in a month Year ahead asks to slow down in; `monthClash.ts` does the same for the month's list, which reads no birthday.
+- The search is one object for the files too (`useSearch.ts`); `saveDays` and `savePairDays` in `calendarFile.ts` write the files. A file works the days out as the screen did, the followed tradition included.
 
 ### Purposes
 
@@ -29,12 +33,21 @@
 ### For two people
 
 `src/calendar/gooddays/pair.ts` is pure: `pairDays(forA, forB)` puts two `findDays` runs side by side. The grade is the weaker of the two; `fit` says who the day is good for; `whyA` and `whyB` are the strongest warning one person has and the other doesn't, `plusA` and `plusB` the same for reasons. `rankPairs` leaves out any day graded Avoid for either. `sharedHours` is the overlap of hours rated good for both, 07:00 to 21:00, at least 30 minutes.
-- Page: `GoodDaysView.tsx` holds the second person (`secondId`) for the visit only, with no storage key, so a later search for one person never quietly reads two. The choice is in Adjust for every purpose, and next to the answer for a wedding or a move (`FOR_TWO` in `pairView.ts`). `PairDays.tsx` draws the answer card and the day cards, `pairWords.ts` has the words.
+- Page: `GoodDaysView.tsx` holds the second person (`secondId`) for the visit only, with no storage key, so a later search for one person never quietly reads two. The choice stands in the open, beside who the day is for. `PairDays.tsx` draws the answer card and the day cards, `pairWords.ts` has the words.
 - With several arts read together, each person's day is combined first (core/agree), then the two results are compared.
 - **Names, not "you"** (`src/calendar/gooddays/named.ts`): the arts write to the reader, so for two people their finished lines are turned to name the person ("clashes with Ann's birth year"). `named.test.ts` runs every purpose and art through it in both languages, so a new art line with an unusual "you" is caught there. The English calendar file for two keeps "your" under each person's heading.
 - `WeddingCustoms.tsx`: what families often keep beyond the day, only for the arts being read.
-- **No freezing** (`usePairDays.ts`): the days for two are read one person's day at a time in slices of about 12 ms with a pause after each, like the Calendar's month.
+- **No freezing** (`src/pages/ask/useDays.ts`): the days, for one or two, are read a few at a time after the page has drawn, like the Calendar's month.
 - "Weaker of the two" is our own rule: no source says how to weigh two people.
+
+### Ask a question
+
+`#ask` (`src/pages/ask/AskPage.tsx`) answers one question from what other pages already have: Readings by subject, flags, Year ahead, Compatibility, Good days, planet moves, chants and places. It works out nothing of its own.
+
+- The first view is a search and seven cards (`QuestionCards.tsx`), each with how that side of life stands and its smaller questions, 26 in all (`questions.ts`). To add one: its id, subject and Good days purpose there, and its words in `words.ts`.
+- `Answer.tsx` draws one answer; `questionWork.ts` gathers it in steps. Each part links to the page it came from.
+- "The other person" uses the same comparison as Compatibility (`joinArts`, `summaryOf`), and "Which day" the same days as Good days. Keep it so: the tests hold the two pairs together.
+- `askQuestion` in `handoff.ts` opens it on a question.
 
 ### The month's list
 

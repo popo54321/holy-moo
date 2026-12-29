@@ -29,7 +29,12 @@ afterEach(() => {
 })
 const part = (title: string) => [...box.querySelectorAll('.shelf-part')].find((x) => x.querySelector('h3')!.textContent === title)!
 const mine = () => part(LADY_WORDS.en.yours).textContent!
-const birthday = () => draw(<BirthdayPage go={go} tabs={[]} />)
+/** The lady goes with the birth year: on its tab, or on the page itself when there is nobody to go by. */
+const birthday = () => {
+  draw(<BirthdayPage go={go} tabs={[]} />)
+  const year = [...box.querySelectorAll<HTMLElement>('[role="tab"]')].find((b) => b.textContent === 'Your year')
+  act(() => year?.click())
+}
 
 describe('Your birthday', () => {
   it('gives the lady of the year, after saying that it isn’t the weekday of birth', () => {

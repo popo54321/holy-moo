@@ -24,6 +24,9 @@ import { backStep, closeNewestPanel, depthOf, depthState, matchPanels, openPanel
 import { isNative } from './install/native.ts'
 import { CowFace } from './mascot/Cow.tsx'
 import { lazyPage } from './core/ui/lazyPage.ts'
+import { AskPageFoot } from './shared/shelf/AskFoot.tsx'
+import { AddedNote, WhoNow } from './shared/day/AddPerson.tsx'
+import { forgetAdding } from './shared/day/adding.ts'
 
 const WelcomePage = lazyPage(() => import('./pages/welcome/WelcomePage.tsx'))
 
@@ -66,6 +69,8 @@ export default function App() {
   const tabNow = useRef(tab)
   useEffect(() => {
     tabNow.current = tab
+    // The blank form for one more person belongs to this visit of Birth details.
+    if (tab !== 'people') forgetAdding()
   }, [tab])
   useEffect(() => {
     const known = depthOf(history.state)
@@ -165,6 +170,7 @@ export default function App() {
         <ArtsReady arts={chosen}>
           {UNNAMED.includes(tab) && <h2 className="said-only">{tr(current.label, lang)}</h2>}
           <current.Page go={choose} tabs={TABS} />
+          <AskPageFoot />
           <Arrived begunRef={begun} />
         </ArtsReady>
       </Suspense>
@@ -180,6 +186,7 @@ export default function App() {
     <>
       <SavedNotes tab={locked ? 'people' : tab} />
       {!locked && answer && <FileNote answer={answer} />}
+      {!locked && <AddedNote />}
     </>
   )
   if (locked)
@@ -235,6 +242,7 @@ export default function App() {
           <LensSwitch />
         </div>
       </header>
+      <WhoNow />
       <main key={mainKey} ref={mainRef} tabIndex={-1} className={`page-${tab}`}>
         <LensWelcome />
         <SubTabs tab={tab} tabs={TABS} go={choose} />

@@ -1,6 +1,6 @@
 // The calendar export: Test over 15–21 December 2026 with every art, the date ranges,
 // the size estimate, and the Export page rendered to HTML.
-import { describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it } from 'vitest'
 import { renderToString } from 'react-dom/server'
 import { computeChart } from '../../chart/engine/chart.ts'
 import { DEFAULT_FORM } from '../../chart/formState.ts'
@@ -10,6 +10,7 @@ import ExportResult from './ExportResult.tsx'
 import { PREVIEW_MAX, previewBlocks } from './options.ts'
 import { EXPORT_ARTS, buildExport, checkRequest, estimateChars, exportTasks, type ExportRequest } from '../../export/calendar/document.ts'
 import { presetRange, spanDays } from '../../export/calendar/range.ts'
+import { last } from '../../shared/main/tabMemory.ts'
 
 const testPerson = computeChart({
   date: { year: 1994, month: 4, day: 15 },
@@ -157,11 +158,21 @@ describe('ranges', () => {
 })
 
 describe('Export page renders', () => {
+  /** The page as drawn with the tab for one question open, or the one for the whole file. */
+  const page = (tab: 'one' | 'file') => {
+    last.set('export', tab)
+    return renderToString(<ExportPage />)
+  }
+  afterEach(() => last.clear())
   it('with the saved person and every art ticked', () => {
     _resetPeopleCache()
     const id = addPerson({ ...DEFAULT_FORM, name: 'Test', date: '1994-04-15', time: '09:31' })
     setActive(id)
-    const html = renderToString(<ExportPage />)
+    // It opens on the short text for one question; the whole file is the other tab.
+    expect(renderToString(<ExportPage />)).toBe(page('one'))
+    expect(page('one')).toContain('Ask AI one question')
+    expect(page('one')).toMatch(/aria-selected="false"[^>]*>The whole file<\/button>/)
+    const html = page('file')
     expect(html).toContain('Ask AI about your charts')
     expect(html).toMatch(/Whose calendar: <b>Test<\/b> · <!-- -->15 Apr 1994<!-- --> 09:31/)
     for (const label of ['Bazi', 'Zi Wei', 'Feng shui', 'Nine Star Ki', 'Saju', 'Thai', 'Indian', 'Western', 'Numerology']) expect(html).toContain(label)
@@ -173,7 +184,7 @@ describe('Export page renders', () => {
   })
   it('shows the problem when no art is ticked', () => {
     localStorage.setItem('bazi.calendarExport.v1', JSON.stringify({ arts: [], preset: 'custom', from: '2026-12-15', to: '2026-12-21' }))
-    const html = renderToString(<ExportPage />)
+    const html = page('file')
     expect(html).toContain('Tick at least one art.')
     expect(html).toContain('<option value="15" selected="">15</option>')
     expect(html).toContain('value="2026"')

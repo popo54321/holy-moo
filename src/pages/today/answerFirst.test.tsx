@@ -80,13 +80,24 @@ describe('Today, answer first', () => {
     expect(box.querySelector('.today-now')).not.toBeNull()
   })
 
-  it('lets each art answer on its own when the arts are not combined', () => {
+  it('gives the main art’s answer when the arts are not combined, and each art’s own one tap under it', () => {
     show('en', { lens: 'culture:western', combine: false, chosen: true })
-    expect(box.querySelector('.today-now')).toBeNull()
-    const lines = [...box.querySelectorAll('.today-each li')].map((li) => li.textContent)
+    const now = box.querySelector('.today-now')!
+    // One art's answer: no count of arts that agree.
+    expect(now.querySelector('.today-best')!.textContent).toMatch(/\d\d:\d\d/)
+    expect(now.textContent).not.toMatch(/\d of \d/)
+    const others = box.querySelector<HTMLDetailsElement>('details.mp-others-fold')!
+    expect(others.open).toBe(false)
+    expect(others.querySelector('summary')!.textContent).toContain('What its other arts say')
+    expect(now.compareDocumentPosition(others) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    const lines = [...others.querySelectorAll('.today-each li')].map((li) => li.textContent)
     expect(lines).toHaveLength(2)
     expect(lines[0]).toContain('Western')
     expect(lines[1]).toContain('Numerology')
+    // The answer on top is the one Western has in the list.
+    const grade = others.querySelector('.today-each li .grade')!
+    expect(now.classList.contains(`grade-${grade.classList[1]}`)).toBe(true)
+    expect(now.querySelector('.today-day')!.textContent).toContain(grade.textContent!)
     expect(box.querySelector('.today-each h3')!.textContent).toBe('What each art says about today')
   })
 

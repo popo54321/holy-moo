@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 import { act } from 'react'
-import { box, draw } from '../../testing/page.tsx'
+import { askParts, box, clear, draw } from '../../testing/page.tsx'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { setLang } from '../../i18n/lang.ts'
 import { AskAi } from './AskAi.tsx'
@@ -8,6 +8,7 @@ import { askText } from './askText.ts'
 import { sectionText } from './sectionText.ts'
 
 afterEach(() => {
+  clear()
   setLang('en')
   vi.restoreAllMocks()
 })
@@ -20,19 +21,19 @@ const html = (s: string) => {
   return out
 }
 
-describe('two buttons on one page', () => {
-  it('don’t look the same: the one for the whole page says so', () => {
+describe('two parts on one page', () => {
+  it('have one button between them, and don’t look the same in its list: the whole page says so', () => {
     draw(
-      <div data-ask>
+      <main data-ask>
         <section data-ask>
-          <AskAi title="Lucky colours" />
+          <p>Green</p>
+          <AskAi title="Today" />
         </section>
         <AskAi whole="page" title="Today" />
-      </div>,
+      </main>,
     )
-    const buttons = [...box.querySelectorAll('.ask-ai-btn')]
-    expect(buttons.map((b) => b.textContent!.replace(/^\W+/, ''))).toEqual(['Ask AI', 'Ask AI about the whole page'])
-    expect(buttons[1].getAttribute('aria-label')).toBe('Ask AI about the whole page: Today')
+    expect([...document.querySelectorAll('.ask-ai-btn')].map((b) => b.textContent!.replace(/^\W+/, ''))).toEqual(['Copy to ask an AI'])
+    expect(askParts().map((x) => x.name)).toEqual(['The whole page: Today', 'Today'])
   })
 })
 
@@ -103,8 +104,11 @@ describe('the button', () => {
         </section>
       </main>,
     )
-    act(() => box.querySelector<HTMLButtonElement>('.ask-ai-btn')!.click())
+    act(() => document.querySelector<HTMLButtonElement>('.ask-ai-btn')!.click())
     const sheet = document.querySelector('.sheet')!
+    expect(sheet.querySelector('h3')!.textContent).toBe('Copy to ask an AI')
+    // It says that nothing is answered here, only copied.
+    expect(sheet.textContent).toContain('This only copies text')
     // Outside the page's own columns, so nothing can cover it.
     expect(box.contains(sheet)).toBe(false)
     await act(async () => [...sheet.querySelectorAll('button')].find((b) => b.textContent === 'Copy')!.click())
@@ -113,12 +117,32 @@ describe('the button', () => {
     expect(text).toContain('Part of: Thai astrology')
     expect(text.match(/Love/g)).toHaveLength(1)
     expect(text).not.toContain('Save up.')
-    expect(text).not.toContain('Ask AI')
+    expect(text).not.toMatch(/Ask AI|ask an AI/)
     expect(sheet.textContent).toContain('Copied')
   })
-  it('names its part for screen readers, in Thai too', () => {
+  it('names its parts for screen readers, in Thai too', () => {
     setLang('th')
-    draw(<section data-ask><AskAi title="ความรัก" /></section>)
-    expect(box.querySelector('button')!.getAttribute('aria-label')).toBe('ถาม AI เรื่อง ความรัก')
+    draw(
+      <main>
+        <section data-ask>
+          <p>ดี</p>
+          <AskAi title="ความรัก" />
+        </section>
+        <section data-ask>
+          <p>เก็บไว้</p>
+          <AskAi title="การเงิน" />
+        </section>
+      </main>,
+    )
+    const button = document.querySelector<HTMLButtonElement>('.ask-ai-btn')!
+    // Its picture is not read out, so the words are the whole name.
+    expect(button.querySelector('[aria-hidden="true"]')!.textContent).toBe('📋')
+    expect(button.textContent).toBe('📋 คัดลอกไปถาม AI')
+    act(() => button.click())
+    const sheet = document.querySelector('.sheet')!
+    const pick = sheet.querySelector('select')!
+    expect(sheet.querySelector(`label[for="${pick.id}"]`)!.textContent).toBe('เอาส่วนไหนของหน้านี้')
+    expect([...pick.options].map((o) => o.textContent)).toEqual(['ความรัก', 'การเงิน'])
+    act(() => sheet.querySelector<HTMLButtonElement>('.sheet-done')!.click())
   })
 })

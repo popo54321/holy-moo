@@ -62,7 +62,6 @@ export const TH: TodayPageWords = {
   whyMore: 'ดูทุกศาสตร์ทีละชั่วโมง',
   hideWhy: 'ซ่อนรายละเอียด',
   eachArtSaysToday: 'แต่ละศาสตร์ว่าวันนี้เป็นอย่างไร',
-  artsDiffer: 'ศาสตร์ที่เลือกไว้มองวันนี้ไม่เหมือนกัน',
   theDayHourByHour: 'ดูทีละช่วงทั้งวัน',
   eachArtSaysDay: 'แต่ละศาสตร์ว่าวันนั้นเป็นอย่างไร',
   festTitle: 'เทศกาลและวันสำคัญ',

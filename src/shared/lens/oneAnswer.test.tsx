@@ -1,14 +1,15 @@
 // @vitest-environment happy-dom
 // One choice, one answer (ROADMAP J22): with one art chosen, every page gives that art's own answer,
-// Home says what Today says, nothing counts "1 of 1 arts", and no other art shows.
-import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest'
+// Home says what Today says, nothing counts "1 of 1 arts", and no other art shows. With several, the main
+// tradition answers first on every page, and it says there what it says on its own.
+import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest'
 import '../../arts/everyArt.ts'
 vi.hoisted(() => {
   vi.useFakeTimers({ toFake: ['Date'] })
   vi.setSystemTime(new Date('2026-12-22T03:00:00Z'))
 })
 import { act } from 'react'
-import { box, choose, draw, reset, savePeople } from '../../testing/page.tsx'
+import { box, choose, draw, reset, savePeople, showAll } from '../../testing/page.tsx'
 import { DEFAULT_FORM } from '../../chart/formState.ts'
 import { STONES } from '../../sections/charms/data.ts'
 import { STONE_ORIGINS, STONE_TRADITIONS } from '../../sections/charms/traditions.ts'
@@ -20,13 +21,27 @@ import { filterPlaces } from '../../pages/pray/filters.ts'
 import { filterStones } from '../../pages/charms/filters.ts'
 import CharmsPage from '../../pages/charms/CharmsPage.tsx'
 import { CHARMS } from '../../sections/charms/charmList.ts'
+import HomePage from '../../pages/home/HomePage.tsx'
+import AskPage from '../../pages/ask/AskPage.tsx'
+import { askQuestion, type QuestionId } from '../../pages/ask/handoff.ts'
+import { PURPOSE, QUESTIONS } from '../../pages/ask/questions.ts'
+import { ASK, type SubId } from '../../pages/ask/words.ts'
 import MatchPage from '../../pages/match/MatchPage.tsx'
 import ReadPage from '../../pages/readings/ReadPage.tsx'
+import GoodDaysView from '../../pages/gooddays/GoodDaysView.tsx'
+import { askGoodDays, clearGoodDaysAsk } from '../../pages/gooddays/handoff.ts'
 import PurposeNote from '../../pages/gooddays/PurposeNote.tsx'
 import { PURPOSES } from '../../calendar/purposes.ts'
-import YourDay from '../../pages/today/YourDay.tsx'
 import TodayPage from '../../pages/today/TodayPage.tsx'
 import YearAheadPage from '../../pages/yearahead/YearAheadPage.tsx'
+import { YEARAHEAD_PAGE_WORDS } from '../../pages/yearahead/words.ts'
+import { yearOnly } from '../../yearahead/yearAhead.ts'
+import { GROUPS } from '../../systems/groups.ts'
+import { SUBJECT_WORDS } from '../../systems/subjectWords.ts'
+import { SUBJECTS, type SubjectId } from '../../systems/subjects.types.ts'
+import { mainArtOf, setMain } from '../main/main.ts'
+import { askTab } from '../main/tabMemory.ts'
+import { askSubject, keepSubject } from '../read/readMemory.ts'
 import { _resetLensCache, setLens, type Lens } from './lens.ts'
 
 vi.mock('../useInSteps.ts', () => import('../atOnce.ts'))
@@ -48,69 +63,266 @@ function show(el: React.ReactElement) {
   return box.textContent!
 }
 
-/** Home's card reads the arts in small steps after it has drawn: wait for it. */
-async function showHome() {
-  show(<YourDay />)
-  for (let i = 0; i < 400 && !box.querySelector('.your-day'); i++) await act(() => new Promise((r) => setTimeout(r, 5)))
-  return box.textContent!
+const page = { go: () => {}, tabs: [] }
+/** "My day", the first tab of the page for today. */
+const showHome = () => show(<HomePage {...page} />)
+/** Readings on one of its tabs: the overview, the main tradition's, the others' or life and luck. */
+function showRead(tab: 'all' | 'main' | 'others' | 'life') {
+  keepSubject('p0', null)
+  askTab('read', tab)
+  return show(<ReadPage onEdit={() => {}} />)
 }
+const openFolds = (of: string) =>
+  act(() => {
+    for (const d of box.querySelectorAll<HTMLDetailsElement>(of)) {
+      d.open = true
+      d.dispatchEvent(new Event('toggle'))
+    }
+  })
+const press = (text: string, of = 'button') => act(() => [...box.querySelectorAll<HTMLElement>(of)].find((b) => b.textContent!.trim() === text)!.click())
+const said = (of: string) => box.querySelector(of)?.textContent?.trim()
+const everySaid = (of: string) => [...box.querySelectorAll(of)].map((x) => x.textContent!.trim())
 
 describe('any mix of traditions (J49)', () => {
   const MIXED: Lens[] = ['mix:thai+western', 'mix:korean+art.bazi+indian', 'mix:art.numerology+japanese+thai']
-  it.each(MIXED.flatMap((lens) => [[lens, false], [lens, true]] as const))('every page opens on %s (combined: %s)', async (lens, combine) => {
+  it.each(MIXED.flatMap((lens) => [[lens, false], [lens, true]] as const))('every page opens on %s (combined: %s)', (lens, combine) => {
     save(lens, combine)
-    expect((await showHome()).length).toBeGreaterThan(20)
-    const pages = { today: <TodayPage />, year: <YearAheadPage />, match: <MatchPage />, read: <ReadPage onEdit={() => {}} />, charms: <CharmsPage /> }
+    expect(showHome().length).toBeGreaterThan(20)
+    askQuestion('job')
+    askGoodDays({ purpose: 'job', from: '2026-12-22', days: 5 })
+    const pages = { today: <TodayPage />, year: <YearAheadPage />, match: <MatchPage />, read: <ReadPage onEdit={() => {}} />, charms: <CharmsPage />, ask: <AskPage {...page} />, gooddays: <GoodDaysView /> }
     for (const [name, page] of Object.entries(pages)) expect(show(page).length, name).toBeGreaterThan(20)
   })
   it('Readings has a card for each tradition ticked, and numerology once', () => {
     save('mix:thai+western')
-    const text = show(<ReadPage onEdit={() => {}} />)
-    expect(text).toContain('Thai')
-    expect(text).toContain('Western')
-    expect(text).not.toContain('Zi Wei')
-    const heads = [...box.querySelectorAll('.art-section .art-toggle')].filter((b) => b.textContent?.includes('Numerology'))
-    expect(heads.length).toBeLessThanOrEqual(1)
+    const parts = () => ({ text: box.textContent!, arts: everySaid('.art-section .art-head h2') })
+    showRead('main')
+    openFolds('.read-extra')
+    const main = parts()
+    showRead('others')
+    openFolds('.mp-other')
+    const others = parts()
+    expect(main.text).toContain('Thai tradition')
+    expect(others.text).toContain('Western tradition')
+    expect(main.text + others.text).not.toContain('Zi Wei')
+    expect([...main.arts, ...others.arts].filter((x) => x.includes('Numerology'))).toHaveLength(1)
   })
 })
 
 describe('Home says what Today says', () => {
-  it.each(ORDER.culture)('%s on its own: the same grade, and no count of arts', async (art) => {
+  const home = () => said('.yd-head .moo-grade')
+  const today = () => said('.agree-head-line .agree-badge')
+  it.each(ORDER.culture)('%s on its own: the same grade, and no count of arts', (art) => {
     save(`art:${art}`)
-    await showHome()
-    const home = box.querySelector('.moo-grade')?.textContent
+    const mine = showHome()
+    const grade = home()
     const text = show(<TodayPage />)
-    const today = box.querySelector('.agree-head-line .agree-badge')?.textContent
-    expect(home).toBeTruthy()
-    expect(today).toBe(home)
-    expect(text).not.toMatch(/\b\d+ of 1\b|arts together|Only one tradition/)
+    expect(grade).toBeTruthy()
+    expect(today()).toBe(grade)
+    for (const t of [mine, text]) expect(t).not.toMatch(/\b\d+ of 1\b|arts together|Only one tradition/)
   })
-  it('combined, both show the same verdict', async () => {
-    save('all', true)
-    await showHome()
-    const home = box.querySelector('.moo-grade')?.textContent
-    show(<TodayPage />)
-    expect(box.querySelector('.agree-head-line .agree-badge')?.textContent).toBe(home)
+  it.each([['all', true], ['mix:thai+chinese', true], ['world', true], ['world', false], ['mix:western+thai+chinese', false]] as const)('%s (combined: %s): the same verdict today and tomorrow', (lens, combine) => {
+    save(lens, combine)
+    for (const day of ['Today', 'Tomorrow']) {
+      showHome()
+      press(day, '.day-tabs button')
+      const grade = home()
+      expect(grade, day).toBeTruthy()
+      show(<TodayPage />)
+      press(day, '.day-tabs button')
+      expect(today(), day).toBe(grade)
+    }
   })
-  it('several arts not combined: the card names whose answer it shows, and lists every art', async () => {
+  it('several arts not combined: the card names whose answer it shows, and lists every other art', () => {
     save('mix:chinese+korean+japanese')
-    await showHome()
-    const said = [...box.querySelectorAll('.moo-luck-arts li')].map((x) => x.textContent).join(' ')
-    for (const a of ['Japanese', 'Zi Wei', 'Korean', 'Feng shui']) expect(said).toContain(a)
+    showHome()
+    const others = [...box.querySelectorAll('.mp-others-fold li')]
+    const names = others.map((x) => x.querySelector('b')!.textContent!)
+    for (const a of ['Japanese', 'Zi Wei', 'Korean', 'Feng shui']) expect(names.join(' ')).toContain(a)
     // One art's answer at a time, never an unlabelled verdict for all of them.
     const pick = box.querySelector<HTMLSelectElement>('.yd-by select')!
-    expect(pick).toBeTruthy()
-    const line = [...box.querySelectorAll('.moo-luck-arts li')].find((x) => x.textContent!.includes(pick.selectedOptions[0].textContent!))!
-    expect(line.querySelector('.moo-grade')!.textContent).toBe(box.querySelector('.yd-head .moo-grade')!.textContent)
+    expect(pick.value).toBe('bazi')
+    expect(names).not.toContain(pick.selectedOptions[0].textContent)
+    const bazi = home()
+    const line = others.find((x) => x.querySelector('b')!.textContent!.includes('Japanese'))!
     act(() => {
       pick.value = 'ninestar'
       pick.dispatchEvent(new Event('change', { bubbles: true }))
     })
-    expect(localStorage.getItem('bazi.homeArt.v1')).toBe('"ninestar"')
-    const home = box.querySelector('.yd-head .moo-grade')!.textContent
-    save('art:ninestar')
-    show(<TodayPage />)
-    expect(box.querySelector('.agree-head-line .agree-badge')?.textContent).toBe(home)
+    expect(said('.day-looking')).toContain('not your main one')
+    const grade = home()
+    expect(line.querySelector('.mp-stand')!.textContent).toBe(grade)
+    // Only a look: the next visit is back on the main one.
+    showHome()
+    expect(home()).toBe(bazi)
+    for (const [art, was] of [['ninestar', grade], ['bazi', bazi]]) {
+      save(`art:${art}` as Lens)
+      show(<TodayPage />)
+      expect(today(), art).toBe(was)
+    }
+  })
+})
+
+/** What stands on the days' card, on Good days and on the question page. */
+const daysSaid = () => ({
+  by: said('.ap-by'),
+  days: everySaid('.ap-best .ap-date'),
+  times: everySaid('.ap-best .ap-time'),
+})
+/** The question page, on one of its smaller questions. */
+function showAsk(id: QuestionId, sub: SubId) {
+  askQuestion(id)
+  show(<AskPage {...page} />)
+  press(ASK.en.ask.sub[sub], '.ap-subs button')
+}
+
+describe('one question has one answer, wherever it is asked', () => {
+  afterEach(clearGoodDaysAsk)
+  const CHOICES: [lens: Lens, combine: boolean][] = [['culture:thai', false], ['culture:western', false], ['mix:western+thai+chinese', false], ['world', false], ['mix:thai+chinese', true], ['world', true]]
+  const firstOn = (s: SubjectId) => QUESTIONS.find((q) => q.subject === s)!
+  /** How one side of life stands: the words of the answer, what the first art says, and the months. */
+  async function onReadings(s: SubjectId) {
+    askSubject(s)
+    show(<ReadPage onEdit={() => {}} />)
+    // The months come just after the answer.
+    await act(() => new Promise((r) => setTimeout(r, 60)))
+    return { head: said('.subject-answer .subject-head'), first: said('.subject-view > .subject-art'), months: everySaid('.subject-answer .subject-months li').map((x) => x.split(': ')[1]) }
+  }
+  function onQuestion(s: SubjectId) {
+    const q = firstOn(s)
+    showAsk(q.id, q.subs[0])
+    return { head: said('.ap-lead .subject-head'), first: said('.ap-lead > p:not(.subject-head)'), months: everySaid('.ap-months li').flatMap((x) => x.split(': ')[1] ?? []) }
+  }
+
+  it.each(CHOICES)('how each side of life stands: the question page and Readings, on %s (combined: %s)', async (lens, combine) => {
+    save(lens, combine)
+    askQuestion('any')
+    show(<AskPage {...page} />)
+    const marks = SUBJECTS.map((s) => said(`[aria-labelledby="ap-${firstOn(s).id}"] .mp-stand`))
+    for (const [i, s] of SUBJECTS.entries()) {
+      const read = await onReadings(s)
+      const asked = onQuestion(s)
+      expect(asked.head, s).toBe(read.head)
+      // Its card on the first view has the word that the main tradition's own card has on Readings.
+      if (!combine && marks[i]) expect(read.first, s).toContain(marks[i])
+      if (!combine) expect(read.first, s).toContain(asked.first)
+    }
+  }, 60_000)
+  it.each(CHOICES)('how a side of life stands: the bar in Life at a glance and what a tap on it opens, on %s (combined: %s)', (lens, combine) => {
+    save(lens, combine)
+    showRead('all')
+    const bars = [...box.querySelectorAll('.glance-row')].map((x) => [x.querySelector('.glance-name')!.textContent!, x.querySelector('.glance-word')!.textContent!])
+    for (const [name, word] of bars) {
+      showRead('all')
+      act(() => [...box.querySelectorAll<HTMLElement>('.glance-row')].find((x) => x.querySelector('.glance-name')!.textContent === name)!.click())
+      expect(said('.subject-answer h2')).toBe(name)
+      const w = SUBJECT_WORDS.en
+      const s = SUBJECTS.find((x) => w.name[x] === name)!
+      const head = (['easy', 'mixed', 'care', 'split'] as const).find((k) => w.head[s][k] === said('.subject-answer .subject-head'))
+      expect(head === 'split' ? 'Split' : head && w.ease[head], name).toBe(word)
+    }
+  })
+  it.each(CHOICES)('which months help: the question page and Readings, on %s (combined: %s)', async (lens, combine) => {
+    save(lens, combine)
+    for (const s of SUBJECTS) {
+      const read = await onReadings(s)
+      expect(onQuestion(s).months, s).toEqual(read.months)
+    }
+  }, 60_000)
+  it.each(CHOICES)('which day is best: the question page and Good days, on %s (combined: %s)', (lens, combine) => {
+    save(lens, combine)
+    for (const [q, sub] of [['job', 'newjob'], ['health', 'surgery'], ['bigday', 'marry']] as const) {
+      showAsk(q, sub)
+      if (q === 'bigday') press('Bob', '.ap-part button')
+      const asked = daysSaid()
+      expect(asked.days.length, sub).toBeGreaterThan(0)
+      // What "Search more days" on the question page asks Good days for.
+      askGoodDays({ purpose: PURPOSE[sub], from: '2026-12-22', days: 60, with: q === 'bigday' ? 'p1' : undefined })
+      show(<GoodDaysView />)
+      expect(asked, sub).toEqual(daysSaid())
+    }
+  }, 60_000)
+  it.each(CHOICES)('how two people match: the question page and Compatibility, on %s (combined: %s)', (lens, combine) => {
+    save(lens, combine)
+    showAsk('together', 'register')
+    press('Bob', '.ap-part button')
+    const asked = everySaid('.ap-part:not(.ap-lead) > p')[0]
+    show(<MatchPage />)
+    // Combined, Compatibility answers for all the arts together; else the main tradition does, with its own score.
+    const answer = combine ? said('.mt-summary > p')! : said('.mt-headline b')!
+    expect(asked).toContain(answer.split('.')[0])
+    expect(asked).toContain(combine ? /average score is (\d+)/.exec(answer)![1] : `${said('.mt-num')} out of 100`)
+  })
+})
+
+describe('the main tradition says beside the others what it says alone', () => {
+  // The choice of a main one is kept for the visit.
+  afterAll(() => setMain('chinese'))
+  afterEach(clearGoodDaysAsk)
+  /** The same page with everything chosen and this tradition as the main one, then with its first art alone. */
+  function both<T>(c: (typeof GROUPS)[number]['id'], el: () => React.ReactElement, read: () => T): [T, T] {
+    save('world')
+    setMain(c)
+    show(el())
+    const beside = read()
+    save(`art:${mainArtOf(ORDER.culture, c)}` as Lens)
+    show(el())
+    return [beside, read()]
+  }
+  const cultures = GROUPS.map((g) => g.id)
+  it.each(cultures)('%s, on My day', (c) => {
+    // The good hours are the first row; the Thai holy days come after them for anyone with Thai in the choice.
+    const [beside, alone] = both(c, () => <HomePage {...page} />, () => [said('.yd-head'), said('.day-ban'), everySaid('.day-wear li'), said('.day-avoid'), said('.day-rows dd')])
+    expect(beside[0]).toBeTruthy()
+    expect(beside).toEqual(alone)
+  })
+  it.each(cultures)('%s, on Good days', (c) => {
+    const [beside, alone] = both(
+      c,
+      () => {
+        askGoodDays({ purpose: 'contract', from: '2026-12-22', days: 30 })
+        return <GoodDaysView />
+      },
+      daysSaid,
+    )
+    expect(beside.days.length).toBeGreaterThan(0)
+    expect(beside).toEqual(alone)
+  })
+  const year = () => ({
+    stands: [...box.querySelector('.ya-year')!.querySelectorAll('p:not(.ya-next)')].map((x) => x.textContent),
+    months: everySaid('.ya-month-head'),
+  })
+  const mainArt = (c: (typeof cultures)[number]) => mainArtOf(ORDER.culture, c)!
+  it.each(cultures.filter((c) => hasSlot(mainArt(c), 'yearAhead') && !yearOnly(mainArt(c))))('%s, on Year ahead', (c) => {
+    const [beside, alone] = both(c, () => <YearAheadPage />, year)
+    expect(beside.months).toHaveLength(12)
+    expect(beside).toEqual(alone)
+  })
+  it.each(cultures.filter((c) => yearOnly(mainArt(c))))('%s, which names the year and no month, calls no month “nothing special” on Year ahead', (c) => {
+    save('world')
+    setMain(c)
+    show(<YearAheadPage />)
+    // The others do mark the months, and on its own it says nothing of them.
+    expect(everySaid('.ya-month .mp-stand').length).toBeGreaterThan(0)
+    expect(everySaid('.ya-month-line').filter((x) => x === YEARAHEAD_PAGE_WORDS.en.quietMonth)).toEqual([])
+  })
+  it.each([
+    ['mix:javabali+thai+western', 'western', 'Western'],
+    ['mix:javabali+thai', 'thai', 'Thai'],
+  ] as const)('a main tradition with no months for the year, on %s: the page says whose stand in their place', (lens, art, name) => {
+    save(lens)
+    setMain('javabali')
+    const text = show(<YearAheadPage />)
+    const beside = year()
+    save(`art:${art}`)
+    show(<YearAheadPage />)
+    expect(beside).toEqual(year())
+    expect(text).toContain(`Java and Bali has no monthly reading for these details, so this is the ${name} one.`)
+  })
+  it.each(cultures)('%s, on Compatibility', (c) => {
+    const [beside, alone] = both(c, () => <MatchPage />, () => ['.mt-headline', '.mp-score', '.mt-points'].map(said))
+    expect(beside[0]).toBeTruthy()
+    expect(beside).toEqual(alone)
   })
 })
 
@@ -118,16 +330,25 @@ describe('Compatibility with one art', () => {
   it.each(ORDER.culture)('%s: the headline is the card’s, with no average of one art', (art) => {
     save(`art:${art}`)
     const text = show(<MatchPage />)
-    const head = box.querySelector('.mt-summary .mt-tone')?.textContent
-    // Mahabote, the Tibetan art and Java give a sentence and no mark (ArtMatch.noMark): no badge on the answer or on its card.
+    const card = box.querySelector('.mt-art')!
+    const tone = card.querySelector('.mt-tone')
+    // Mahabote, the Tibetan art and Java give a sentence and no mark (ArtMatch.noMark): no badge on the answer.
     if (art === 'mahabote' || art === 'tibetan' || art === 'javabali') {
-      expect(head).toBeUndefined()
-      expect(box.querySelector('.mt-art .mt-tone')).toBeNull()
+      expect(tone).toBeNull()
       expect(text).toMatch(/names the kind of tie you have and gives no score|in four parts of life and gives no score/)
-    } else expect(head).toBeTruthy()
-    act(() => box.querySelectorAll('details').forEach((d) => (d.open = true)))
-    const card = box.querySelector('.mt-art .mt-tone')?.textContent
-    if (card) expect(card).toBe(head)
+    } else {
+      expect(tone).not.toBeNull()
+      // The headline, the badge and the colours are of one mark.
+      const [mark] = [...tone!.classList].filter((x) => x !== 'mt-tone')
+      expect(card.classList).toContain(`mt-${mark}`)
+      expect(card.querySelector('.mt-headline b')!.textContent!.length).toBeGreaterThan(3)
+      const bar = card.querySelector('.mt-fill')
+      if (bar) expect(bar.classList).toContain(mark)
+    }
+    expect(box.querySelectorAll('.mt-bar-row')).toHaveLength(1)
+    // One art is the whole answer: no second card, and no verdict of several.
+    expect(box.querySelectorAll('.mt-art')).toHaveLength(1)
+    expect(box.querySelector('.mt-summary')).toBeNull()
     expect(text).not.toMatch(/of 1 arts|the arts are split|average score/i)
   })
 })
@@ -163,10 +384,11 @@ describe('other arts stay out', () => {
   })
   it('Readings shows no element guide or other art’s colours for a Hindu choice', () => {
     save('art:vedic')
-    const text = show(<ReadPage onEdit={() => {}} />)
-    expect(text).not.toContain('Using your elements')
+    expect(showRead('life')).not.toContain('Using your elements')
+    openFolds('.read-lucky')
+    expect(everySaid('.lucky-page h3')).toEqual(['Indian planet colours'])
     save('art:bazi')
-    expect(show(<ReadPage onEdit={() => {}} />)).toContain('Using your elements')
+    expect(showRead('life')).toContain('Using your elements')
   })
   it('the Chinese almanac’s words show on Good days only when it is read', () => {
     const purpose = PURPOSES.find((p) => p.terms.length)!
@@ -177,19 +399,25 @@ describe('other arts stay out', () => {
   it('stones follow the choice, with a way to show all, and change with it', () => {
     save('culture:indian')
     show(<CharmsPage />)
-    // The page opens on the charms since J34; they keep to the choice too (finder.test.tsx).
+    // The charms keep to the choice too (finder.test.tsx).
+    press('Charms', '[role="tab"]')
+    showAll()
     const charms = CHARMS.filter((c) => c.origins.includes('indian')).length
     expect(box.querySelectorAll('.shelf-card').length).toBe(charms)
-    act(() => [...box.querySelectorAll('button')].find((b) => b.textContent!.includes('Stones'))!.click())
+    press('Stones', '[role="tab"]')
+    showAll()
     const text = box.textContent
     const n = filterStones(STONES, null, null, 'indian').length
     expect(box.querySelectorAll('.shelf-card').length).toBe(n)
     expect(text).toContain('Show all')
-    act(() => [...box.querySelectorAll('button')].find((b) => b.textContent === 'Show all')!.click())
+    press('Show all')
+    showAll()
     expect(box.querySelectorAll('.shelf-card').length).toBe(STONES.length)
     act(() => setLens('culture:chinese'))
+    showAll()
     expect(box.querySelectorAll('.shelf-card').length).toBe(filterStones(STONES, null, null, 'chinese').length)
     act(() => setLens('culture:korean'))
+    showAll()
     expect(box.querySelectorAll('.shelf-card').length).toBe(STONES.length)
     expect(box.textContent).toContain('nothing here from the Korean tradition yet')
   })

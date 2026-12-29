@@ -23,21 +23,24 @@
 
 ## Home
 
-`src/pages/home/HomePage.tsx`: the cow's hello, the "Your day" card, five tiles by what people come with, the season, then every page by name ("Everything in Holy Moo"), and one line to the app and its updates.
+`#home` and `#today` are one page with two tabs (`src/shared/day/OneToday.tsx`): "My day" (`MyDay.tsx`) and the whole of Today. Both addresses work, and `HomePage.tsx` only opens the first tab.
 
-- **Tiles by need** (`NEEDS`): a big day opens Good days, a worry Places to pray, a dream Dream meanings, "Us two" Compatibility, the year Year ahead. They are plain links, with nothing filled in for the person.
-- **The list of pages** shows a picture and a name, no description. The descriptions (`note`) still stand on the More page.
-- **App and updates** is on Settings. Home's button calls `askAppCard()` (`src/install/appCardAsk.ts`), so Settings opens at the card.
-- **The hours as a graph:** `src/pages/today/HoursGraph.tsx`, from `slotsOf` in `dayCard.ts`, the same hours Today lists. Height says good, mixed or needs care as well as colour. An art that reads no hours has no graph.
+- **My day, from the top:** the cow's hello, the day in a sentence, money, work and love, what to wear, the hours as a graph, the good hours still to come, the next วันพระ. Then "What the others say", one fold with the rest of the card (`YourDayRows.tsx` and the reasons), the wide button to Good days, "What's on your mind?", the season, and one line about the app and its updates.
+- **Good days' button** (`AllGoodDays.tsx`) is wide and filled, and names no single matter: it opens a big section (Po, 29 December 2026). "What's on your mind?" (`OnYourMind.tsx`) opens `#ask`, a dream or a place to pray.
+- **What to wear** is the day's own colour, without any the person should skip (`colours.ts`). Their birth-day colours are for things they keep, and stand in the fold with the whole table.
+- **The hours as a graph:** `src/pages/today/HoursGraph.tsx`, from `slotsOf` in `dayCard.ts`, the same hours Today lists. Height says good, mixed or needs care as well as colour. An art that reads no hours has no graph. It is open without a press (Po, 29 December 2026).
+- **Every page by name** is on More (`MoreList.tsx`), in five groups with a search. A new page goes into a group in `moreGroups.ts`, or it lands in the last one.
+- **A Wednesday birth with no time** is asked "day or night?" once (`WednesdayCard.tsx`), because the colours turn on it. The answer is kept as a guessed time.
+- **App and updates** is on Settings. Home's line calls `askAppCard()` (`src/install/appCardAsk.ts`), so Settings opens at the card.
 
-- **Card:** `src/pages/today/YourDay.tsx`. It takes its answer from `dayAnswer.ts`, as Today does, with Today's saved purpose, place and hidden arts, so the two can't disagree. Words: `yourDayWords.ts` / `.th.ts`.
+- **Where the card's facts come from:** `dayAnswer.ts`, as Today's do, with Today's saved purpose, place and hidden arts, so the two can't disagree. Words: `yourDayWords.ts` / `.th.ts` and `src/shared/day/words.ts`.
 - **What it says:** `dayCard.ts`, facts only.
   - `dayActs`: the best-scoring topic the arts call good gives "Do today"; the worst topic they call avoid gives "Leave for another day". Ties take turns by day of the month. When every topic is the same the lines are general. A purpose picked on Today comes first. Health is the last thing told to wait, and its line says to see a doctor as usual if ill. The lines are ordinary advice we wrote, two for each topic; they are not quoted from any art.
   - `dayHours`: the good stretches still to come (two at most), from the same `combinedSlots` as Today. Stretches under 10 minutes apart are told as one.
   - `dayLucky`: colours and numbers of the first art in the choice that has them (the person's own tradition first). Western and Nine Star Ki have no colours for a day, so their lifelong one shows. Zi Wei, Korean and feng shui have none, so the row is left out.
-- **All the colours** (Po, 23 December 2026): `dayLucky().all` opens in place from the card (`YourDayRows.tsx`). Keep it one tap away: it is what many Thai readers come for.
+- **All the colours** (Po, 23 December 2026): `dayLucky().all`, in a fold of the card. Keep it one tap away: it is what many Thai readers come for.
 - **Direction:** the registry slot `dayDirection` (`src/lucky/direction.ts`): Chinese 財神, Nine Star Ki 吉方位, feng shui's Ming Gua directions with no bad star. The feng shui list of bad stars matches the "travel" list in `flyingstars/goodDays.ts`: change both together.
-- **Several arts, not combined:** the card shows one art, picked in a menu (`bazi.homeArt.v1`; Thai first for Thai readers).
+- **Several arts, not combined:** the card shows the main tradition's art (`what-to-see.md`). `bazi.homeArt.v1`, the art once picked in a menu here, is only read to work out the main one for somebody who never chose.
 - **Next good day** (`nextGoodDay.ts`): the first day in the next 30 that the chosen arts grade Good or better. **Next good hours** (`nextGoodHours.ts`): up to 14 days ahead, in waking hours. `readsHours` says whether an art reads single hours.
 - **Holy days:** `holyToday.ts` loads the festivals after the card; วันพระ from suriyayatra, only when Thai is in the choice.
 - **Season** (`season.ts`, `SeasonCard.tsx`): one for a date. New Year 1 December to 7 January; ตรุษจีน and ปีชง from 60 days before Chinese New Year to 15 days after (60 is when `startYear` in `chong.ts` turns to the new year: change both together); สงกรานต์ 1 to 15 April; planet moves for Thai. When two meet, the nearer day wins.
@@ -50,7 +53,7 @@ Until somebody's birth date is saved, every page and link shows one welcome scre
 - `noOneYet(people)` in `src/people/people.ts` decides. `App.tsx` then draws `SavedNotes` and `src/pages/welcome/WelcomePage.tsx` in place of the header, bars and page. A new page needs nothing for this.
 - The address is left alone, so the page the link asked for opens next. When the last person is removed it becomes `#home`.
 - The form holds what is typed until the button is pressed, then calls `startWith(form, given)`: the empty person's own record is filled, so anything saved under it stays. `given` says whether sex and place were chosen.
-- The second step asks which traditions to see (`what-to-see.md`). Nobody is saved until its button is pressed, so nobody gets past it. Back, in the page, the browser or Android, returns to the birth date with everything typed.
+- The second step asks for one main tradition, with the list to tick several a link further on (`what-to-see.md`). Nobody is saved until its button is pressed, so nobody gets past it. Back, in the page, the browser or Android, returns to the birth date with everything typed.
 - `NewApkCard` stands above it as well as on Home.
 - A test that draws `<App />` saves a person first.
 

@@ -32,9 +32,6 @@ export interface GooddaysPageWords {
   bangkokPlace: string
   goodDayFinder: string
   goodOrFairDays: (length: string | number, length2: string | number) => string
-  showBest10: string
-  showEveryDayBest: string
-  showEveryDay: string
   marksKey: string
   allArtsTogetherSearches: (MAX_ALL: string | number) => string
   searchesUpToDays: (MAX_ONE: string | number) => string
@@ -73,7 +70,6 @@ export interface GooddaysPageWords {
   bestDays: string
   /** Above the purpose, on the picture to share. */
   bestDaysFor: string
-  noGoodDay: (days: number) => string
   everyDay: string
   everyDayNote: string
   hideEveryDay: string

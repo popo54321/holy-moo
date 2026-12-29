@@ -10,7 +10,7 @@ One choice for the whole app: everything, traditions, single arts, or any mix (`
 - **`all` is the first nine arts, for good; `world` is every art.** Both are called "Everything" (Po, 23 December 2026), and the button saves `world`. Use `isWide(lens)`, never `lens === 'all'`. Any choice that holds the first nine goes by that name (`holdsFirstNine`).
 **What a chosen culture holds** (`artsIn` in `lens.ts`): for the first six cultures, their arts among the first nine, for good. A later art stands beside its culture: `mix:japanese+art.sukuyo`, so a new art never joins somebody who didn't ask for it. A culture that comes later holds all its arts. A tap on a culture in the panel ticks its later arts too, where the person can see them.
 - **Combine the arts** is off at first and shows only when the choice holds more than one art. Off: each art answers by itself (`EachOnItsOwn`), and Home and Today give no single verdict. On: see `combine.md`.
-- **First launch.** After the birth date, the welcome screen asks everyone which traditions to see (Po, 25 December 2026): `ChooseTraditions.tsx` in `src/pages/welcome/`. One flat list, any number, or Everything; Thai stands first and ticked for Thai readers. `pickedLens` turns the ticks into a choice. Somebody who has chosen before isn't asked. `LensWelcome`, the card above the pages, is for English readers who were here before that step, or whose people came from a file without a choice.
+- **First launch.** After the birth date, the welcome screen asks for one main tradition (`src/shared/day/ChooseMain.tsx`); Thai stands first for Thai readers. "Pick several" is a link to the list with ticks, as before. Somebody who has chosen before isn't asked. `LensWelcome`, the card above the pages, is for English readers who were here before that step, or whose people came from a file without a choice.
 - A new choice opens the page afresh (`main` is keyed by language and choice), except on Settings, where the person is still ticking (`mainKey` in `App.tsx`).
 - Drawn to a string with no browser, the choice is Everything, combined. Tests set it with `choose(…)` from `src/testing/page.tsx`.
 - Numerology belongs to Western, and Readings also shows it for Thai (`CULTURE_EXTRA`), because it reads the Thai way too.
@@ -20,6 +20,17 @@ One choice for the whole app: everything, traditions, single arts, or any mix (`
 
 **The card for a new art:** `NewArtCard.tsx` on Home, with the answers in `newArts.ts` under the key `bazi.newArts.v1` (`{"<art>": "added" | "left"}`). There is no list to keep: every art after `FIRST_NINE` in `ORDER.culture` gets a card until it is answered. Its text comes from the art's own `name` and the first three lines of `goodAt` in `systems.ts` and `systems.th.ts`, so write those three lines for someone who has never heard of the art. It waits for the first-launch question. Someone on `world` sees "Keep it" and "Leave it out". Ticking every art by hand never saves `world`; only the Everything button does.
 - When no chosen art does what a page is for, the page shows `NoSlot.tsx` ("… doesn't compare two people").
+
+## The main tradition
+
+One of the chosen traditions answers first on every page; the others stand under it (`src/shared/main/`). A real user told Po that choosing too many arts at once is confusing. There is no limit on how many can be chosen, because even three disagree with each other on more than half of days.
+
+- `mainCulture(lens, lang)` in `main.ts` is the only place that decides which: the one picked (`bazi.main.v1`), else what the person had before, in this order: the art Home showed, the tradition they follow, Thai for a Thai reader, the first ticked. So somebody who used the app before December 2026 loses no choice and need not pick. `MainNow.tsx` tells them once on Home.
+- `useMain().artOf(names)` is the main tradition's art among those a page has, or null when it has none there. Then a sibling art or the first of the others leads, and the page names it.
+- **`Others.tsx`** is "What the others say": how many agree, who says the opposite in the open, and each one's own words in the fold. "Keep them open" is in What to see.
+- With **Combine the arts** on, one combined answer leads and nothing here changes it. The main tradition never changes a grade or a sum.
+- `PageTabs.tsx` (tabs inside a page; `askTab` opens one from elsewhere) and `ShortList.tsx` (a long list that starts short) are for any page.
+- One question, one answer: `src/shared/lens/oneAnswer.test.tsx` holds the pages to it.
 
 ## Customs
 

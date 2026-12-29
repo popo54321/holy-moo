@@ -116,6 +116,8 @@ describe('a page with an art that loads on its own', () => {
     arrive()
     await until(() => !!main().querySelector('.read-page'))
     expect(main().querySelector('.moo-loading')).toBeNull()
+    // Its own reading is on the tab of its tradition.
+    await act(async () => [...main().querySelectorAll<HTMLButtonElement>('[role=tab]')].find((t) => t.textContent === 'Japanese')!.click())
     expect(main().textContent).toContain('The pretend headline')
     await act(async () => main().querySelector<HTMLButtonElement>('#art-pretend .art-toggle')!.click())
     expect(main().textContent).toContain('The pretend reading')

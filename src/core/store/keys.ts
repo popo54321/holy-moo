@@ -3,6 +3,8 @@
 // there. All start with `bazi.` except the Bazi calendar's `bazi-calendar-settings`.
 // No React here, and no imports: the plain-Node calendar script may load this file.
 export const KEYS = {
+  /** The tradition whose answer comes first on every page (src/shared/main/main.ts), and whether the others stay open. Missing means worked out from the older choices. */
+  main: 'bazi.main.v1',
   // People and charts
   people: 'bazi.people.v1',
   /** The single chart form kept before saved people; read once and moved into people. */
@@ -60,6 +62,8 @@ export const KEYS = {
   /** The phone numbers, plates and house numbers a person is comparing on Lucky numbers, per person. Bank accounts are never kept. Added 22 December 2026 (J27). */
   numberLists: 'bazi.numberLists.v1',
   goodDaysArt: 'bazi.goodDaysArt',
+  /** What was looked for last in Good days: the matter, for whom, when and which hours. */
+  goodDaysSearch: 'bazi.goodDaysSearch.v1',
   today: 'bazi.today.v1',
   yearAhead: 'bazi.yearahead.v1',
   match: 'bazi.match.v1',

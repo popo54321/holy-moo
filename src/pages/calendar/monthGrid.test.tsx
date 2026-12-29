@@ -26,6 +26,9 @@ function show(lang: 'en' | 'th', lens: Lens, combine = false) {
 const cell = (n: number) => box.querySelectorAll<HTMLButtonElement>('.mg-day')[n - 1]
 const trad = (n: number) => cell(n).querySelector('.mg-trad')?.textContent
 const label = (n: number) => cell(n).querySelector('.mg-label')?.textContent
+/** The lotus of a Buddhist holy day, and the day's name for a screen reader. */
+const lotus = (n: number) => cell(n).querySelector('.mp-holy')?.textContent
+const said = (n: number) => cell(n).getAttribute('aria-label')
 const pills = () => [...box.querySelectorAll('.mg-from button')].map((b) => b.textContent)
 const button = (text: string) => [...box.querySelectorAll('button')].find((b) => b.textContent?.trim() === text)!
 const sheet = () => box.querySelector('.mg-sheet')
@@ -54,8 +57,14 @@ describe('Calendar month grid', () => {
     expect(label(31)).toBe('Ōmisoka +1')
     act(() => button('Thai').click())
     expect(trad(14)).toBe('waxing 5')
-    // The 17th is a holy day too, but Saturnalia starts then, and a festival has the label first (J67).
-    expect(label(9)).toBe('Holy day')
+    // A holy day has a lotus, said in words to a screen reader, and the key to it stands under the grid.
+    expect(lotus(9)).toBe('🪷')
+    expect(said(9)).toContain('Buddhist holy day')
+    expect(lotus(10)).toBeUndefined()
+    expect(box.querySelector('.mp-holy-list h4')!.textContent).toBe('🪷 Buddhist holy days this month')
+    // The 17th is a holy day too, and Saturnalia starts then: the festival has the label (J67) and the lotus stays.
+    expect(label(17)).toContain('Saturnalia')
+    expect(lotus(17)).toBe('🪷')
     act(() => button('Western').click())
     expect(trad(24)).toBe('🌕')
     act(() => button('Korean').click())
@@ -74,14 +83,24 @@ describe('Calendar month grid', () => {
     expect(box.querySelector('.mg-from')).toBeNull()
     expect(trad(14)).toBe('ขึ้น๕ค่ำ')
     expect(trad(10)).toBe('เดือนอ้าย')
-    expect(label(17)).toBe('วันพระ')
+    expect(lotus(17)).toBe('🪷')
+    expect(said(17)).toContain('วันพระ')
+    expect(box.querySelector('.mp-holy-list h4')!.textContent).toBe('🪷 วันพระในเดือนนี้')
     expect(box.querySelector('.mg-clash')).toBeNull()
     expect(box.querySelector('.plan-how')).toBeNull()
     expect(box.querySelector('.mg-legend')!.textContent).toContain('จุดสีมาจากดวงไทยของคุณ')
     // The dots come from Thai astrology alone, a day at a time.
     for (let k = 0; k < 400 && box.querySelectorAll('.mg-dot').length < 31; k++) await act(() => sleep(50))
     expect(box.querySelectorAll('.mg-dot')).toHaveLength(31)
-    expect(box.querySelector('.plan-best h4')!.textContent).toBe('วันดีที่สุดของเดือนนี้')
+    // The best days are those still to come, today counted; the ones already gone wait in a line under them.
+    const best = box.querySelector('.plan-best')!
+    const daysIn = (el: Element) => [...el.querySelectorAll(':scope > ul .mg-link')].map((b) => Number(/\d+/.exec(b.textContent!)![0]))
+    expect(best.querySelector('h4')!.textContent).toBe('วันดีที่สุดที่ยังมาไม่ถึง')
+    expect(daysIn(best).length).toBeGreaterThan(0)
+    expect(daysIn(best).every((n) => n >= 15 && !!cell(n).querySelector('.mg-dot.good'))).toBe(true)
+    const gone = best.querySelector('details')!
+    expect(daysIn(gone)).toEqual(Array.from({ length: 14 }, (_, k) => k + 1).filter((n) => cell(n).querySelector('.mg-dot.good')))
+    expect(gone.querySelector('summary')!.textContent).toBe(`วันดีที่ผ่านไปแล้ว ${daysIn(gone).length} วัน`)
   }, 60000)
 
   it('keeps J15’s clash marks and best days when Chinese is in the choice', async () => {

@@ -17,7 +17,6 @@ const EN: MonthdaysWords = {
   none: 'No usable day is left this month. Try the next one.',
   restOfMonth: 'From today to the end of the month.',
   mine: 'Find days that suit me',
-  mineNote: 'This list doesn’t look at your birth date. A day on it can still be your unlucky weekday.',
   yearDays: (month) => `Lucky and unlucky weekdays, ${month}`,
   yearDaysNote: 'Each Thai year, changing on 16 April, has its own.',
   kala: {

@@ -13,14 +13,11 @@ export interface HomePageWords {
   /** The heading over the card, for the day it shows. */
   luck: Record<DayView, (name: string) => string>
   generalReading: string
-  seeToday: string
   enterBirthDetails: string
   entertainmentOnly: string
   /** Over the tiles by need, and each tile. */
   needTitle: string
   need: Record<HomeNeed, { label: string; note: string }>
-  /** Over the list of every page. */
-  pickTopic: string
   byCulture: string
   /** A culture button's spoken label. */
   cultureReadings: (name: string) => string

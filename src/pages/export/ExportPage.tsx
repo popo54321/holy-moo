@@ -26,6 +26,8 @@ import OneQuestion from './OneQuestion.tsx'
 import '../../systems/themes.css'
 import './export.css'
 import { EXPORT_PAGE_WORDS as W } from './words.ts'
+import { PageTabs } from '../../shared/main/PageTabs.tsx'
+import { READ_WORDS } from '../../shared/read/words.ts'
 
 export default function ExportPage() {
   const who = usePersonChart()
@@ -151,9 +153,8 @@ export default function ExportPage() {
   const toggleArt = (id: ArtId, on: boolean) => update({ arts: ALL_ARTS.filter((a) => (a === id ? on : opts.arts.includes(a))) })
   const pickOnly = (ids: ArtId[]) => update({ arts: ALL_ARTS.filter((a) => ids.includes(a)) })
 
-  return (
-    <div className="export-page">
-      <OneQuestion who={who} />
+  const wholeFile = (
+    <>
       <div className="card">
         <h2>{w.exportForClaude}</h2>
         <p className="small muted">
@@ -207,6 +208,20 @@ export default function ExportPage() {
       {result && (
         <ExportResult parts={result.parts} text={text} copied={copied} stale={stale} copy={copy} saveFile={saveFile} lang={lang} />
       )}
+    </>
+  )
+  const rw = pick(READ_WORDS, lang)
+
+  return (
+    <div className="export-page">
+      <PageTabs
+          page="export"
+          label={rw.exportTabs}
+          tabs={[
+            { id: 'one', label: rw.exportOne, body: () => <OneQuestion who={who} /> },
+            { id: 'file', label: rw.exportFile, body: () => wholeFile },
+          ]}
+        />
     </div>
   )
 }

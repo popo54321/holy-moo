@@ -18,6 +18,7 @@ import { WEEK } from './dayParts.ts'
 import DayOwn from './DayOwn.tsx'
 import { DAILY_WORDS } from './dailyWords.ts'
 import { YOUR_DAY_WORDS } from './yourDayWords.ts'
+import { colourName, dayColours } from '../../shared/day/colours.ts'
 
 /** What the week is asked for: a day's question without its date. `art` is the one art shown when several answer apart. */
 interface WeekAsk extends Omit<DayAsk, 'iso'> {
@@ -83,7 +84,9 @@ function WeekRow({ whole, iso, date, index, own, ask, onOpen }: { whole: DayAnsw
   const daily = dailyOf(answer)
   const lucky = dayLucky(answer, whole.oneAnswer ? luckOrder(lens.arts, own) : answer.arts.map((a) => a.art))
   const hours = wakingSlots(goodStretches(answer, own)).slice(0, 2)
-  const colours = lucky.wear[0]?.colours ?? []
+  // The colour of the day itself: clothes go by the day they are worn.
+  const day = dayColours(answer, lucky.art ? [lucky.art] : [])
+  const colours = day ? day.wear.slice(0, 1).map((x) => x.colour) : (lucky.wear[0]?.colours ?? [])
   return (
     <li>
       <details className="week-day">
@@ -93,7 +96,7 @@ function WeekRow({ whole, iso, date, index, own, ask, onOpen }: { whole: DayAnsw
           <span className="week-bits">
             {colours.length > 0 && (
               <span>
-                <span aria-hidden="true">🎨</span> {colours.map((c) => tr(c.name, lang)).join(lang === 'th' ? ' ' : ', ')}
+                <span aria-hidden="true">🎨</span> {colours.map((c) => (day ? colourName(c, lang, day.avoid) : tr(c.name, lang))).join(lang === 'th' ? ' ' : ', ')}
               </span>
             )}
             {hours.length > 0 && (

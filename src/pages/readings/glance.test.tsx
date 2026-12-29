@@ -3,6 +3,8 @@
 import { act } from 'react'
 import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest'
 import { TEST_PERSON, box, draw, reset, savePeople } from '../../testing/page.tsx'
+import { askTab } from '../../shared/main/tabMemory.ts'
+import { keepSubject } from '../../shared/read/readMemory.ts'
 import ReadPage from './ReadPage.tsx'
 
 vi.mock('../../shared/useInSteps.ts', () => import('../../shared/atOnce.ts'))
@@ -16,6 +18,9 @@ function show(lang: 'en' | 'th', lens: object) {
   localStorage.setItem('bazi.lang.v1', lang)
   localStorage.setItem('bazi.lens.v1', JSON.stringify(lens))
   savePeople(TEST_PERSON)
+  // The page keeps its tab and subject for the visit: each test starts on the overview.
+  askTab('read', 'all')
+  keepSubject('p0', null)
   draw(<ReadPage onEdit={() => {}} />)
 }
 const rows = () => [...box.querySelectorAll<HTMLButtonElement>('.glance-row')]
@@ -34,14 +39,17 @@ describe('Life at a glance', () => {
     expect(box.querySelector('.life-glance')!.textContent).toContain('In short:')
     expect(box.querySelector('.glance-arts')).toBeNull()
     act(() => rows()[3].click())
-    expect(box.querySelector('.subject-chips [aria-pressed="true"]')!.textContent).toBe('Health')
+    expect(box.querySelector('.mp-subject-chips [aria-pressed="true"]')!.textContent).toContain('Health')
+    expect(box.querySelector('.subject-answer h2')!.textContent).toBe('Health')
   })
   it('shows one art at a time when they are not combined', () => {
     show('en', { lens: 'culture:chinese', combine: false, chosen: true })
     const chips = [...box.querySelectorAll('.glance-arts button')]
     expect(chips.map((c) => c.textContent)).toEqual(['Bazi', 'Zi Wei Dou Shu'])
-    // Bazi gives no mark for work, so there is no bar for it.
+    // Whose bars they are is said. Bazi gives no mark for work, so there is no bar for it, and that is said too.
+    expect(box.querySelector('.glance-who b')!.textContent).toBe('Bazi')
     expect(rows().map((r) => r.querySelector('.glance-name')!.textContent)).not.toContain('Work')
+    expect(box.querySelector('.life-glance')!.textContent).toContain('Bazi doesn’t rate work, so there is no bar')
   })
   it('is not there for an art that marks nothing', () => {
     show('en', { lens: 'art:numerology', combine: false, chosen: true })

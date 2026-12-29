@@ -3,7 +3,6 @@
 
 export interface LearnPageWords {
   sections: string
-  onThisPage: string
   wordsToKnow: string
   furtherReading: string
   aboutTheArts: string

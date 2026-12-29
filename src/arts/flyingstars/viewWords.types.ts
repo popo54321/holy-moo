@@ -12,7 +12,6 @@ export interface FlyingstarsViewWords {
   profileReading: string
   yourDirections: string
   name: string
-  facingDegrees: string
   yearBuiltOrMoved: string
   yearExample: string
   save: string

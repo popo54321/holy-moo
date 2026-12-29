@@ -45,9 +45,10 @@ export function BirthYearsPart({ y }: { y: Years }) {
 }
 
 /** Two birth years picked by hand: nothing is saved. */
-export function BirthYearsPicker({ lang }: { lang: Lang }) {
+export function BirthYearsPicker({ lang, mine }: { lang: Lang; /** The year already known, and what to call it. */ mine?: { animal: Branch; label: string; change: string } }) {
   const w = pick(BIRTH_YEARS_WORDS)
-  const [a, setA] = useState<Branch | null>(null)
+  const [a, setA] = useState<Branch | null>(mine?.animal ?? null)
+  const [other, setOther] = useState(!mine)
   const [b, setB] = useState<Branch | null>(null)
   return (
     <section className="card mt-years" data-ask>
@@ -55,7 +56,16 @@ export function BirthYearsPicker({ lang }: { lang: Lang }) {
       <p className="small">{w.pick}</p>
       <div data-no-ask>
         <p className="mt-sub">{w.first}</p>
-        <AnimalButtons value={a} onPick={setA} />
+        {other || !mine ? (
+          <AnimalButtons value={a} onPick={setA} />
+        ) : (
+          <p>
+            <b>{mine.label}</b>{' '}
+            <button type="button" className="link" onClick={() => setOther(true)}>
+              {mine.change}
+            </button>
+          </p>
+        )}
         <p className="mt-sub">{w.second}</p>
         <AnimalButtons value={b} onPick={setB} />
       </div>

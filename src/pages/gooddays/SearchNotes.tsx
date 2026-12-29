@@ -3,6 +3,7 @@ import type { GdPerson } from '../../calendar/gooddays/person.ts'
 import { pick, type Lang } from '../../i18n/lang.ts'
 import type { PersonView } from '../../people/usePerson.ts'
 import { MAX_ALL, MAX_ONE } from '../../calendar/gooddays/choices.ts'
+import { getPeople } from '../../people/people.ts'
 import { GOODDAYS_PAGE_WORDS as W } from './words.ts'
 
 /** Notes on the search: the longest range, and what is left out without a chart or a birth time. */
@@ -22,7 +23,7 @@ export default function SearchNotes({ days, max, all, who, useChart, person, noZ
           {w.needBirthDetails} <a href="#people">{w.addBirthDetails}</a>
         </p>
       )}
-      {who && useChart && !who.isMe && (
+      {who && useChart && !who.isMe && !(getPeople().meId) && (
         <p className="small muted">{w.noOneIsMarked}</p>
       )}
       {!person && (

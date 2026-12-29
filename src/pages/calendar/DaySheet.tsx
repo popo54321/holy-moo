@@ -22,6 +22,8 @@ import { useDialog } from '../../shared/sheet/useDialog.ts'
 import { DayReading } from '../today/TodayPage.tsx'
 import { CALENDAR_PAGE_WORDS } from './words.ts'
 import { termLang } from '../../i18n/termLang.ts'
+import { useMain } from '../../shared/main/main.ts'
+import { READ_WORDS } from '../../shared/read/words.ts'
 
 function Line({ s, lead }: { s: Said; lead?: string }) {
   const [lang] = useLang()
@@ -53,6 +55,9 @@ export default function DaySheet({ iso, culture, cultures, fests, plan, onClose,
   const dates = useMemo(() => (order.split(',') as CultureId[]).map((c) => ({ c, d: tradMonth(c, year, month, lang)[day - 1] })), [order, year, month, day, lang])
   const when = longDate(iso, lang)
   const main = dates[0]?.d
+  // The main tradition's day comes before the Chinese almanac's words.
+  const chosen = useMain()
+  const later = chosen.culture !== 'chinese'
   const body = (
     <>
       <div className="mg-sheet-head">
@@ -68,7 +73,14 @@ export default function DaySheet({ iso, culture, cultures, fests, plan, onClose,
           {main.notes.map((n) => (
             <Line key={n.text} s={n} />
           ))}
-          {dates.slice(1).map(({ c, d }) => d && <Line key={c} s={d.full} lead={mw.culture[c]} />)}
+          {dates.length > 3 ? (
+            <details className="mp-how">
+              <summary>{pick(READ_WORDS, lang).otherDates(dates.length - 1)}</summary>
+              {dates.slice(1).map(({ c, d }) => d && <Line key={c} s={d.full} lead={mw.culture[c]} />)}
+            </details>
+          ) : (
+            dates.slice(1).map(({ c, d }) => d && <Line key={c} s={d.full} lead={mw.culture[c]} />)
+          )}
         </section>
       )}
       {fests.length > 0 && (
@@ -88,11 +100,12 @@ export default function DaySheet({ iso, culture, cultures, fests, plan, onClose,
           <p className="small muted" data-no-ask>{dw.festivalMore}</p>
         </section>
       )}
-      {plan && <ChineseDay d={plan} />}
+      {plan && !later && <ChineseDay d={plan} />}
       <section className="mg-sheet-part">
         <h4>{dw.yourDay}</h4>
         <DayReading iso={iso} askAll />
       </section>
+      {plan && later && <ChineseDay d={plan} />}
     </>
   )
   if (beside)

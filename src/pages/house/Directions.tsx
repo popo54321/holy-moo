@@ -9,7 +9,9 @@ import { usePersonChart } from '../../people/usePerson.ts'
 import { agree, disturbedNow, personDirections, type DirectionRow, type PersonDirections } from '../../sections/house/directions.ts'
 import { openGoodDay, openHouseChart } from './links.ts'
 import { HOUSE_WORDS } from './words.ts'
+import { Fold } from '../../shared/answer/Fold.tsx'
 import { AskAi } from '../../shared/askai/AskAi.tsx'
+import { SHELF_NEW_WORDS } from '../../shared/shelf/words.ts'
 
 /** What this year (and, near its end, next year) leaves disturbed in any home. */
 function Disturbed({ mine }: { mine: string[] }) {
@@ -108,6 +110,79 @@ export function Directions({ go }: { go: (tab: string) => void }) {
         </div>
       </div>
       <AskAi title={w.dirTitle} people={dirs ? undefined : []} />
+    </section>
+  )
+}
+
+/** The four good and four bad directions, with the compass and the homes list right under them. */
+export function DirectionsFirst({ go, onHomes }: { go: (tab: string) => void; onHomes: () => void }) {
+  const [lang] = useLang()
+  const w = useWords(HOUSE_WORDS)
+  const nw = useWords(SHELF_NEW_WORDS).house
+  const { chart, name } = usePersonChart()
+  const dirs = useMemo(() => (chart ? personDirections(chart, lang) : null), [chart, lang])
+  const row = (r: DirectionRow) => (
+    <li key={r.star}>
+      <b>{r.dir}</b>: {r.meaning}{lang === 'th' ? '' : '.'} <span className="muted">{w.dirUse[r.star]}</span> <span className="cn small muted">{r.zh}</span>
+    </li>
+  )
+  return (
+    <section className="card house-dirs" aria-labelledby="house-dirs-title" data-ask>
+      <h3 id="house-dirs-title">🧭 {w.dirTitle}</h3>
+      {dirs ? (
+        <>
+          <p className="small muted">{w.dirFor(name, dirs.solarYear, dirs.male)}</p>
+          <div className="house-dirs-lists">
+            <div>
+              <h4>{w.dirGood}</h4>
+              <ul className="small">{dirs.good.map(row)}</ul>
+            </div>
+            <div>
+              <h4>{w.dirBad}</h4>
+              <ul className="small">{dirs.bad.map(row)}</ul>
+            </div>
+          </div>
+        </>
+      ) : (
+        <p data-no-ask>
+          {w.dirNoChart}{' '}
+          <button className="btn secondary" onClick={() => go('people')}>
+            {w.dirAddDetails}
+          </button>
+        </p>
+      )}
+      <div className="house-actions btn-row" data-no-ask>
+        <button className="btn secondary" onClick={() => go('compass')}>
+          🧭 {w.compassButton}
+        </button>
+        {dirs && (
+          <button className="btn" onClick={onHomes}>
+            {nw.openHomes}
+          </button>
+        )}
+      </div>
+      <AskAi title={w.dirTitle} people={dirs ? undefined : []} />
+    </section>
+  )
+}
+
+/** How to use the directions: what the two kinds mean, the bed and the door, which way the home faces, and this year's sides. */
+export function UsingDirections() {
+  const [lang] = useLang()
+  const w = useWords(HOUSE_WORDS)
+  const { chart } = usePersonChart()
+  const { lens } = useLens()
+  const dirs = useMemo(() => (chart ? personDirections(chart, lang) : null), [chart, lang])
+  return (
+    <section className="card house-dirs" data-ask>
+      {dirs && lensCultures(lens).includes('thai') && <BedAndDoor dirs={dirs} />}
+      <Fold title={w.partTitle} eager>
+        <p className="small">{w.dirIntro}</p>
+        <p className="small">{w.partText}</p>
+        <p className="small muted">{w.dirHowToFace}</p>
+      </Fold>
+      <Disturbed mine={dirs ? dirs.good.map((r) => r.palace) : []} />
+      <AskAi title={w.partTitle} people={dirs ? undefined : []} />
     </section>
   )
 }

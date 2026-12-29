@@ -15,11 +15,14 @@ import { AskAi } from '../../shared/askai/AskAi.tsx'
 import { useLens } from '../../shared/lens/lens.ts'
 import { useTradition } from '../../shared/tradition.ts'
 import { useInSteps } from '../../shared/useInSteps.ts'
-import { artsWithBars, glanceInSteps, LEAST, rowsOfArt, rowsTogether, type GlanceMark, type GlanceRow } from '../../systems/glance.ts'
+import { artsWithBars, GLANCE, glanceInSteps, LEAST, rowsOfArt, rowsTogether, type GlanceMark, type GlanceRow } from '../../systems/glance.ts'
 import { SUBJECT_WORDS } from '../../systems/subjectWords.ts'
 import type { SubjectId } from '../../systems/subjects.types.ts'
+import { groupOfArt } from '../../systems/groups.ts'
 import { systemText } from '../../systems/systems.ts'
 import { READINGS_PAGE_WORDS as W } from './words.ts'
+import { mainFirst, useMain } from '../../shared/main/main.ts'
+import { READ_WORDS } from '../../shared/read/words.ts'
 import './glance.css'
 
 const ICON: Record<SubjectId, string> = { love: '❤️', money: '💰', work: '💼', health: '🌿', family: '🏠' }
@@ -32,7 +35,8 @@ interface Props {
   arts: readonly ArtId[]
   name?: string
   personId: string
-  onSubject: (id: SubjectId) => void
+  /** `art`: whose bar it is, when it isn't the main tradition's. */
+  onSubject: (id: SubjectId, art?: ArtId) => void
 }
 
 /** "Love and money come most easily. Family needs more care and patience." */
@@ -54,6 +58,7 @@ export function LifeGlance({ chart, arts: given, name, personId, onSubject }: Pr
   const s = pick(SUBJECT_WORDS, lang)
   const lens = useLens()
   const [own] = useTradition()
+  const main = useMain()
   const [today] = useState(() => new Date())
   const { birth = name, current, thai, y } = useNameEntry(personId)
   const [picked, setPicked] = useState<ArtId | null>(null)
@@ -65,26 +70,31 @@ export function LifeGlance({ chart, arts: given, name, personId, onSubject }: Pr
   const withBars = artsWithBars(marked, given)
   // One answer when the arts are combined, as in the readings by subject; otherwise an art at a time.
   const together = lens.combined && given.length > 1
-  const art = picked && withBars.includes(picked) ? picked : (withBars.find((a) => ART_BASE[a].tradition === own) ?? withBars[0])
+  const art = picked && withBars.includes(picked) ? picked : (mainFirst(withBars) ?? withBars.find((a) => ART_BASE[a].tradition === own) ?? withBars[0])
   const rows = together ? rowsTogether(marked, own) : art ? rowsOfArt(marked, art) : []
   if (rows.length < LEAST) return null
+  const foreign = !together && groupOfArt(art) !== main.culture
   const wordOf = (m: GlanceMark) => (m === 'split' ? pick(AGREE_WORDS, lang).verdict.split : s.ease[m])
+
+  const chips = !together && withBars.length > 1 && (
+    <div className="adjust-options glance-arts" role="group" aria-label={w.pick}>
+      <Chips options={withBars.map((id) => ({ id, label: systemText(id, lang).name }))} value={art} onChange={setPicked} />
+    </div>
+  )
+  // The parts of life this art gives no mark to, said.
+  const bare = !together ? GLANCE.filter((x) => !rows.some((r) => r.subject === x)).map((x) => (lang === 'th' ? s.name[x] : s.name[x].toLowerCase())) : []
 
   return (
     <section className="card life-glance" data-ask>
       <h3>{w.title}</h3>
-      {!together && withBars.length > 1 && (
-        <div className="adjust-options glance-arts" role="group" aria-label={w.pick}>
-          <Chips options={withBars.map((id) => ({ id, label: systemText(id, lang).name }))} value={art} onChange={setPicked} />
-        </div>
-      )}
       <p className="small muted glance-who">
         <b>{together ? w.together : systemText(art, lang).name}</b> · {w.tap}
       </p>
+      {foreign && !picked && <p className="small muted">{pick(READ_WORDS, lang).barsOf(main.name, systemText(art, lang).name)}</p>}
       <ul className="glance-rows">
         {rows.map(({ subject, mark }) => (
           <li key={subject}>
-            <button type="button" className={`glance-row ${mark}`} data-ask-as="line" data-ask-say={`${s.name[subject]}: ${wordOf(mark)}`} onClick={() => onSubject(subject)}>
+            <button type="button" className={`glance-row ${mark}`} data-ask-as="line" data-ask-say={`${s.name[subject]}: ${wordOf(mark)}`} onClick={() => onSubject(subject, foreign ? art : undefined)}>
               <span aria-hidden="true">{ICON[subject]}</span>
               <span className="glance-name">{s.name[subject]}</span>
               <span className="glance-bar" aria-hidden="true">
@@ -100,6 +110,13 @@ export function LifeGlance({ chart, arts: given, name, personId, onSubject }: Pr
       <p>
         <b>{w.inShort}</b> {inShort(rows, lang)}
       </p>
+      {bare.length > 0 && <p className="small muted">{pick(READ_WORDS, lang).noBar(lang === 'th' ? thaiList(bare) : andList(bare), systemText(art, lang).name)}</p>}
+      {chips && (
+        <details className="mp-how">
+          <summary>{pick(READ_WORDS, lang).otherBars}</summary>
+          {chips}
+        </details>
+      )}
       <AskAi title={w.title} />
     </section>
   )

@@ -3,33 +3,36 @@ import { useLens } from '../../shared/lens/lens.ts'
 import NoSlot from '../../shared/lens/NoSlot.tsx'
 import { noneHas } from '../../arts/registry.ts'
 import { EachOnItsOwn } from '../../shared/lens/LensSwitch.tsx'
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import '../../calendar/calendar.css'
 import './match.css'
 import { personLabel, type Person } from '../../people/people.ts'
-import PersonSelect from '../../people/PersonSelect.tsx'
 import { personFor, usePersonChart, type PersonView } from '../../people/usePerson.ts'
 import { useNameEntry } from '../../arts/personData.ts'
 import CopyText from '../../systems/CopyText.tsx'
 import { pick, useLang, type Lang } from '../../i18n/lang.ts'
-import { compare, countedArts, matchText, type Match } from '../../match/match.ts'
+import { compare, matchText, type Match } from '../../match/match.ts'
 import { adviceText, matchAdvice } from '../../match/advice.ts'
 import { tipsTold } from '../../match/card.ts'
 import { todayIso } from '../../core/time/index.ts'
 import { askGoodDays } from '../gooddays/handoff.ts'
-import { MATCH_WORDS } from '../../match/words.ts'
-import { isPurpose, PURPOSES, type MatchPerson, type Purpose } from '../../match/types.ts'
+import { isPurpose, type MatchPerson, type Purpose } from '../../match/types.ts'
 import { KEYS, readJson, writeJson } from '../../core/store/index.ts'
 import { MATCH_PAGE_WORDS as W } from './words.ts'
 import { useTradition } from '../../shared/tradition.ts'
-import { AdjustRow } from '../../shared/answer/AdjustRow.tsx'
 import { cardPerson } from '../../shared/picture/cardPerson.ts'
 import { SharePicture } from '../../shared/picture/SharePicture.tsx'
-import { BirthYearsPicker } from './BirthYears.tsx'
 import { AnswerCard, WhyBlock } from './Answer.tsx'
 import { ArtCard } from './ArtCard.tsx'
 import { matchCard } from './shareCard.ts'
 import { Fold } from '../../shared/answer/Fold.tsx'
+import { clearAdded, peekAdded } from '../../shared/day/adding.ts'
+import { summaryOf } from './summary.ts'
+import { mainFirst } from '../../shared/main/main.ts'
+import { Others } from '../../shared/main/Others.tsx'
+import { FurtherAhead } from '../../shared/read/FurtherAhead.tsx'
+import { FirstWatch, MatchChoice, MatchLead, MissingTimes, OwnYearPicker, ScoreBars, SecondPerson } from '../../shared/read/MatchParts.tsx'
+import { READ_WORDS } from '../../shared/read/words.ts'
 
 type DayLink = { purpose: string; days: number; label: 'findWedding' | 'findMove' | 'findSign' | 'findOpen' | 'findStart' | 'findTrip' }
 const TRIP: DayLink[] = [{ purpose: 'travel', days: 60, label: 'findTrip' }]
@@ -56,20 +59,6 @@ const loadSaved = (): Saved => readJson<Saved | null>(KEYS.match, null) ?? {}
 
 function toMatchPerson(v: PersonView | null | undefined, names: MatchPerson['names']): MatchPerson | null {
   return v ? { ...v.views, names } : null
-}
-
-/** The answer in a sentence or two. With one art chosen: its own words and score, with no count of arts (ROADMAP J22). */
-function summaryOf(m: Match, lang: Lang): string {
-  const ui = pick(W, lang)
-  // Arts whose answer is shown and not counted say so in their own cards.
-  const counted = countedArts(m)
-  const solo = m.arts.length === 1 ? m.arts[0] : counted.length === 1 ? counted[0] : null
-  if (solo?.tie) return `${solo.headline}${lang === 'th' ? '' : '.'} ${solo.tieLine ?? ui.oneArtTie(solo.name)}`
-  // Nothing here is counted: each art's own line, with no count and no average.
-  if (!counted.length && m.arts.length) return m.arts.map((x) => `${x.name}: ${x.headline}`).join(' · ')
-  return solo
-    ? `${MATCH_WORDS[lang].headline[solo.tone][m.purpose]}${lang === 'th' ? '' : '.'} ${ui.oneArtGives(solo.name, solo.score)}`
-    : `${ui.overall[m.tone][m.purpose]} ${ui.ofArtsSayGood(m.good, counted.length, m.hard, m.score)}`
 }
 
 /** Links to Good days with this pair already chosen: the days the two of them would look for, by bond. */
@@ -99,6 +88,32 @@ function NeedsDetails({ text, button }: { text: string; button: string }) {
   )
 }
 
+/** How each art gives its score, folded at the end. */
+function HowScores({ m, lang }: { m: Match; lang: Lang }) {
+  const ui = pick(W, lang)
+  return (
+    <details className="small muted mt-how">
+      <summary>{ui.howTheScoresWork}</summary>
+      <ul>
+        <li>{ui.scoreHelp}</li>
+        {m.arts.filter((x) => x.tie).map((x) => (
+          <li key={x.art}>{ui.oneArtTie(x.name)}</li>
+        ))}
+        <li>{ui.inEachArtS}</li>
+        <li>
+          {ui.theHinduScoreAdds}{' '}
+          <span className="muted">{ui.ashtakootaOnDrikPanchang}</span>
+        </li>
+        <li>{ui.overallHelp}</li>
+        <li>{ui.ziweiNeedsTime}</li>
+        <li>{ui.forTwoMenTwo}</li>
+      </ul>
+    </details>
+  )
+}
+
+const STAND = { good: 'good', mixed: 'mid', hard: 'avoid' } as const
+
 export default function MatchPage() {
   const [lang] = useLang()
   const ui = pick(W, lang)
@@ -106,7 +121,9 @@ export default function MatchPage() {
   const s = who.people
   const [own] = useTradition()
   const lens = useLens()
-  const [saved, setSaved] = useState<Saved>(loadSaved)
+  // Somebody just added from this page is the second person.
+  const [saved, setSaved] = useState<Saved>(() => ({ ...loadSaved(), ...(peekAdded() ? { b: peekAdded()! } : {}) }))
+  useEffect(clearAdded, [])
   const update = (x: Saved) => {
     const next = { ...saved, ...x }
     setSaved(next)
@@ -131,12 +148,20 @@ export default function MatchPage() {
     const inEnglish = (x: MatchPerson, v: PersonView): MatchPerson => ({ ...x, name: personLabel(v.person, v.index, 'en') })
     const [aEn, bEn] = [inEnglish(a, who.view!), inEnglish(b, whoB!.view!)]
     const en = lang === 'en' ? m : compare(aEn, bEn, purpose, undefined, 'en', own, lens.arts)
-    return { a, b, m, v: matchAdvice(m, a, b, lang), textEn: matchText(en, aEn, bEn, adviceText(matchAdvice(en, aEn, bEn, 'en'))) }
-  }, [who.view, whoB, purpose, nA, nB, lang, own, lens.arts])
+    // The main tradition on its own, as when it is all that is chosen.
+    const lead = !lens.combined && m.arts.length ? (mainFirst(m.arts.map((x) => x.art)) ?? m.arts[0].art) : null
+    const alone = lead && (m.arts.length === 1 ? m : compare(a, b, purpose, undefined, lang, own, [lead]))
+    return { a, b, m, lead: alone && { m: alone, v: matchAdvice(alone, a, b, lang) }, v: matchAdvice(m, a, b, lang), textEn: matchText(en, aEn, bEn, adviceText(matchAdvice(en, aEn, bEn, 'en'))) }
+  }, [who.view, whoB, purpose, nA, nB, lang, own, lens.arts, lens.combined])
   const one = !!result && (lens.combined || result.m.arts.length === 1)
   const summary = one ? summaryOf(result.m, lang) : null
   // Each topic's advice is given once: in the summary when the arts are read together, otherwise in the first card that raises it.
   const told = result ? tipsTold(result.m.arts, one && result.m.arts.length > 1 ? result.v.watch.map((x) => x.topic) : []) : []
+
+  const lead = result?.lead
+  const others = lead ? result.m.arts.filter((x) => x.art !== lead.m.arts[0].art) : []
+  const toldNew = tipsTold(others)
+  const names = pa && pb && [personLabel(pa, people.indexOf(pa), lang), personLabel(pb, people.indexOf(pb), lang)]
 
   return (
     <div className="calendar match-page">
@@ -148,41 +173,43 @@ export default function MatchPage() {
       </p>
       {people.length < 2 || !pa || !pb ? (
         <>
-          <NeedsDetails text={ui.compatibilityNeedsTwoPeople} button={ui.addAPerson} />
-          {lens.has('thai') && <BirthYearsPicker lang={lang} />}
+          <SecondPerson text={ui.compatibilityNeedsTwoPeople} />
+          {lens.has('thai') && (<OwnYearPicker />)}
         </>
       ) : noneHas(lens.arts, 'match') ? (
         <NoSlot arts={lens.arts} slot="match" lang={lang} />
       ) : (
         <>
-          <AdjustRow
-            className="mt-adjust"
-            title={ui.adjustTitle}
-            summary={
-              <>
-                <b>{ui.pair(personLabel(pa, people.indexOf(pa), lang), personLabel(pb, people.indexOf(pb), lang))}</b> · {ui.purpose[purpose]}
-              </>
-            }
-          >
-            <p className="small">
-              {ui.firstPerson} <b>{personLabel(pa, people.indexOf(pa), lang)}</b> <span className="muted">{ui.changeAtTheTop}</span>
-            </p>
-            <label>
-              {ui.secondPerson} <PersonSelect value={pb.id} onChange={(b) => update({ b })} lang={lang} exclude={pa.id} showDate />
-            </label>
-            <label>
-              {ui.matchFor}
-              <select value={purpose} onChange={(e) => update({ purpose: e.target.value as Purpose })}>
-                {PURPOSES.map((p) => (
-                  <option key={p} value={p}>
-                    {ui.purpose[p]}
-                  </option>
-                ))}
-              </select>
-            </label>
-          </AdjustRow>
+          <MatchChoice first={pa} second={pb} onSecond={(b) => update({ b })} purpose={purpose} onPurpose={(p) => update({ purpose: p })} />
           {!result ? (
             <NeedsDetails text={ui.oneOfThesePeople} button={ui.toBirthDetails} />
+          ) : lead && names ? (
+            <div data-ask data-ask-in={`${ui.pair(result.a.name, result.b.name)} · ${ui.purpose[purpose]}`}>
+              <MissingTimes people={[result.a, result.b]} arts={result.m.arts.map((x) => x.art)} />
+              <MatchLead m={lead.m} v={lead.v} pair={ui.pair(names[0], names[1])} purpose={purpose} lang={lang} people={[pa, pb]} more={<CopyText text={result.textEn} label={ui.copyTheComparison} />} />
+              <h3 className="mt-days-title">{pick(READ_WORDS, lang).daysFor}</h3>
+              <FindDays purpose={purpose} withId={pb.id} lang={lang} />
+              <Others about="match" says={result.m.arts.map((x) => ({ art: x.art, name: x.name, stand: x.noMark || x.tie ? null : STAND[x.tone] }))}>
+                <EachOnItsOwn lang={lang} />
+                <div className="card mt-summary">
+                  <h3>{pick(READ_WORDS, lang).allScores}</h3>
+                  <ScoreBars m={result.m} lang={lang} />
+                  <FirstWatch v={result.v} lang={lang} />
+                </div>
+                <WhyBlock m={result.m} v={result.v} lang={lang} one={false} />
+                {others.map((x, k) => (
+                  <ArtCard key={x.art} m={x} purpose={purpose} lang={lang} tipAbove={toldNew[k]} people={[pa, pb]} />
+                ))}
+              </Others>
+              <SharePicture
+                name="holy-moo-match"
+                card={() => matchCard(result.m, null, lang)}
+                people={[pa, pb].map((p) => cardPerson(p, people.indexOf(p), lang))}
+                titled={([a, b]) => ui.pair(a, b)}
+              />
+              <HowScores m={result.m} lang={lang} />
+              <FurtherAhead />
+            </div>
           ) : (
             <>
               {result.m.arts.length > 1 && !lens.combined && <EachOnItsOwn lang={lang} />}
@@ -194,6 +221,7 @@ export default function MatchPage() {
                   people={[pa, pb].map((p) => cardPerson(p, people.indexOf(p), lang))}
                   titled={([a, b]) => ui.pair(a, b)}
                 />
+                <MissingTimes people={[result.a, result.b]} arts={result.m.arts.map((x) => x.art)} />
                 <FindDays purpose={purpose} withId={pb.id} lang={lang} />
                 <Fold main eager className="mt-why" title={ui.why} note={ui.whyMore} openTitle={ui.hideWhy}>
                   <WhyBlock m={result.m} v={result.v} lang={lang} one={one} />
@@ -203,23 +231,8 @@ export default function MatchPage() {
                   <CopyText text={result.textEn} label={ui.copyTheComparison} />
                 </Fold>
               </div>
-              <details className="small muted mt-how">
-                <summary>{ui.howTheScoresWork}</summary>
-                <ul>
-                  <li>{ui.scoreHelp}</li>
-                  {result.m.arts.filter((x) => x.tie).map((x) => (
-                    <li key={x.art}>{ui.oneArtTie(x.name)}</li>
-                  ))}
-                  <li>{ui.inEachArtS}</li>
-                  <li>
-                    {ui.theHinduScoreAdds}{' '}
-                    <span className="muted">{ui.ashtakootaOnDrikPanchang}</span>
-                  </li>
-                  <li>{ui.overallHelp}</li>
-                  <li>{ui.ziweiNeedsTime}</li>
-                  <li>{ui.forTwoMenTwo}</li>
-                </ul>
-              </details>
+              <HowScores m={result.m} lang={lang} />
+              <FurtherAhead />
             </>
           )}
         </>

@@ -49,8 +49,6 @@ export const TH: MatchPageWords = {
   compatibilityNeedsTwoPeople: 'ดวงคู่ต้องมีสองคน เพิ่มข้อมูลวันเกิดของคนที่สองก่อน',
   firstPerson: 'คนแรก:',
   changeAtTheTop: '(เปลี่ยนได้ที่ด้านบนของหน้า)',
-  secondPerson: 'คนที่สอง',
-  matchFor: 'ดูในฐานะ',
   oneOfThesePeople: 'มีคนหนึ่งที่ยังไม่ได้ใส่ข้อมูลวันเกิด หรือใส่ไม่ครบ',
   copyTheComparison: 'คัดลอกผลเทียบดวง',
   howTheScoresWork: 'คะแนนคิดอย่างไร',

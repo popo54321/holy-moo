@@ -39,14 +39,17 @@ const card = () => box.querySelector<HTMLDetailsElement>('details.ya-art-years')
 const text = () => card()!.textContent!
 
 describe('the card on Year ahead', () => {
-  it('is closed among nine arts, with the theme beside its name, and open when Western is the only culture', async () => {
+  it('is closed under the months, with the theme beside its name, whether Western is one of nine or the only culture', async () => {
     await show(withTime, 'all', <YearAheadPage />)
     expect(card()!.open).toBe(false)
     expect(card()!.querySelector('summary')!.textContent).toBe('What this birthday year is aboutWestern: travel and study')
     expect(text()).toContain('Neither replaces the other')
     clear()
     await show(withTime, 'culture:western', <YearAheadPage />)
-    expect(card()!.open).toBe(true)
+    // The months are the answer; this card waits under them, one tap away.
+    expect(card()!.open).toBe(false)
+    expect(card()!.querySelector('summary')!.textContent).toBe('What this birthday year is aboutWestern: travel and study')
+    expect(box.querySelector('.ya-months')!.compareDocumentPosition(card()!) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
     expect(text()).toContain('Until 14 Apr 2027')
     expect(text()).toContain('Planet of the year: Saturn')
     expect(text()).toContain('From 15 Apr 2027: your work and your name')

@@ -100,86 +100,9 @@
 <button type="button" class="btn ya-print">Print my year</button>⟦GMqPb7S⟧
 <span class="small muted">One page for the whole year to print or save as a PDF: the year at a glance, how to use your elements, and every month day by day.</span>⟦EKrEzEl⟧
 </div>
-<div class="ask-ai ask-whole">⟦mb_dWng⟧
-<button type="button" class="ask-ai-btn" aria-label="Ask AI about the whole page: Year ahead">⟦Cs95B47⟧
-<span aria-hidden="true">💬</span> <!-- -->Ask AI about the whole page</button>⟦QNjDX4e⟧
+<span hidden="" class="ask-mark">⟦kFv-7PT⟧
+</span>
 </div>
-</div>
-<div data-ask="true" data-ask-in="Year ahead › Western">⟦Ee5N8it⟧
-<details class="fold ya-art-years">⟦gdy2uW4⟧
-<summary class="fold-summary">⟦Hs-_0rx⟧
-<span class="fold-title">What this birthday year is about</span>⟦0MgtYZO⟧
-<span class="fold-note">Western: travel and study</span>⟦qasRKN2⟧
-</summary>
-<div class="fold-body">
-<div class="card">
-<p class="ya-theme-when">Until 14 Apr 2027</p>⟦ni2mQq5⟧
-<p class="ya-theme">
-<b>Going further: travel, study, people from elsewhere, and what you believe.</b>⟦cdBn1px⟧
-</p>
-<p class="small">In this old method, each year from birthday to birthday has one main theme and one planet that goes with it.</p>⟦BQ8nTvn⟧
-<ul class="ya-theme-rows">⟦ExlzT1b⟧
-<li>
-<b>Planet of the year: Saturn</b>⟦9CJB8_8⟧
-<span>Slow work lasts. Build, save, and look after what you own.</span>⟦AU9t6KJ⟧
-<span class="muted ya-term">Lord of the year (annual profections), Western astrology: Aquarius</span>⟦UV3BxGf⟧
-</li>
-<li>
-<b>This comes into it too</b>⟦Zg3lL9E⟧
-<span>Your work and your name</span>⟦08I8fI6⟧
-</li>
-</ul>
-<p class="small muted">Everyone your age has the same theme. The planet is what makes it yours.</p>⟦sd1rd3U⟧
-<p class="small muted">This isn’t counted in the marks on the months.</p>⟦J1RHE5T⟧
-<p class="small muted">Thai and Western astrology count in different ways, so they can name different planets. Neither replaces the other.</p>⟦pmib56V⟧
-<details class="fold">
-⟦Hs-_0rx⟧
-<span class="fold-title">From 15 Apr 2027: your work and your name</span>⟦Lr8hFj7⟧
-</summary>
-<div class="fold-body">
-<p class="ya-theme">
-<b>Your work and your name: what you are known for, and the people above you.</b>⟦bQXIMU2⟧
-</p>
-⟦ExlzT1b⟧
-<li>
-<b>Planet of the year: Jupiter</b>⟦QYxw5qb⟧
-<span>Doors open. Ask, apply, teach, be generous. Money can slip away in small amounts. Check what you spend, and promise only what you can keep.</span>⟦LEnKGAv⟧
-<span class="muted ya-term">Lord of the year (annual profections), Western astrology: Pisces</span>⟦hnQW3oi⟧
-</li>
-<li>
-⟦Zg3lL9E⟧
-<span>Daily work and habits</span>⟦5MRTiCH⟧
-</li>
-<li>
-<b>Saturn was in this area too when you were born</b>⟦69n-fqc⟧
-<span>Steady effort counts, and what you build can last.</span>⟦UDL45gI⟧
-</li>
-</ul>
-</div>
-</details>
-<div class="ask-ai">
-<button type="button" class="ask-ai-btn" aria-label="Ask AI about: What this birthday year is about">⟦-X5P5C6⟧
-<span aria-hidden="true">💬</span> <!-- -->Ask AI</button>⟦D-UaFb9⟧
-</div>
-</div>
-</div>
-</details>
-</div>
-<details class="fold ya-korean">⟦mg4GiPf⟧
-⟦Hs-_0rx⟧
-<span class="fold-title">Korea’s New Year fortune book</span>
-<span class="fold-note">Your verse for the year, from your birthday</span>
-</summary>
-</details>
-<details class="fold ya-maya-year">⟦3qme0pc⟧
-⟦Hs-_0rx⟧
-<span class="fold-title">The Maya year, the same for everyone</span>
-<span class="fold-note">What kind of year it is in the K’iche’ highlands</span>
-</summary>
-</details>
-<p class="small-all" data-no-ask="true">⟦AoRvvTs⟧
-<a href="#short">See all short readings</a>
-</p>
 <h3>Month by month</h3>
 <p class="small muted ya-tap" data-no-ask="true">Tap a month to see what each art says.</p>
 <div class="ya-months" data-ask-in="Year ahead">
@@ -357,17 +280,15 @@
 </span>
 </li>
 </ul>
-<div class="ask-ai">
-<button type="button" class="ask-ai-btn" aria-label="Ask AI about: December 2026">⟦ix0Ii_4⟧
-⟦D-UaFb9⟧
-</div>
+⟦kFv-7PT⟧
+</span>
 </details>
 <details id="ya-month-2027-1" class="card ya-month ya-hard" data-ask="true">⟦mgHZjaX⟧
 ⟦B7iw77h⟧
 ⟦6lCLu9n⟧
 <b>January 2027</b> <span class="ya-tone hard">Needs care</span>⟦N2ukQwd⟧
 </span>
-<span class="ya-month-line small">Not good for work, money, love, health, travel, study and home and family.</span>⟦hw5xDOL⟧
+<span class="ya-month-line small">Go slowly with everything</span>⟦mEeAUFf⟧
 </summary>
 <p class="small muted ya-count">1 of 7 say good, 3 say it needs care</p>⟦jtIb_Q0⟧
 ⟦-giPvTN⟧
@@ -535,17 +456,15 @@
 </span>
 </li>
 </ul>
-<div class="ask-ai">
-<button type="button" class="ask-ai-btn" aria-label="Ask AI about: January 2027">⟦uKdD_7C⟧
-⟦D-UaFb9⟧
-</div>
+⟦kFv-7PT⟧
+</span>
 </details>
 <details id="ya-month-2027-2" class="card ya-month ya-good" data-ask="true">⟦W0rEbE0⟧
 ⟦B7iw77h⟧
 ⟦6lCLu9n⟧
 <b>February 2027</b> <span class="ya-tone good">Very good</span>⟦rYWBL1D⟧
 </span>
-<span class="ya-month-line small">Good for work, money, love, health, travel, study and home and family.</span>⟦ucQRvaH⟧
+<span class="ya-month-line small">Good for everything</span>⟦gOJvvQU⟧
 </summary>
 <p class="small muted ya-count">3 of 6 say good, 1 says it needs care</p>⟦RM9C1fW⟧
 ⟦-giPvTN⟧
@@ -707,10 +626,8 @@
 </span>
 </li>
 </ul>
-<div class="ask-ai">
-<button type="button" class="ask-ai-btn" aria-label="Ask AI about: February 2027">⟦B9JUJS1⟧
-⟦D-UaFb9⟧
-</div>
+⟦kFv-7PT⟧
+</span>
 </details>
 <details id="ya-month-2027-3" class="card ya-month ya-good" data-ask="true">⟦ldOuYHx⟧
 ⟦B7iw77h⟧
@@ -883,10 +800,8 @@
 </span>
 </li>
 </ul>
-<div class="ask-ai">
-<button type="button" class="ask-ai-btn" aria-label="Ask AI about: March 2027">⟦Ib8QYOR⟧
-⟦D-UaFb9⟧
-</div>
+⟦kFv-7PT⟧
+</span>
 </details>
 <details id="ya-month-2027-4" class="card ya-month ya-good" data-ask="true">⟦FEjRTuC⟧
 ⟦B7iw77h⟧
@@ -1059,17 +974,15 @@
 </span>
 </li>
 </ul>
-<div class="ask-ai">
-<button type="button" class="ask-ai-btn" aria-label="Ask AI about: April 2027">⟦sDFahiH⟧
-⟦D-UaFb9⟧
-</div>
+⟦kFv-7PT⟧
+</span>
 </details>
 <details id="ya-month-2027-5" class="card ya-month ya-good" data-ask="true">⟦xSckgpa⟧
 ⟦B7iw77h⟧
 ⟦6lCLu9n⟧
 <b>May 2027</b> <span class="ya-tone good">Very good</span>⟦pnSle0g⟧
 </span>
-⟦ucQRvaH⟧
+⟦gOJvvQU⟧
 </summary>
 <p class="small muted ya-count">3 of 7 say good</p>⟦ouVM0rt⟧
 ⟦-giPvTN⟧
@@ -1229,10 +1142,8 @@
 </span>
 </li>
 </ul>
-<div class="ask-ai">
-<button type="button" class="ask-ai-btn" aria-label="Ask AI about: May 2027">⟦GBpQibv⟧
-⟦D-UaFb9⟧
-</div>
+⟦kFv-7PT⟧
+</span>
 </details>
 <details id="ya-month-2027-6" class="card ya-month ya-mixed" data-ask="true">⟦SXpPOtK⟧
 ⟦B7iw77h⟧
@@ -1404,17 +1315,15 @@
 </span>
 </li>
 </ul>
-<div class="ask-ai">
-<button type="button" class="ask-ai-btn" aria-label="Ask AI about: June 2027">⟦aoR3U2J⟧
-⟦D-UaFb9⟧
-</div>
+⟦kFv-7PT⟧
+</span>
 </details>
 <details id="ya-month-2027-7" class="card ya-month ya-hard" data-ask="true">⟦pSdvZFR⟧
 ⟦B7iw77h⟧
 ⟦6lCLu9n⟧
 <b>July 2027</b> <span class="ya-tone hard">Needs care</span>⟦H805MfM⟧
 </span>
-⟦hw5xDOL⟧
+⟦mEeAUFf⟧
 </summary>
 <p class="small muted ya-count">0 of 7 say good, 4 say it needs care</p>⟦IRZTHd8⟧
 ⟦-giPvTN⟧
@@ -1583,10 +1492,8 @@
 </span>
 </li>
 </ul>
-<div class="ask-ai">
-<button type="button" class="ask-ai-btn" aria-label="Ask AI about: July 2027">⟦KfyHN4v⟧
-⟦D-UaFb9⟧
-</div>
+⟦kFv-7PT⟧
+</span>
 </details>
 <details id="ya-month-2027-8" class="card ya-month ya-mixed" data-ask="true">⟦u5mmFtt⟧
 ⟦B7iw77h⟧
@@ -1775,10 +1682,8 @@
 </span>
 </li>
 </ul>
-<div class="ask-ai">
-<button type="button" class="ask-ai-btn" aria-label="Ask AI about: August 2027">⟦XmglD6Q⟧
-⟦D-UaFb9⟧
-</div>
+⟦kFv-7PT⟧
+</span>
 </details>
 <details id="ya-month-2027-9" class="card ya-month ya-mixed" data-ask="true">⟦nVg7125⟧
 ⟦B7iw77h⟧
@@ -1969,10 +1874,8 @@
 </span>
 </li>
 </ul>
-<div class="ask-ai">
-<button type="button" class="ask-ai-btn" aria-label="Ask AI about: September 2027">⟦7TXnpcF⟧
-⟦D-UaFb9⟧
-</div>
+⟦kFv-7PT⟧
+</span>
 </details>
 <details id="ya-month-2027-10" class="card ya-month ya-hard" data-ask="true">⟦8-pp6A4⟧
 ⟦B7iw77h⟧
@@ -2152,10 +2055,8 @@
 </span>
 </li>
 </ul>
-<div class="ask-ai">
-<button type="button" class="ask-ai-btn" aria-label="Ask AI about: October 2027">⟦ztDBFwU⟧
-⟦D-UaFb9⟧
-</div>
+⟦kFv-7PT⟧
+</span>
 </details>
 <details id="ya-month-2027-11" class="card ya-month ya-good" data-ask="true">⟦Pbzgm7_⟧
 ⟦B7iw77h⟧
@@ -2326,12 +2227,108 @@
 </span>
 </li>
 </ul>
-<div class="ask-ai">
-<button type="button" class="ask-ai-btn" aria-label="Ask AI about: November 2027">⟦TgElaID⟧
-⟦D-UaFb9⟧
+⟦kFv-7PT⟧
+</span>
+</details>
+</div>
+<details class="small mp-how ya-key">⟦6xLwkwz⟧
+<summary>How to read the marks</summary>
+<p>The word beside the month says if it goes well or needs care. The line says what the month is about.</p>⟦4QhTsnP⟧
+<p>The mark is an average of the traditions that lean good or bad. The ones that lean neither way don’t count, so a month can come out good with only one or two saying so.</p>⟦IrofNJY⟧
+<p>Each art gives its own mark for the month:</p>
+<ul>
+<li>
+<span class="ya-tone good">Good</span> <!-- -->the art says the month works in your favour.</li>
+<li>
+<span class="ya-tone mixed">Mixed</span> <!-- -->the art sees help and trouble in about equal measure, or nothing strong either way.</li>
+<li>
+<span class="ya-tone hard">Needs care</span> <!-- -->the art warns of trouble, so go slowly with big things.</li>
+<li>
+<span class="ya-tone neutral">Not rated</span> <!-- -->the art says what the month is about but does not call it good or bad. Numerology and Feng shui work this way, so they are left out of the count.</li>
+</ul>
+<p>With one art, the mark beside each month is that art’s own. With several arts combined, each says how the month looks for work, money, love, health, travel, study and home. Those views are averaged within each tradition first, then across the traditions, and the result gives the month its mark.</p>
+</details>
+<div data-ask="true" data-ask-in="Year ahead › Western">⟦Ee5N8it⟧
+<details class="fold ya-art-years">⟦gdy2uW4⟧
+<summary class="fold-summary">⟦Hs-_0rx⟧
+<span class="fold-title">What this birthday year is about</span>⟦0MgtYZO⟧
+<span class="fold-note">Western: travel and study</span>⟦qasRKN2⟧
+</summary>
+<div class="fold-body">
+<div class="card">
+<p class="ya-theme-when">Until 14 Apr 2027</p>⟦ni2mQq5⟧
+<p class="ya-theme">
+<b>Going further: travel, study, people from elsewhere, and what you believe.</b>⟦cdBn1px⟧
+</p>
+<p class="small">In this old method, each year from birthday to birthday has one main theme and one planet that goes with it.</p>⟦BQ8nTvn⟧
+<ul class="ya-theme-rows">⟦ExlzT1b⟧
+<li>
+<b>Planet of the year: Saturn</b>⟦9CJB8_8⟧
+<span>Slow work lasts. Build, save, and look after what you own.</span>⟦AU9t6KJ⟧
+<span class="muted ya-term">Lord of the year (annual profections), Western astrology: Aquarius</span>⟦UV3BxGf⟧
+</li>
+<li>
+<b>This comes into it too</b>⟦Zg3lL9E⟧
+<span>Your work and your name</span>⟦08I8fI6⟧
+</li>
+</ul>
+<p class="small muted">Everyone your age has the same theme. The planet is what makes it yours.</p>⟦sd1rd3U⟧
+<p class="small muted">This isn’t counted in the marks on the months.</p>⟦J1RHE5T⟧
+<p class="small muted">Thai and Western astrology count in different ways, so they can name different planets. Neither replaces the other.</p>⟦pmib56V⟧
+<details class="fold">
+⟦Hs-_0rx⟧
+<span class="fold-title">From 15 Apr 2027: your work and your name</span>⟦Lr8hFj7⟧
+</summary>
+<div class="fold-body">
+<p class="ya-theme">
+<b>Your work and your name: what you are known for, and the people above you.</b>⟦bQXIMU2⟧
+</p>
+⟦ExlzT1b⟧
+<li>
+<b>Planet of the year: Jupiter</b>⟦QYxw5qb⟧
+<span>Doors open. Ask, apply, teach, be generous. Money can slip away in small amounts. Check what you spend, and promise only what you can keep.</span>⟦LEnKGAv⟧
+<span class="muted ya-term">Lord of the year (annual profections), Western astrology: Pisces</span>⟦hnQW3oi⟧
+</li>
+<li>
+⟦Zg3lL9E⟧
+<span>Daily work and habits</span>⟦5MRTiCH⟧
+</li>
+<li>
+<b>Saturn was in this area too when you were born</b>⟦69n-fqc⟧
+<span>Steady effort counts, and what you build can last.</span>⟦UDL45gI⟧
+</li>
+</ul>
+</div>
+</details>
+⟦kFv-7PT⟧
+</span>
+</div>
 </div>
 </details>
 </div>
+<details class="fold ya-korean">⟦mg4GiPf⟧
+⟦Hs-_0rx⟧
+<span class="fold-title">Korea’s New Year fortune book</span>
+<span class="fold-note">Your verse for the year, from your birthday</span>
+</summary>
+</details>
+<details class="fold ya-maya-year">⟦3qme0pc⟧
+⟦Hs-_0rx⟧
+<span class="fold-title">The Maya year, the same for everyone</span>
+<span class="fold-note">What kind of year it is in the K’iche’ highlands</span>
+</summary>
+</details>
+<p class="small-all" data-no-ask="true">⟦AoRvvTs⟧
+<a href="#short">See all short readings</a>
+</p>
+<section class="card mp-further" data-no-ask="true">⟦S8fz7i1⟧
+<h3>See further ahead</h3>⟦VMoE-N-⟧
+<p class="small">For big plans, look at the longer stretches too.<!-- --> </p>⟦klmaltj⟧
+<div class="mp-two">
+<a class="btn secondary" href="#moves">When Rahu, Saturn and Jupiter move</a>⟦mxd01NM⟧
+<a class="btn secondary" href="#read">Your life periods</a>⟦ghGPc2q⟧
+</div>
+</section>
 <details class="card ya-dates" data-ask="true" data-ask-in="Year ahead">
 <summary>
 <b>Dates to note</b> <span class="small muted">(<!-- -->18<!-- -->)</span>
@@ -2464,27 +2461,8 @@
 </span>
 </li>
 </ul>
-<div class="ask-ai">
-<button type="button" class="ask-ai-btn" aria-label="Ask AI about: Dates to note">
-⟦D-UaFb9⟧
-</div>
-</details>
-<details class="card ya-key small">⟦Fq7Qps-⟧
-<summary>
-<b>How to read the marks</b>
-</summary>
-<p>Each art gives its own mark for the month:</p>
-<ul>
-<li>
-<span class="ya-tone good">Good</span> <!-- -->the art says the month works in your favour.</li>
-<li>
-<span class="ya-tone mixed">Mixed</span> <!-- -->the art sees help and trouble in about equal measure, or nothing strong either way.</li>
-<li>
-<span class="ya-tone hard">Needs care</span> <!-- -->the art warns of trouble, so go slowly with big things.</li>
-<li>
-<span class="ya-tone neutral">Not rated</span> <!-- -->the art says what the month is about but does not call it good or bad. Numerology and Feng shui work this way, so they are left out of the count.</li>
-</ul>
-<p>With one art, the mark beside each month is that art’s own. With several arts combined, each says how the month looks for work, money, love, health, travel, study and home. Those views are averaged within each tradition first, then across the traditions, and the result gives the month its mark.</p>
+⟦kFv-7PT⟧
+</span>
 </details>
 <details class="small muted ya-how">⟦G0omS8m⟧
 <summary>How each art reads the year</summary>
@@ -2615,86 +2593,9 @@
 ⟦GMqPb7S⟧
 ⟦EKrEzEl⟧
 </div>
-⟦mb_dWng⟧
-⟦Cs95B47⟧
-⟦QNjDX4e⟧
+⟦kFv-7PT⟧
+</span>
 </div>
-</div>
-⟦Ee5N8it⟧
-⟦gdy2uW4⟧
-⟦Hs-_0rx⟧
-⟦0MgtYZO⟧
-⟦qasRKN2⟧
-</summary>
-<div class="fold-body">
-<div class="card">
-⟦ni2mQq5⟧
-<p class="ya-theme">
-⟦cdBn1px⟧
-</p>
-⟦BQ8nTvn⟧
-⟦ExlzT1b⟧
-<li>
-⟦9CJB8_8⟧
-⟦AU9t6KJ⟧
-⟦UV3BxGf⟧
-</li>
-<li>
-⟦Zg3lL9E⟧
-⟦08I8fI6⟧
-</li>
-</ul>
-⟦sd1rd3U⟧
-⟦J1RHE5T⟧
-⟦pmib56V⟧
-<details class="fold">
-⟦Hs-_0rx⟧
-⟦Lr8hFj7⟧
-</summary>
-<div class="fold-body">
-<p class="ya-theme">
-⟦bQXIMU2⟧
-</p>
-⟦ExlzT1b⟧
-<li>
-⟦QYxw5qb⟧
-⟦LEnKGAv⟧
-⟦hnQW3oi⟧
-</li>
-<li>
-⟦Zg3lL9E⟧
-⟦5MRTiCH⟧
-</li>
-<li>
-⟦69n-fqc⟧
-⟦UDL45gI⟧
-</li>
-</ul>
-</div>
-</details>
-<div class="ask-ai">
-⟦-X5P5C6⟧
-⟦D-UaFb9⟧
-</div>
-</div>
-</div>
-</details>
-</div>
-⟦mg4GiPf⟧
-⟦Hs-_0rx⟧
-<span class="fold-title">หนังสือดวงปีใหม่ของเกาหลี</span>
-<span class="fold-note">คำทำนายทั้งปีจากวันเกิด</span>
-</summary>
-</details>
-⟦3qme0pc⟧
-⟦Hs-_0rx⟧
-<span class="fold-title">ปีของชาวมายา เหมือนกันทุกคน</span>
-<span class="fold-note">ปีนี้เป็นปีแบบไหนสำหรับชาวกิเชบนที่สูงในกัวเตมาลา</span>
-</summary>
-</details>
-⟦AoRvvTs⟧
-<a href="#short">ดูคำทำนายสั้นๆ ทั้งหมด</a>
-</p>
 <h3>ทีละเดือน</h3>
 <p class="small muted ya-tap" data-no-ask="true">กดเดือนเพื่อดูว่าแต่ละศาสตร์ว่าอย่างไร</p>
 <div class="ya-months" data-ask-in="ดวง 12 เดือนข้างหน้า">
@@ -2872,17 +2773,15 @@
 </span>
 </li>
 </ul>
-<div class="ask-ai">
-⟦ix0Ii_4⟧
-⟦D-UaFb9⟧
-</div>
+⟦kFv-7PT⟧
+</span>
 </details>
 ⟦mgHZjaX⟧
 ⟦B7iw77h⟧
 ⟦6lCLu9n⟧
 ⟦N2ukQwd⟧
 </span>
-⟦hw5xDOL⟧
+⟦mEeAUFf⟧
 </summary>
 ⟦jtIb_Q0⟧
 ⟦-giPvTN⟧
@@ -3050,17 +2949,15 @@
 </span>
 </li>
 </ul>
-<div class="ask-ai">
-⟦uKdD_7C⟧
-⟦D-UaFb9⟧
-</div>
+⟦kFv-7PT⟧
+</span>
 </details>
 ⟦W0rEbE0⟧
 ⟦B7iw77h⟧
 ⟦6lCLu9n⟧
 ⟦rYWBL1D⟧
 </span>
-⟦ucQRvaH⟧
+⟦gOJvvQU⟧
 </summary>
 ⟦RM9C1fW⟧
 ⟦-giPvTN⟧
@@ -3222,10 +3119,8 @@
 </span>
 </li>
 </ul>
-<div class="ask-ai">
-⟦B9JUJS1⟧
-⟦D-UaFb9⟧
-</div>
+⟦kFv-7PT⟧
+</span>
 </details>
 ⟦ldOuYHx⟧
 ⟦B7iw77h⟧
@@ -3398,10 +3293,8 @@
 </span>
 </li>
 </ul>
-<div class="ask-ai">
-⟦Ib8QYOR⟧
-⟦D-UaFb9⟧
-</div>
+⟦kFv-7PT⟧
+</span>
 </details>
 ⟦FEjRTuC⟧
 ⟦B7iw77h⟧
@@ -3574,17 +3467,15 @@
 </span>
 </li>
 </ul>
-<div class="ask-ai">
-⟦sDFahiH⟧
-⟦D-UaFb9⟧
-</div>
+⟦kFv-7PT⟧
+</span>
 </details>
 ⟦xSckgpa⟧
 ⟦B7iw77h⟧
 ⟦6lCLu9n⟧
 ⟦pnSle0g⟧
 </span>
-⟦ucQRvaH⟧
+⟦gOJvvQU⟧
 </summary>
 ⟦ouVM0rt⟧
 ⟦-giPvTN⟧
@@ -3744,10 +3635,8 @@
 </span>
 </li>
 </ul>
-<div class="ask-ai">
-⟦GBpQibv⟧
-⟦D-UaFb9⟧
-</div>
+⟦kFv-7PT⟧
+</span>
 </details>
 ⟦SXpPOtK⟧
 ⟦B7iw77h⟧
@@ -3919,17 +3808,15 @@
 </span>
 </li>
 </ul>
-<div class="ask-ai">
-⟦aoR3U2J⟧
-⟦D-UaFb9⟧
-</div>
+⟦kFv-7PT⟧
+</span>
 </details>
 ⟦pSdvZFR⟧
 ⟦B7iw77h⟧
 ⟦6lCLu9n⟧
 ⟦H805MfM⟧
 </span>
-⟦hw5xDOL⟧
+⟦mEeAUFf⟧
 </summary>
 ⟦IRZTHd8⟧
 ⟦-giPvTN⟧
@@ -4098,10 +3985,8 @@
 </span>
 </li>
 </ul>
-<div class="ask-ai">
-⟦KfyHN4v⟧
-⟦D-UaFb9⟧
-</div>
+⟦kFv-7PT⟧
+</span>
 </details>
 ⟦u5mmFtt⟧
 ⟦B7iw77h⟧
@@ -4290,10 +4175,8 @@
 </span>
 </li>
 </ul>
-<div class="ask-ai">
-⟦XmglD6Q⟧
-⟦D-UaFb9⟧
-</div>
+⟦kFv-7PT⟧
+</span>
 </details>
 ⟦nVg7125⟧
 ⟦B7iw77h⟧
@@ -4484,10 +4367,8 @@
 </span>
 </li>
 </ul>
-<div class="ask-ai">
-⟦7TXnpcF⟧
-⟦D-UaFb9⟧
-</div>
+⟦kFv-7PT⟧
+</span>
 </details>
 ⟦8-pp6A4⟧
 ⟦B7iw77h⟧
@@ -4667,10 +4548,8 @@
 </span>
 </li>
 </ul>
-<div class="ask-ai">
-⟦ztDBFwU⟧
-⟦D-UaFb9⟧
-</div>
+⟦kFv-7PT⟧
+</span>
 </details>
 ⟦Pbzgm7_⟧
 ⟦B7iw77h⟧
@@ -4841,12 +4720,108 @@
 </span>
 </li>
 </ul>
-<div class="ask-ai">
-⟦TgElaID⟧
-⟦D-UaFb9⟧
+⟦kFv-7PT⟧
+</span>
+</details>
+</div>
+⟦6xLwkwz⟧
+<summary>ป้ายแต่ละเดือนบอกอะไร</summary>
+⟦4QhTsnP⟧
+⟦IrofNJY⟧
+<p>แต่ละศาสตร์มีวิธีดูเดือนของตัวเอง</p>
+<ul>
+<li>
+<span class="ya-tone good">ดี</span> <!-- -->ศาสตร์นั้นว่าเดือนนี้ดีกับคุณ</li>
+<li>
+<span class="ya-tone mixed">กลางๆ</span> <!-- -->มีทั้งเรื่องดีและเรื่องยุ่งพอๆ กัน หรือไม่มีเรื่องไหนเด่น</li>
+<li>
+<span class="ya-tone hard">ต้องระวัง</span> <!-- -->ศาสตร์นั้นว่ามีเรื่องยุ่ง ให้ระวังมากขึ้น</li>
+<li>
+<span class="ya-tone neutral">ไม่ได้บอกว่าดีหรือร้าย</span> <!-- -->ศาสตร์นั้นบอกว่าเดือนนี้เด่นเรื่องอะไร แต่ไม่ได้บอกว่าดีหรือร้าย เลขศาสตร์และฮวงจุ้ยดูแบบนี้ จึงไม่ได้นับรวม</li>
+</ul>
+<p>ถ้าดูศาสตร์เดียว ป้ายของแต่ละเดือนเป็นของศาสตร์นั้น ถ้ารวมหลายศาสตร์ ป้ายมาจากค่าเฉลี่ย ศาสตร์ที่มาจากตำราเดียวกัน เช่น จีน เฉลี่ยกันเองก่อน แล้วค่อยเฉลี่ยกับตำราอื่น</p>
+</details>
+⟦Ee5N8it⟧
+⟦gdy2uW4⟧
+⟦Hs-_0rx⟧
+⟦0MgtYZO⟧
+⟦qasRKN2⟧
+</summary>
+<div class="fold-body">
+<div class="card">
+⟦ni2mQq5⟧
+<p class="ya-theme">
+⟦cdBn1px⟧
+</p>
+⟦BQ8nTvn⟧
+⟦ExlzT1b⟧
+<li>
+⟦9CJB8_8⟧
+⟦AU9t6KJ⟧
+⟦UV3BxGf⟧
+</li>
+<li>
+⟦Zg3lL9E⟧
+⟦08I8fI6⟧
+</li>
+</ul>
+⟦sd1rd3U⟧
+⟦J1RHE5T⟧
+⟦pmib56V⟧
+<details class="fold">
+⟦Hs-_0rx⟧
+⟦Lr8hFj7⟧
+</summary>
+<div class="fold-body">
+<p class="ya-theme">
+⟦bQXIMU2⟧
+</p>
+⟦ExlzT1b⟧
+<li>
+⟦QYxw5qb⟧
+⟦LEnKGAv⟧
+⟦hnQW3oi⟧
+</li>
+<li>
+⟦Zg3lL9E⟧
+⟦5MRTiCH⟧
+</li>
+<li>
+⟦69n-fqc⟧
+⟦UDL45gI⟧
+</li>
+</ul>
+</div>
+</details>
+⟦kFv-7PT⟧
+</span>
+</div>
 </div>
 </details>
 </div>
+⟦mg4GiPf⟧
+⟦Hs-_0rx⟧
+<span class="fold-title">หนังสือดวงปีใหม่ของเกาหลี</span>
+<span class="fold-note">คำทำนายทั้งปีจากวันเกิด</span>
+</summary>
+</details>
+⟦3qme0pc⟧
+⟦Hs-_0rx⟧
+<span class="fold-title">ปีของชาวมายา เหมือนกันทุกคน</span>
+<span class="fold-note">ปีนี้เป็นปีแบบไหนสำหรับชาวกิเชบนที่สูงในกัวเตมาลา</span>
+</summary>
+</details>
+⟦AoRvvTs⟧
+<a href="#short">ดูคำทำนายสั้นๆ ทั้งหมด</a>
+</p>
+⟦S8fz7i1⟧
+⟦VMoE-N-⟧
+⟦klmaltj⟧
+<div class="mp-two">
+⟦mxd01NM⟧
+⟦ghGPc2q⟧
+</div>
+</section>
 <details class="card ya-dates" data-ask="true" data-ask-in="ดวง 12 เดือนข้างหน้า">
 <summary>
 <b>วันที่ควรจดไว้</b> <span class="small muted">(<!-- -->18<!-- -->)</span>
@@ -4979,27 +4954,8 @@
 </span>
 </li>
 </ul>
-<div class="ask-ai">
-<button type="button" class="ask-ai-btn" aria-label="Ask AI about: วันที่ควรจดไว้">
-⟦D-UaFb9⟧
-</div>
-</details>
-⟦Fq7Qps-⟧
-<summary>
-<b>ป้ายแต่ละเดือนบอกอะไร</b>
-</summary>
-<p>แต่ละศาสตร์มีวิธีดูเดือนของตัวเอง</p>
-<ul>
-<li>
-<span class="ya-tone good">ดี</span> <!-- -->ศาสตร์นั้นว่าเดือนนี้ดีกับคุณ</li>
-<li>
-<span class="ya-tone mixed">กลางๆ</span> <!-- -->มีทั้งเรื่องดีและเรื่องยุ่งพอๆ กัน หรือไม่มีเรื่องไหนเด่น</li>
-<li>
-<span class="ya-tone hard">ต้องระวัง</span> <!-- -->ศาสตร์นั้นว่ามีเรื่องยุ่ง ให้ระวังมากขึ้น</li>
-<li>
-<span class="ya-tone neutral">ไม่ได้บอกว่าดีหรือร้าย</span> <!-- -->ศาสตร์นั้นบอกว่าเดือนนี้เด่นเรื่องอะไร แต่ไม่ได้บอกว่าดีหรือร้าย เลขศาสตร์และฮวงจุ้ยดูแบบนี้ จึงไม่ได้นับรวม</li>
-</ul>
-<p>ถ้าดูศาสตร์เดียว ป้ายของแต่ละเดือนเป็นของศาสตร์นั้น ถ้ารวมหลายศาสตร์ ป้ายมาจากค่าเฉลี่ย ศาสตร์ที่มาจากตำราเดียวกัน เช่น จีน เฉลี่ยกันเองก่อน แล้วค่อยเฉลี่ยกับตำราอื่น</p>
+⟦kFv-7PT⟧
+</span>
 </details>
 ⟦G0omS8m⟧
 <summary>แต่ละศาสตร์ดูดวงปีอย่างไร</summary>

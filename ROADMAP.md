@@ -10,18 +10,18 @@ What to do next, what Po has decided, and what is still open. `HANDOVER.md` expl
 
 **Live now** at https://popo54321.github.io/holy-moo/ : thirteen fortune arts, 25 short readings, and festivals, charms, dreams, signs, chants and places from around the world, in Thai and English. All of it works with no internet after the first visit. The Android app has the same files inside and updates itself.
 
-**Where the work stands.** Jobs J1 to J125 are done. The last sixteen (J110 to J125, 23 December 2026) were Po's clean-up: "sweeping the app on the code base and structure, clean all the technical debt", "without messing everything up". Their reports are in `docs/audit-2026-12-23/`.
+**Where the work stands.** Jobs J1 to J126 are done. The last, on 29 December 2026, made the app friendlier: one main tradition answers first and the pages are shorter. The sixteen before it (J110 to J125, 23 December 2026) were Po's clean-up: "sweeping the app on the code base and structure, clean all the technical debt", "without messing everything up". Their reports are in `docs/audit-2026-12-23/`.
 
 Po has given full authority to decide details and to merge, and wants a short report after each step. Ask Po first only for what costs money, reaches other people, or needs something only Po can do, such as a GitHub setting or a signing key.
 
 ## Job board
 
-Nothing is open: jobs J1 to J125 are done. A new job gets a line here.
+The board is empty: jobs J1 to J126 are done. A new job gets a line here.
 
 | Job | What | Where it is described | About | Status |
 |---|---|---|---|---|
 
-New jobs start at J126. Status is **Open**, **Taken, <date>**, **Waiting for …** or **Done (#<pull request>)**. Done jobs leave the board once their line stands under "Where things stand".
+New jobs start at J127. Status is **Open**, **Taken, <date>**, **Waiting for …** or **Done (#<pull request>)**. Done jobs leave the board once their line stands under "Where things stand".
 
 **How to take a job**
 
@@ -51,6 +51,8 @@ Nothing here is a job yet. Take one when Po says so, or when you are changing th
 - The Balinese days for each task, left out by Po's decision (`docs/world-2026/arts/javabali/rules.md`, part 8).
 - "Naming a baby" and "Changing your name" are still choices in Good days, though the name checker is gone. Po hasn't been asked.
 
+- Two questions from the six testers: should a day that is red only for ceremonies say so, and should "very good" need two traditions? And an idea Po asked about: advice by stage of life. All three: `docs/prototype-six-testers.md`.
+
 **Someone who knows**
 
 - No practitioner has checked the app's own points and cut-offs.
@@ -58,6 +60,7 @@ Nothing here is a job yet. Take one when Po says so, or when you are changing th
 
 **Small faults, known and left**
 
+- Four faults the testers found: `docs/prototype-six-testers.md`, near the end.
 - Capricorn is มกร in the Indian readings and มังกร everywhere else (`sign` in `src/arts/vedic/words.th.ts`).
 - The short Thai weekday names have a full stop in ten calendars and none in the Korean, Indian and numerology ones.
 - About 150 terms written straight into the arts' views have no `lang` for screen readers.
@@ -87,6 +90,14 @@ Nothing here is a job yet. Take one when Po says so, or when you are changing th
 ## Po's decisions
 
 These come before anything a report or a research file says.
+
+**28 and 29 December 2026** (`docs/prototype-six-testers.md`)
+
+- Same design, every feature kept: "don't remove any feature". Make the layout less complex and less long, not the content.
+- One main tradition answers first, on the first screen too. This replaces the tick list of 25 December, which is one link further on.
+- The good-day button on Home stands for all of Good days: "just to make it clear this is going to lead to bigger section."
+- The hours of the day are open on the first page.
+- Approved for the live app on 29 December: "Holy moo approve. Fix now".
 
 **23 December 2026**
 
@@ -152,3 +163,4 @@ The newest lines. When you add one at the end, move the oldest to `docs/history/
 - 24 December 2026 (#234): **graphs and flags.** Readings opens with Life at a glance (five parts of life as bars) and folded green and red flags with a picture to share; Year ahead shows the twelve months as a graph. Po chose these from suggestions made after a comment about two other sites, and left out "Your life so far", two people side by side and "when it gets easier".
 - 24 December 2026 (#235): **a new front page**, live after Po compared it with the old one. After "Your day", five tiles by what people come with, then every page by name in small tiles. The day's hours are a graph, and the app and updates card is on Settings only. The idea is from the review of 22 December 2026 (`docs/audit-2026-12/whole-app.md`, part 4).
 - 25 December 2026 (#236): **only the chosen traditions in the drop-down, and the new address.** "Which tradition do you follow most?" lists only what is chosen in "What to see", and isn't there with one tradition. Po renamed the repository to holy-moo, so every address in the app is now popo54321.github.io/holy-moo, with Android 2.2.1 to carry it. Somebody new is now asked which traditions to see, right after their birth date, in Thai as well.
+- 29 December 2026: J126 done (#PRNUM). **A friendlier Holy Moo, live after Po tried it.** One main tradition answers first and the others stand under it; Home and Today are one page; "Ask a question" is new; Good days asks what you are planning and remembers it; long lists start short with a search; and one "Copy to ask an AI" button a page. Everything people had chosen or saved stays. Several places where two pages gave different answers to one question are put right.

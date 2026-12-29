@@ -15,6 +15,7 @@ import { Chips } from '../../shared/answer/Chips.tsx'
 import { getLensState, lensCulture } from '../../shared/lens/lens.ts'
 import { AdjustRow } from '../../shared/answer/AdjustRow.tsx'
 import { Fold } from '../../shared/answer/Fold.tsx'
+import { LaterPart } from '../../shared/read/LaterPart.tsx'
 import { Lines, Part, ShelfIntro, Sources } from '../shelf/Shelf.tsx'
 import { Ages } from './Ages.tsx'
 import { HappyAges } from './Customs.tsx'
@@ -251,7 +252,7 @@ export default function ChongPage({ go }: TabProps) {
         </Fold>
       )}
 
-      <Part title={w.friendsTitle(name(animal))} ask={ask}>
+      <LaterPart title={w.friendsTitle(name(animal))} ask={ask}>
         <dl className="birth-friends">
           <div>
             <dt>{w.partner}</dt>
@@ -271,9 +272,9 @@ export default function ChongPage({ go }: TabProps) {
           </div>
         </dl>
         <p className="small muted">{w.frictionNote}</p>
-      </Part>
+      </LaterPart>
 
-      <Part title={w.laterTitle} ask={ask}>
+      <LaterPart title={w.laterTitle} ask={ask}>
         <ul>
           {nextThaiClashes(animal, year).map((x) => (
             <li key={x.year}>
@@ -281,7 +282,7 @@ export default function ChongPage({ go }: TabProps) {
             </li>
           ))}
         </ul>
-      </Part>
+      </LaterPart>
 
       <Fold title={w.whichTitle} eager>
         <Lines items={[...w.which]} />

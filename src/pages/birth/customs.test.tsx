@@ -11,6 +11,7 @@ import { SMALL_ARTS } from '../../sections/small/registry.ts'
 import { _resetFollowed, toggleFollow } from '../../shared/lens/customs.ts'
 import { customsOf } from '../../shared/lens/customsOf.ts'
 import { setLens } from '../../shared/lens/lens.ts'
+import { last } from '../../shared/main/tabMemory.ts'
 import { peekPlaceAsk } from '../pray/handoff.ts'
 import BirthdayPage from './BirthdayPage.tsx'
 import ChongPage from './ChongPage.tsx'
@@ -26,6 +27,8 @@ beforeEach(() => {
   localStorage.clear()
   _resetPeopleCache()
   _resetFollowed()
+  // Each test is a first visit: the page opens on its first tab.
+  last.clear()
   setLang('en')
   setLens('culture:thai')
   go.mockClear()
@@ -36,6 +39,13 @@ afterEach(() => {
   setLens('all')
 })
 const birthday = () => draw(<BirthdayPage go={go} tabs={[]} />)
+const tabs = () => [...box.querySelectorAll<HTMLElement>('[role="tab"]')]
+const openTab = () => tabs().find((b) => b.getAttribute('aria-selected') === 'true')!.textContent
+/** Your birthday on the tab with the other peoples' customs. */
+const elsewhere = () => {
+  birthday()
+  act(() => tabs().find((b) => /^(Elsewhere|ที่อื่นในโลก)$/.test(b.textContent!))!.click())
+}
 const ages = () => {
   draw(<ChongPage go={go} tabs={[]} />)
   const b = [...box.querySelectorAll('button')].find((x) => /^(Unlucky ages|เบญจเพส)$/.test(x.textContent!))
@@ -60,17 +70,22 @@ function open(title: RegExp) {
 }
 
 describe('Your birthday', () => {
-  it('adds one closed line for a Thai reader, under the Thai answer', () => {
+  it('adds one closed line for a Thai reader, after the Thai answer', () => {
     born('1990-08-15', '10:00')
     birthday()
+    // The Thai day and year come first; the others wait in the last tab.
+    expect(tabs().map((b) => b.textContent)).toEqual(['Your day', 'Your year', 'Elsewhere'])
+    expect(openTab()).toBe('Your day')
+    expect(box.textContent).toContain('Say the prayer')
+    expect(box.textContent).not.toContain('Your birthday in other traditions')
+    elsewhere()
     expect(box.textContent).toContain('Your birthday in other traditions')
     expect(box.textContent).toContain('From the rest of the world (4)')
     expect(box.textContent).not.toContain('peridot')
-    expect(box.textContent!.indexOf('Your birthday in other traditions')).toBeGreaterThan(box.textContent!.indexOf('Your birth-year chedi'))
   })
   it('answers from the birth date and time', () => {
     born('1990-08-15', '10:00')
-    birthday()
+    elsewhere()
     open(/rest of the world/)
     expect(box.textContent).toContain('Wednesday before noon: the elephant with tusks')
     expect(box.textContent).toContain('August: peridot, spinel or sardonyx')
@@ -81,7 +96,7 @@ describe('Your birthday', () => {
   })
   it('gives both Wednesdays with no birth time', () => {
     born('1990-08-15')
-    birthday()
+    elsewhere()
     open(/rest of the world/)
     expect(box.textContent).toContain('It depends on the hour you were born:')
     expect(box.textContent).toContain('Wednesday from noon: the elephant without tusks')
@@ -90,25 +105,30 @@ describe('Your birthday', () => {
     born('1990-08-15', '10:00')
     setLens('culture:western')
     birthday()
+    // The page opens on their own people's customs, and the Thai prayer waits in the tab after.
+    expect(tabs().map((b) => b.textContent)).toEqual(['Elsewhere', 'Your day', 'Your year'])
+    expect(openTab()).toBe('Elsewhere')
     expect(box.textContent).toContain('August: gladiolus or poppy')
-    expect(box.textContent!.indexOf('gladiolus or poppy')).toBeLessThan(box.textContent!.indexOf('Say the prayer'))
     expect(box.textContent).not.toContain('elephant with tusks')
+    expect(box.textContent).not.toContain('Say the prayer')
+    act(() => tabs()[1].click())
+    expect(box.textContent).toContain('Say the prayer')
   })
   it('shows a followed people’s in the page', () => {
     born('1990-08-15', '10:00')
     toggleFollow('burmese')
-    birthday()
+    elsewhere()
     expect(box.textContent).toContain('elephant with tusks')
     expect(box.textContent).toContain('From the rest of the world (3)')
   })
   it('says what the birthday ranking is, and gives the Nine Star year in its place', () => {
     born('1990-08-15', '10:00')
-    birthday()
+    elsewhere()
     open(/birthday ranking/)
     expect(box.querySelector('.birth-ranking')!.textContent).toContain('A Japanese fortune website makes it')
     expect(box.querySelector('.birth-ranking')!.textContent).toMatch(/2027: .+/)
     setLang('th')
-    birthday()
+    elsewhere()
     open(/อันดับวันเกิด/)
     expect(box.querySelector('.birth-ranking')!.textContent).toMatch(/ปี 2570: ทั้งปีเป็น/)
   })

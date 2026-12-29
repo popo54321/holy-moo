@@ -300,6 +300,20 @@ async function main() {
           await settle(page)
           return true
         }
+        /** Each of the tabs inside a page (PageTabs) but the first, which is open already. */
+        const insideTabs = async (where: string) => {
+          const count = await page.locator('main [role=tab]').count()
+          for (let i = 1; i < count; i++) {
+            const t = page.locator('main [role=tab]').nth(i)
+            const label = ((await t.textContent()) ?? '').trim()
+            await t.click()
+            await settle(page)
+            await audit(`${where}, ${label}`)
+          }
+          // The page remembers its open tab for the visit, so leave it on the first.
+          if (count > 1) await page.locator('main [role=tab]').first().click()
+          await settle(page)
+        }
         const closePanel = async () => {
           await page.keyboard.press('Escape')
           await settle(page)
@@ -309,7 +323,14 @@ async function main() {
           for (const tab of ['home', 'today', 'year', 'match', 'people', 'export', 'signs', 'more', 'settings']) {
             await go(tab)
             await audit(tab)
+            await insideTabs(tab)
           }
+          // The question page: its cards, then one question answered.
+          await go('ask')
+          await audit('ask')
+          await page.locator('.ap-card-subs button').first().click()
+          await settle(page)
+          await audit('ask, one question')
           // Compatibility's Adjust panel: the second person and what the match is for (ROADMAP J20).
           await go('match')
           if (await adjust()) {
@@ -344,6 +365,8 @@ async function main() {
           for (const tab of ['charms', 'pray', 'dreams', 'signs', 'house']) {
             await go(tab)
             await audit(tab)
+            await insideTabs(tab)
+            await go(tab)
             await oneChoice(tab)
             await go(tab)
             await each('.shelf-switch button.secondary', async (l) => {
@@ -362,12 +385,14 @@ async function main() {
           for (const tab of ['chong', 'birthday', 'moves']) {
             await go(tab)
             await audit(tab)
+            await insideTabs(tab)
           }
           // The chants (J35): the list, one short chant and one long one; then the vows page and its form.
           await go('chants')
           await audit('chants')
           for (const name of ['namo', 'pahung']) {
             // Opened by the page's own list; Back returns to it (the address stays #chants).
+            await openAll(page)
             await page.locator('.shelf-card', { hasText: name === 'namo' ? /นะโม|Namo/ : /พาหุงมหากา|Pahung/ }).first().click()
             await settle(page)
             await audit(`chants, ${name}`)
@@ -412,6 +437,8 @@ async function main() {
           // Festivals and offerings: the list, one tradition, and the first festival with its Good days links.
           await go('festivals')
           await audit('festivals')
+          await insideTabs('festivals')
+          await go('festivals')
           await oneChoice('festivals')
           await page.locator('.festival-next').click()
           await settle(page)
@@ -556,6 +583,8 @@ async function main() {
         const readings = async (where: string) => {
           await go('read')
           await audit(where)
+          await insideTabs(where)
+          await go('read')
           if (await adjust()) {
             await audit(`${where}, Adjust panel`)
             await each('.sheet .adjust-choices button.person-chip', (l) => audit(`${where} ${l}`))
@@ -567,6 +596,15 @@ async function main() {
           // Readings again on a phone, where tables and grids take another shape.
           await page.setViewportSize({ width: 390, height: 844 })
           await readings('phone read')
+          // Several traditions, each answering by itself: the main one leads, with what the others say under it.
+          await page.evaluate(() => localStorage.setItem('bazi.lens.v1', JSON.stringify({ lens: 'mix:thai+chinese+western', combine: false, chosen: true })))
+          await page.reload()
+          await settle(page)
+          for (const tab of ['home', 'today', 'ask', 'year', 'match', 'gooddays', 'read']) {
+            await go(tab)
+            await audit(`several, ${tab}`)
+            await insideTabs(`several, ${tab}`)
+          }
         }
         await ctx.close()
       }

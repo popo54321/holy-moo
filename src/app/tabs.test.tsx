@@ -14,15 +14,16 @@ import { _resetPeopleCache, startWith } from '../people/people.ts'
 import { HOME, SHELL_TABS, TABS, buildTabs, tabOf } from './tabs.tsx'
 import { SECTIONS, TAB_ORDER } from '../sections/registry.ts'
 import { ORDER } from '../arts/base.ts'
-import { placeOf } from './places.ts'
+import { PLACES, placeOf } from './places.ts'
 
 /** Every tab, in TAB_ORDER, then the tabs it doesn't list, section by section. */
-const IDS = ['home', 'today', 'read', 'year', 'short', 'match', 'gooddays', 'calendar', 'charms', 'pray', 'dreams', 'signs', 'house', 'learn', 'people', 'export', 'settings', 'reminders', 'wallpaper', 'more', 'monthdays', 'festivals', 'names', 'compass', 'chong', 'birthday', 'moves', 'chants', 'vows']
+const IDS = ['home', 'today', 'read', 'year', 'short', 'match', 'gooddays', 'calendar', 'charms', 'pray', 'dreams', 'signs', 'house', 'learn', 'people', 'export', 'settings', 'reminders', 'wallpaper', 'ask', 'more', 'monthdays', 'festivals', 'names', 'compass', 'chong', 'birthday', 'moves', 'chants', 'vows']
 const BAR_EN = ['Today', 'Me', 'Calendar', 'Together', 'More']
 const BAR_TH = ['วันนี้', 'ดวงของฉัน', 'ปฏิทิน', 'ดวงคู่', 'เพิ่มเติม']
-/** Which bar button each address marks (none for the home page). */
+/** Which bar button each address marks. Home and Today are one page, so an address nobody knows marks Today too. */
 const PLACE_OF: Record<string, string | undefined> = {
-  home: undefined,
+  home: 'Today',
+  ask: 'More',
   today: 'Today',
   read: 'Me',
   chart: 'Me',
@@ -52,10 +53,10 @@ const PLACE_OF: Record<string, string | undefined> = {
   reminders: 'More',
   wallpaper: 'More',
   more: 'More',
-  iching: undefined,
-  fortune: undefined,
-  herbs: undefined,
-  nonsense: undefined,
+  iching: 'Today',
+  fortune: 'Today',
+  herbs: 'Today',
+  nonsense: 'Today',
 }
 
 describe('tabs from the registry', () => {
@@ -70,11 +71,9 @@ describe('tabs from the registry', () => {
       expect(t.label.en && t.label.th && t.note.en && t.note.th && t.icon).toBeTruthy()
     }
   })
-  it('links every tab but the home page and the More list from the home page', () => {
-    expect(TABS.filter((t) => t.onHome !== false).map((t) => t.id)).toEqual(IDS.filter((id) => id !== 'home' && id !== 'more'))
-  })
-  it('puts every tab in a place, but the home page', () => {
-    for (const id of IDS) expect(placeOf(id)?.id === undefined).toBe(id === HOME)
+  it('puts every tab in one place, Home with Today', () => {
+    for (const id of IDS) expect(PLACES.filter((p) => p.tabs.includes(id)), id).toHaveLength(1)
+    expect(placeOf(HOME).id).toBe('today')
   })
   it('opens each tab from its own address and the old ones', () => {
     for (const id of IDS) {
@@ -96,7 +95,7 @@ describe('tabs from the registry', () => {
   it('puts a tab missing from TAB_ORDER last, so a new section needs no other change', () => {
     const spells = { ...SECTIONS[1], tabs: [{ ...SECTIONS[1].tabs[0], id: 'spells' }] }
     expect(buildTabs([...SECTIONS, spells]).map((t) => t.id)).toEqual([...IDS, 'spells'])
-    expect(placeOf('spells')?.id).toBe('more')
+    expect(placeOf('spells').id).toBe('more')
   })
 })
 
@@ -131,7 +130,7 @@ describe('the shell', () => {
     show('', lang)
     expect(bar().map((b) => b.querySelectorAll('span')[1].textContent)).toEqual(labels)
     for (const b of bar()) expect(b.querySelector('.bottom-bar-icon')?.getAttribute('aria-hidden')).toBe('true')
-    expect(here()).toBeUndefined()
+    expect(here()).toBe(labels[0])
   })
   it('has no row of tabs and no language switch in the header', () => {
     show('')
@@ -169,11 +168,12 @@ describe('the shell', () => {
   it('moves the address when a place or a tab at the top is chosen, one history entry each', () => {
     show('')
     const start = history.length
-    const go = ['today', 'read', 'calendar', 'match', 'more']
-    for (const [i, b] of bar().entries()) {
+    // The page opens on Home, the first place, so the others are the ones that move.
+    const go = ['read', 'calendar', 'match', 'more']
+    for (const [i, b] of bar().slice(1).entries()) {
       act(() => b.click())
       expect(location.hash).toBe(`#${go[i]}`)
-      expect(here()).toBe(BAR_EN[i])
+      expect(here()).toBe(BAR_EN[i + 1])
       expect((history.state as { moo: number }).moo).toBe(i + 1)
     }
     expect(history.length).toBe(start + go.length)
@@ -199,16 +199,37 @@ describe('the shell', () => {
     await until(() => box.querySelector('nav.sub-tabs button[aria-current="page"]')?.textContent === 'Readings')
     expect(box.querySelector('nav.sub-tabs button[aria-current="page"]')?.textContent).toBe('Readings')
   })
-  it('lists the other sections on More, and opens them', async () => {
+  it('lists every page on More, the question page first, and opens them', async () => {
     show('more')
-    await until(() => box.querySelectorAll('.more-row').length > 0)
-    const rows = [...box.querySelectorAll<HTMLButtonElement>('.more-row')]
-    expect(rows.map((r) => r.querySelector('b')?.textContent)).toEqual(['Short readings', 'Charms', 'Places to pray', 'Chants', 'My promises and thanks', 'Clash year (ปีชง)', 'Your birthday', 'Rahu, Saturn and Jupiter moves', 'Dream meanings', 'Signs', 'Lucky home', 'Feng shui compass', 'Festivals and offerings', 'Lucky numbers', 'Reminders', 'Lucky wallpaper', 'About the arts', 'Birth details', 'Ask AI', 'Settings'])
-    act(() => rows[13].click())
+    await until(() => box.querySelectorAll('.day-page-row').length > 0)
+    const rows = [...box.querySelectorAll<HTMLButtonElement>('.day-page-row')]
+    expect(rows.map((r) => r.querySelector('b')?.textContent)).toEqual(['Ask a question', 'Places to pray', 'Chants', 'My promises and thanks', 'Festivals and offerings', 'Your birthday', 'Clash year (ปีชง)', 'Rahu, Saturn and Jupiter moves', 'Short readings', 'Dream meanings', 'Signs', 'Lucky numbers', 'Lucky home', 'Feng shui compass', 'Charms', 'Lucky wallpaper', 'Birth details', 'Reminders', 'Ask AI', 'About the arts', 'Settings', 'Today', 'Readings', 'Year ahead', 'Calendar', 'Good days', 'Good days by month', 'Compatibility'])
+    // Every page of the app is there once: all but the front page and More itself.
+    expect(rows).toHaveLength(TABS.length - 2)
+    act(() => rows[11].click())
     expect(location.hash).toBe('#names')
     expect(here()).toBe('More')
     await until(() => !!box.textContent?.includes('Car plate'))
     expect(box.textContent).toContain('Car plate')
+  })
+  it('finds a page on More by an everyday word, in either language', async () => {
+    show('more')
+    await until(() => !!box.querySelector('.day-search input'))
+    const type = (v: string) =>
+      act(() => {
+        const input = box.querySelector<HTMLInputElement>('.day-search input')!
+        Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!.set!.call(input, v)
+        input.dispatchEvent(new Event('input', { bubbles: true }))
+      })
+    const found = () => [...box.querySelectorAll('.day-page-row b')].map((b) => b.textContent)
+    type('ทะเบียนรถ')
+    expect(found()).toEqual(['Lucky numbers'])
+    type('lottery')
+    expect(found()).toContain('Dream meanings')
+    type('zzz')
+    expect(found()).toEqual([])
+    type('')
+    expect(found()).toHaveLength(TABS.length - 2)
   })
   it('changes the language on Settings', async () => {
     show('settings')

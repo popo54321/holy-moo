@@ -9,7 +9,6 @@ const EN: SignsWords = {
   notice: 'These are beliefs, not predictions. A sign cannot tell what will happen, so there is no need to worry over one. If something in your body keeps going, such as a twitch that lasts for weeks, see a doctor.',
   cowAlt: 'The cow with a little house lizard on its hoof',
   signs: 'Signs',
-  undoWays: 'Ways to undo bad luck',
   moles: 'Moles',
   search: 'What happened?',
   searchHint: 'For example: right eye twitching',

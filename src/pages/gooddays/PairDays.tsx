@@ -1,8 +1,8 @@
-// Good days for two people (ROADMAP J38): the answer card (days good for both, then days good for
-// one of them and why) and one day in the full list.
+// Good days for two people (ROADMAP J38): the days good for only one of them and why, and one day in
+// the full list. The days good for both are on the answer card (src/pages/ask/DayPicks.tsx).
 import { useState } from 'react'
-import { isPersonal, nameDay, nameIn } from '../../calendar/gooddays/named.ts'
-import { oneSided, rankPairs, type PairDay, type PairWhy, type Stretch } from '../../calendar/gooddays/pair.ts'
+import { nameDay, nameIn } from '../../calendar/gooddays/named.ts'
+import { oneSided, type PairDay, type PairWhy, type Stretch } from '../../calendar/gooddays/pair.ts'
 import type { DayNote } from '../../calendar/gooddays/types.ts'
 import { longDate } from '../../i18n/dates.ts'
 import { pick, type Lang } from '../../i18n/lang.ts'
@@ -14,6 +14,7 @@ import { artInGroup, gradeWord } from '../../calendar/gooddays/choices.ts'
 import { PAIR_WORDS } from './pairWords.ts'
 import { hoursText } from './pairView.ts'
 import TermText from './TermText.tsx'
+import { Fold } from '../../shared/answer/Fold.tsx'
 import { AskAi } from '../../shared/askai/AskAi.tsx'
 import type { Person } from '../../people/people.ts'
 import { GOODDAYS_PAGE_WORDS as W } from './words.ts'
@@ -72,64 +73,30 @@ const pairNotes = (d: PairDay): DayNote[] => {
   return d.iso === todayIso() ? notes : thatDay(notes)
 }
 
-function PairItem({ d, names, hours, lang }: { d: PairDay; names: Names; hours: (d: PairDay) => Stretch[] | null; lang: Lang }) {
-  const many = d.a.arts.length > 1
-  const both = d.fit === 'both'
-  // One art: its first reason about the day itself, the same for both people. Without one, each person's own.
-  const shared = both && !many ? d.a.arts[0].reasons.find((r) => d.b.arts[0].reasons.includes(r) && !isPersonal(r, lang)) : undefined
-  return (
-    <li className={`grade-${d.grade.toLowerCase()}`}>
-      <span className="gd-best-head">
-        <b>{longDate(d.iso, lang)}</b> {both && <span className={`grade ${d.grade.toLowerCase()}`}>{gradeWord(d.grade, lang)}</span>}
-      </span>
-      <span className="small">{fitLine(d, names, lang)}</span>
-      {both && (many || shared) ? (
-        shared && (
-          <span className="small">
-            <TermText s={d.iso === todayIso() ? shared : thatDay(shared)} />
-          </span>
-        )
-      ) : (
-        <>
-          <OneSide name={names.a} d={d.a} why={d.whyA} plus={d.plusA} many={many} lang={lang} />
-          <OneSide name={names.b} d={d.b} why={d.whyB} plus={d.plusB} many={many} lang={lang} />
-        </>
-      )}
-      {d.grade !== 'Avoid' && <Hours hours={hours(d)} lang={lang} />}
-      <DayNotes notes={pairNotes(d)} />
-    </li>
-  )
-}
-
-/** The answer: up to three days good for both, or the nearest there is, and days good for one of them only. */
-export function PairBest({ days, names, hours, searched, lang, people }: { /** Both people, for "Ask AI". */ people: readonly Person[]; days: PairDay[]; names: Names; hours: (d: PairDay) => Stretch[] | null; searched: number; lang: Lang }) {
-  const p = pick(PAIR_WORDS, lang)
-  const ranked = rankPairs(days)
-  const both = ranked.filter((d) => d.fit === 'both').slice(0, SHOWN)
-  const near = both.length ? [] : ranked.slice(0, SHOWN)
-  const one = oneSided(days)
-    .filter((d) => !near.includes(d))
+/** The days good for only one of the two, three at most, each person's reason beside them. For a couple with few shared days, or a day that matters more to one. */
+export function OneOnly({ days, shown, names, hours, lang }: { days: readonly PairDay[]; /** The days the card has already. */ shown: ReadonlySet<string>; names: Names; hours: (d: PairDay) => Stretch[] | null; lang: Lang }) {
+  const one = oneSided([...days])
+    .filter((d) => !shown.has(d.iso))
     .slice(0, SHOWN)
-  const list = (xs: PairDay[]) => (
-    <ol className="gd-best-list">
-      {xs.map((d) => (
-        <PairItem key={d.iso} d={d} names={names} hours={hours} lang={lang} />
-      ))}
-    </ol>
-  )
+  if (!one.length) return null
+  const many = one[0].a.arts.length > 1
   return (
-    <section className="card gd-best gd-pair" aria-labelledby="gd-best-title" data-ask>
-      <h3 id="gd-best-title">{p.title(names.a, names.b)}</h3>
-      {both.length ? list(both) : <p className="small">{near.length ? p.noneButNear(searched) : p.none(searched)}</p>}
-      {near.length > 0 && list(near)}
-      {one.length > 0 && (
-        <>
-          <h4 className="gd-pair-sub">{p.oneTitle}</h4>
-          {list(one)}
-        </>
-      )}
-      {ranked.length > 0 && <AskAi title={p.title(names.a, names.b)} people={people} />}
-    </section>
+    <Fold title={pick(PAIR_WORDS, lang).oneTitle} eager className="gd-one-only">
+      <ol className="gd-best-list">
+        {one.map((d) => (
+          <li key={d.iso} className={`grade-${d.grade.toLowerCase()}`}>
+            <span className="gd-best-head">
+              <b>{longDate(d.iso, lang)}</b>
+            </span>
+            <span className="small">{fitLine(d, names, lang)}</span>
+            <OneSide name={names.a} d={d.a} why={d.whyA} plus={d.plusA} many={many} lang={lang} />
+            <OneSide name={names.b} d={d.b} why={d.whyB} plus={d.plusB} many={many} lang={lang} />
+            {d.grade !== 'Avoid' && <Hours hours={hours(d)} lang={lang} />}
+            <DayNotes notes={pairNotes(d)} />
+          </li>
+        ))}
+      </ol>
+    </Fold>
   )
 }
 

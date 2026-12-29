@@ -16,7 +16,7 @@ import { AskAi } from '../../shared/askai/AskAi.tsx'
 import { Native } from '../../shared/Native.tsx'
 
 /** Points of one kind, in everyday words, with the art's own term small under each. */
-function Points({ points, lang }: { points: MatchPoint[]; lang: Lang }) {
+export function Points({ points, lang }: { points: MatchPoint[]; lang: Lang }) {
   const ui = pick(W, lang)
   const mark = (p: MatchPoint) => (p.tone === 'good' ? ui.helps : p.tone === 'hard' ? ui.strains : ui.note)
   return (
@@ -39,7 +39,7 @@ function Points({ points, lang }: { points: MatchPoint[]; lang: Lang }) {
 const TONE_CLASS = { favourable: 'good', mixed: 'mixed', challenging: 'hard' } as const
 
 /** What the year, or the years ahead, hold for the two of them, in the art's own card (Nine Star Ki, ROADMAP J91; Bazi, J83). */
-function NowPart({ now }: { now: MatchNow }) {
+export function NowPart({ now }: { now: MatchNow }) {
   return (
     <section>
       <h4 className="mt-sub">{now.title}</h4>

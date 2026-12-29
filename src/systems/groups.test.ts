@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import '../arts/everyArt.ts'
 import { computeChart } from '../chart/engine/chart.ts'
-import { GROUPS, loadGroupChoice } from './groups.ts'
+import { GROUPS } from './groups.ts'
 import { GROUP_THEME, THEMES, contrast, mix } from './themes.ts'
 import { ELEMENT_PALACES, readTogether } from './together.ts'
 
@@ -16,15 +16,8 @@ const testPerson = computeChart({
   ziHourRule: 'next-day',
 })
 const today = new Date('2026-12-15T05:00:00Z')
-const store = (o: Record<string, string>) => ({ getItem: (k: string) => o[k] ?? null })
 
 describe('groups', () => {
-  it('keeps an old saved art choice working', () => {
-    expect(loadGroupChoice(store({ 'bazi.system.v1': 'flyingstars' }))).toEqual({ group: 'chinese', focus: 'flyingstars' })
-    expect(loadGroupChoice(store({ 'bazi.group.v1': 'thai', 'bazi.system.v1': 'vedic' }))).toEqual({ group: 'thai', focus: null })
-    expect(loadGroupChoice(store({ 'bazi.group.v1': 'all', 'bazi.system.v1': 'vedic' }))).toEqual({ group: null, focus: null })
-    expect(loadGroupChoice(store({}))).toEqual({ group: null, focus: null })
-  })
   it('gives each element the classical directions', () => {
     expect(ELEMENT_PALACES.Water).toEqual(['N'])
     expect(ELEMENT_PALACES.Metal).toEqual(['W', 'NW'])

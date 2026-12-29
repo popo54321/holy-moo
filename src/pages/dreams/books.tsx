@@ -1,6 +1,7 @@
 // The traditions a dream can be read by: their flags, their culture in the header's "What to see",
 // and the order they show in.
 import { Fragment, type ReactNode } from 'react'
+import { getFollowed } from '../../shared/lens/customs.ts'
 import { getLensState, isMine, isWide, shownOrigins } from '../../shared/lens/lens.ts'
 import { LENS_WORDS } from '../../shared/lens/words.ts'
 import { pick, tr, type Lang } from '../../i18n/lang.ts'
@@ -10,6 +11,7 @@ import { DREAM_CHOICES } from '../../sections/dreams/choices/index.ts'
 import { BAD_DREAM_CUSTOMS } from '../../sections/dreams/after.ts'
 import type { Dream } from '../../sections/dreams/types.ts'
 import { Part } from '../shelf/Shelf.tsx'
+import { mainCulture } from '../../shared/main/main.ts'
 import { FIRST_SIX, ORIGINS, REGIONS, originRank, originsIn, shownWith, type OriginId } from '../../systems/regions.ts'
 
 /** The three main books, which each dream has a field for, then the first three of the others. */
@@ -32,7 +34,7 @@ export interface DreamBook {
 /**
  * The books of the cultures chosen in the header come first; the others fold away
  * under "What other traditions say" (ROADMAP J16), `shared` first, and the rest of the world's by region and `after` last.
- * With no book from the choice, all show.
+ * With no book from the choice, all show. The main tradition's book and those of the peoples followed stand open, and the rest fold.
  */
 export function sortBooks(books: DreamBook[], lang: Lang, shared?: ReactNode, after?: ReactNode): ReactNode {
   const wide = isWide(getLensState().lens)
@@ -42,6 +44,10 @@ export function sortBooks(books: DreamBook[], lang: Lang, shared?: ReactNode, af
   let mine = own.length ? own : books.filter((b) => shownWith({ origins: [b.id] }).some((o) => shownOrigins().includes(o)))
   // With everything chosen, or no book from the choice, the first six stand open and the rest of the world folds (J100).
   if (wide || !mine.length) mine = books.filter((b) => FIRST_SIX.includes(b.id) || own.includes(b))
+  const main = books.filter((b) => b.id === mainCulture())
+  // The peoples followed by hand were asked for by name, so their books stay open beside it.
+  if (main.length) mine = [...main, ...books.filter((b) => !main.includes(b) && getFollowed().includes(b.id))]
+  if (mine.length === books.length) return <>{show(books)}{shared}{after}</>
   if (!mine.length || mine.length === books.length) return after ? <>{show(books)}{after}</> : show(books)
   const rest = books.filter((b) => !mine.includes(b))
   const lines = rest.filter((b) => b.line).sort((a, b) => originRank(a.id) - originRank(b.id))

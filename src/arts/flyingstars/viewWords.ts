@@ -14,7 +14,6 @@ const EN: FlyingstarsViewWords = {
   profileReading: 'Profile reading',
   yourDirections: 'Your directions, south at the top',
   name: 'Name',
-  facingDegrees: 'Facing degrees',
   yearBuiltOrMoved: 'Year built or moved in',
   get yearExample() {
     return `e.g. ${yearIn(2019, 'en')}`

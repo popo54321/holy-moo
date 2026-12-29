@@ -116,7 +116,7 @@ describe('Calendar: For you, in plain words', () => {
     act(() => cell(4).click())
     expect(box.querySelector('.mg-sheet')!.textContent).toContain('Theme of the day: new ideas')
     act(() => button('Close').click())
-    act(() => button('Next month ›').click())
+    act(() => box.querySelector<HTMLButtonElement>('button[aria-label="Next month"]')!.click())
     expect(box.querySelector('.plan-month h3')!.textContent).toBe('Your month: January 2027')
     expect(box.querySelectorAll('.mg-day')).toHaveLength(31)
   })
@@ -153,7 +153,13 @@ describe('Calendar: For you, in plain words', () => {
 describe('Readings: Using your elements', () => {
   it.each(['en', 'th'] as const)('shows the guide (%s)', (lang) => {
     show(<ReadPage onEdit={() => {}} />, lang)
-    // Since J20 the guide sits in a fold drawn when it is opened; since J47 the fold is right under the Chinese card.
+    // The guide has its place in the tab of life periods and colours, in a fold drawn when it is opened.
+    // The Chinese reading leads there, which is the main one in English and one of the others in Thai.
+    if (lang === 'en') {
+      act(() => box.querySelector<HTMLButtonElement>('#tab-read-main')!.click())
+      act(() => button('How to use your elements').click())
+    } else act(() => box.querySelector<HTMLButtonElement>('#tab-read-life')!.click())
+    expect(box.querySelector('#tab-read-life')!.getAttribute('aria-selected')).toBe('true')
     const fold = box.querySelector<HTMLDetailsElement>('details.read-elements')!
     expect(fold.querySelector('summary')!.textContent).toContain(lang === 'th' ? 'ธาตุของคุณเอาไปใช้อย่างไร' : 'Using your elements')
     expect(fold.querySelector('.el-guide')).toBeNull()

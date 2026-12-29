@@ -1,0 +1,57 @@
+/* The parts of Readings, Year ahead, Compatibility and the Calendar. */
+.mp-subjects h3 { margin: 0 0 0.6rem; }
+.mp-subject-chips { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.45rem; }
+.mp-subject-chips .person-chip { min-width: 0; min-height: 2.75rem; padding-inline: 0.4rem; }
+.mp-further h3 { margin: 0 0 0.3rem; }
+.mp-further .btn { min-height: 2.75rem; display: inline-flex; align-items: center; text-align: center; white-space: normal; max-width: 100%; }
+.mp-how { margin: 0.6rem 0; }
+.mp-how > summary { display: flex; align-items: center; gap: 0.35rem; min-height: 2.75rem; cursor: pointer; color: var(--accent); font-size: 0.95rem; list-style: none; }
+.mp-how > summary::before { content: '▸'; }
+.mp-how[open] > summary::before { content: '▾'; }
+.mp-how > summary::-webkit-details-marker { display: none; }
+.mp-to { min-height: 2.75rem; text-align: start; }
+.mp-other { margin-bottom: 0.6rem; }
+.mp-family > .read-origin { margin: 0.4rem 0 0; }
+.layout-computer .mp-subject-chips { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.mp-match-who p { margin: 0 0 0.4rem; }
+.mp-match-who .mp-label { margin: 0.6rem 0 0.35rem; font-weight: 600; }
+.mp-row { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.mp-row .person-chip { min-height: 2.75rem; max-width: 100%; }
+.mp-score { border-top: 1px solid var(--border); padding-top: 0.6rem; }
+.mp-score .mt-sub { font-size: 0.95rem; }
+.mp-more-of { margin-top: 0.7rem; }
+.mp-more-of > .fold-body > * + * { margin-top: 0.7rem; }
+.mp-more-of .mt-why-card { border: 0; padding: 0; box-shadow: none; background: none; }
+.mp-notime { margin: 0.7rem 0; }
+.mp-notime p { margin: 0.2rem 0; }
+.mp-notime a { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--accent); font-weight: 600; }
+.mt-days-title { margin: 0.9rem 0 0; font-size: 1.05rem; }
+/* The lotus stands beside the number, so neither a festival's name nor large text can push it out. */
+.mp-holy { font-size: 0.95rem; line-height: 1.1; }
+.mp-tally { margin: 0.5rem 0; padding: 0.6rem 0.8rem; border-radius: 12px; background: var(--moo-gold-soft); color: var(--text); }
+.mp-tally p { margin: 0; }
+.mp-tally p + p { margin-top: 0.2rem; }
+.mp-holy-list { margin: 0.8rem 0; }
+.mp-holy-list h4 { margin: 0 0 0.4rem; }
+.mp-past { color: var(--muted); border-style: dashed; }
+.mp-dates { margin: 0.2rem 0; }
+.mg-month .plan-nav.mp-nav { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; }
+.mg-month .plan-nav.mp-nav > .btn { flex: none; min-width: 2.75rem; padding-inline: 0; order: 0; }
+.mg-month .plan-nav.mp-nav > select { flex: 1 1 5.6rem; order: 0; width: auto; min-width: 0; min-height: 2.75rem; }
+.mg-month .plan-nav.mp-nav > .btn:nth-of-type(n + 3) { order: 1; flex: 1 1 100%; padding-inline: 1rem; }
+/* The fold's line already says the title. */
+.mp-later > .fold-body > .shelf-part > h3:first-child { display: none; }
+@media screen and (min-width: 1100px) {
+  /* Room for two months beside each other. */
+  :root .ya-months { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+  :root .ya-month[open] { grid-column: 1 / -1; }
+}
+/* The narrowest phones: whole words in the tabs, and the picture over the word on the subject buttons. */
+@media (max-width: 359px) {
+  .read-page > .mp-tabs button, .birth-page > .mp-tabs button { padding-inline: 0.1rem; font-size: 0.8rem; }
+  .mp-subject-chips .person-chip { display: grid; justify-items: center; padding: 0.25rem 0.1rem; line-height: 1.3; }
+}
+.mp-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); gap: 0.5rem; }
+.mp-two .btn { justify-content: center; margin: 0; padding-inline: 0.7rem; line-height: 1.35; }
+:root .mg-link { min-height: 2.75rem; }
+:root .plan-month summary:not(.mp-how > summary), :root .ya-months details details > summary, :root .mt-now + details > summary { min-height: 2.75rem; padding-block: 0.6rem; }

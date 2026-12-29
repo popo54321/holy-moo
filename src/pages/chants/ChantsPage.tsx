@@ -1,6 +1,6 @@
 // The chants Thai people really use (ROADMAP J35): a list in groups, and one chant at a time in
 // large letters to read aloud. The words are in src/sections/chants/.
-import { useEffect } from 'react'
+import { useEffect, type ReactNode } from 'react'
 import { useBoth, useWords } from '../../core/text/t.ts'
 import { CHANTS, LINKED_CHANTS } from '../../sections/chants/data.ts'
 import { NAMO } from '../../sections/chants/everyday.ts'
@@ -22,6 +22,14 @@ import { ChantSizeButtons, ChantText } from './ChantText.tsx'
 import { clearChantAsk, peekChantAsk } from './handoff.ts'
 import { CHANT_WORDS } from './words.ts'
 import './chants.css'
+import { useMain } from '../../shared/main/main.ts'
+import { HolyLine } from '../../shared/shelf/HolyLine.tsx'
+import { ShelfNotice, TopicGrid } from '../../shared/shelf/ListParts.tsx'
+import { SHELF_NEW_WORDS } from '../../shared/shelf/words.ts'
+import { askFestival } from '../festivals/handoff.ts'
+
+/** The chants whose own "when" says before sleep, in the order people say them: the one that closes comes last. */
+const BEFORE_SLEEP = ['itipiso', 'pahung', 'chinabanchon', 'metta']
 
 /** With more parts than this, the meanings go in a fold, so the chant can be read through without a stop. */
 const FEW_PARTS = 3
@@ -123,6 +131,8 @@ function ChantDetail({ c, go, onBack }: { c: Chant; go: TabProps['go']; onBack: 
 }
 
 export default function ChantsPage({ go }: TabProps) {
+  const nw = useWords(SHELF_NEW_WORDS).chants
+  const main = useMain()
   const w = useWords(CHANT_WORDS)
   const t = useBoth()
   // Places to pray, Your birthday and the vows page can ask for one chant to be open.
@@ -148,43 +158,70 @@ export default function ChantsPage({ go }: TabProps) {
       <div className="shelf-cards">{near.map(card)}</div>
     </section>
   )
-  return (
-    <div className="shelf-page chants-page">
-      <ShelfIntro pose="book" cowAlt={w.cowAlt} title={w.title} notice={w.notice}>
-        <p>{w.intro}</p>
-        <ThaiWay text={w.thaiFirst} />
-      </ShelfIntro>
-      {!wide && prayers}
-      {CHANT_GROUPS.map((g) => (
-        <section key={g} className="chant-group">
-          <h3>{w.group[g]}</h3>
-          <div className="shelf-cards">
-            {CHANTS.filter((c) => c.group === g).map(card)}
-            {g === 'everyday' && <ShelfCard title={`🎂 ${w.birthdayTitle}`} text={w.birthdayText} tags={[]} onOpen={() => go('birthday')} />}
+  // The page's own chants are Thai: a reader whose main tradition is another one finds their own people's prayers before them.
+    const thaiFirst = wide || main.culture === 'thai'
+    const cards = (l: readonly Chant[], more?: ReactNode) => (
+      <div className="shelf-cards">
+        {l.map(card)}
+        {more}
+      </div>
+    )
+    const birthday = <ShelfCard title={`🎂 ${w.birthdayTitle}`} text={w.birthdayText} tags={[]} onOpen={() => go('birthday')} />
+    const names = (l: readonly Chant[]) => l.map((c) => t(c.names)).join(' · ')
+    const sources = CHANTS.flatMap((c) => c.sources).filter((x, i, all) => all.findIndex((y) => (y.url ?? y.title) === (x.url ?? x.title)) === i)
+    return (
+      <div className="shelf-page chants-page">
+        <ShelfIntro pose="book" cowAlt={w.cowAlt} title={w.title} notice={w.notice} noticeBelow>
+          <p>{w.intro}</p>
+          <ThaiWay text={w.thaiFirst} />
+        </ShelfIntro>
+        <HolyLine onOpen={(year) => {
+          askFestival({ id: 'wan-phra', year })
+          go('festivals')
+        }} />
+        <TopicGrid
+          id="chants-sleep-title"
+          title={nw.sleep}
+          options={BEFORE_SLEEP.map((id) => CHANTS.find((c) => c.id === id)!).map((c) => ({ id: c.id, icon: c.icon, label: t(c.names).replace(/ \(.*/, ''), count: 1, countLabel: '' }))}
+          value={null}
+          onChange={(id) => show(id)}
+        />
+        {!thaiFirst && prayers}
+        {CHANT_GROUPS.map((g) => {
+          const own = CHANTS.filter((c) => c.group === g)
+          return g === 'everyday' ? (
+            <section key={g} className="chant-group">
+              <h3>{w.group[g]}</h3>
+              {cards(own, birthday)}
+            </section>
+          ) : (
+            <Fold key={g} title={`${w.group[g]} (${own.length})`} note={names(own)} eager className="chant-fold">
+              {cards(own)}
+            </Fold>
+          )
+        })}
+        {thaiFirst && prayers}
+        <WorldFold entries={rest} peopleOf={originsOf} folds={folds}>
+          {(l) => <div className="shelf-cards">{l.map(card)}</div>}
+        </WorldFold>
+        <Fold title={w.otherTitle} note={LINKED_CHANTS.map((c) => t(c.names)).join(' · ')} eager className="chant-fold">
+          <p>{w.otherText}</p>
+          <div className="chant-links">
+            {LINKED_CHANTS.map((c) => (
+              <a key={c.id} className="chant-link" href={c.source.url} target="_blank" rel="noreferrer">
+                <strong>{t(c.names)}</strong>
+                <span className="small">{w.readAt(c.source.by)} ↗</span>
+              </a>
+            ))}
           </div>
-        </section>
-      ))}
-      {/* With everything chosen, the page's own Thai chants are as much the person's as these. */}
-      {wide && prayers}
-      <WorldFold entries={rest} peopleOf={originsOf} folds={folds}>
-        {(l) => <div className="shelf-cards">{l.map(card)}</div>}
-      </WorldFold>
-      <Part title={w.otherTitle}>
-        <p>{w.otherText}</p>
-        <div className="chant-links">
-          {LINKED_CHANTS.map((c) => (
-            <a key={c.id} className="chant-link" href={c.source.url} target="_blank" rel="noreferrer">
-              <strong>{t(c.names)}</strong>
-              <span className="small">{w.readAt(c.source.by)} ↗</span>
-            </a>
-          ))}
-        </div>
-      </Part>
-      <p>
-        <button type="button" className="btn secondary chant-btn" onClick={() => go('vows')}>
+        </Fold>
+        <button type="button" className="btn secondary shelf-line-btn" onClick={() => go('vows')}>
           {w.toVows}
         </button>
-      </p>
-    </div>
-  )
+        <Fold title={`${nw.sources} (${sources.length})`} className="chant-fold">
+          <Sources sources={sources} />
+        </Fold>
+        <ShelfNotice>{w.notice}</ShelfNotice>
+      </div>
+    )
 }

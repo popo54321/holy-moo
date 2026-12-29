@@ -1,0 +1,135 @@
+/* Good days and the question page. Shared colours only; every control at least 44 px tall. */
+.ap-page p { margin: 0.3rem 0; }
+.ap-page .card h3 { margin: 0 0 0.4rem; }
+.ap-page .gd-date { font-family: inherit; }
+.ap-hint { margin: 0 0 0.6rem; }
+
+.ap-search { margin: 0 0 0.8rem; }
+.ap-pills { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.4rem; }
+.ap-pill { display: grid; align-content: center; gap: 0; min-width: 0; min-height: 3.2rem; padding: 0.35rem 1.4rem 0.35rem 0.7rem; position: relative; border: 2px solid var(--moo-pink-mid); border-radius: 14px; background: var(--card); color: var(--text); font: inherit; line-height: 1.35; text-align: start; cursor: pointer; }
+.ap-pill .small { color: var(--muted); font-size: 0.78rem; }
+.ap-pill b { font-weight: 600; font-size: 0.92rem; overflow-wrap: anywhere; }
+.ap-pill::after { content: '▾'; position: absolute; right: 0.55rem; top: 50%; transform: translateY(-50%); color: var(--accent); }
+.ap-pill.active, .ap-pill:hover { border-color: var(--accent); }
+.ap-pill.active::after { content: '▴'; }
+.ap-pill-body { margin: 0.5rem 0 0; display: grid; gap: 0.6rem; }
+.ap-pill-body h4 { margin: 0; font-size: 1rem; }
+.ap-pill-body > .btn { justify-self: start; min-height: 2.75rem; }
+.ap-dates { display: flex; flex-wrap: wrap; gap: 0.6rem 1.4rem; }
+.ap-page .date-boxes select, .ap-page .date-boxes input, .ap-page .ap-own select, .ap-page .ap-days input { min-height: 2.75rem; }
+.ap-days, .ap-own label { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.9rem; }
+.ap-own { display: flex; flex-wrap: wrap; gap: 0.6rem 1.2rem; }
+
+.ap-common { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; }
+.ap-big { display: flex; align-items: center; gap: 0.5rem; min-width: 0; min-height: 3.4rem; padding: 0.4rem 0.7rem; border: 2px solid var(--moo-pink-mid); border-radius: 16px; background: var(--moo-pink); color: var(--text); font: inherit; font-weight: 600; line-height: 1.3; text-align: start; overflow-wrap: anywhere; cursor: pointer; }
+.ap-big > span:first-child { font-size: 1.3rem; }
+.ap-big:hover, .ap-big.active { border-color: var(--accent); }
+.ap-find { display: grid; gap: 0.25rem; margin: 0.9rem 0 0.6rem; font-weight: 600; }
+.ap-find input { min-height: 2.75rem; width: 100%; padding: 0.4rem 0.8rem; border: 2px solid var(--moo-pink-mid); border-radius: 12px; background: #fff; color: var(--text); font: inherit; font-weight: 400; }
+.ap-found { display: flex; flex-wrap: wrap; gap: 0.4rem; padding: 0.3rem 0 0.6rem; }
+.ap-page .person-chip { min-height: 2.75rem; text-align: start; }
+.ap-groups { margin: 0.6rem 0 0; }
+.ap-group { border-top: 1px solid var(--border); }
+.ap-group-head { display: flex; align-items: center; gap: 0.5rem; width: 100%; min-height: 2.75rem; padding: 0.3rem 0.2rem; border: 0; background: none; color: var(--text); font: inherit; font-weight: 600; text-align: start; cursor: pointer; }
+.ap-group-head::before { content: '▸'; color: var(--accent); }
+.ap-group-head[aria-expanded='true']::before { content: '▾'; }
+.ap-back { min-height: 2.75rem; }
+.ap-qs .ap-back { margin-inline-start: 0.5rem; }
+
+.ap-two { display: grid; gap: 0.8rem; margin: 0 0 0.8rem; }
+.ap-two > .card { margin: 0; min-width: 0; }
+.ap-by { margin-top: -0.2rem; }
+.ap-first { display: grid; gap: 0.1rem; padding: 0.1rem 0 0.1rem 0.7rem; border-left: 5px solid var(--border); overflow-wrap: anywhere; }
+.ap-first.grade-excellent, .ap-first.grade-good { border-left-color: var(--wood); }
+.ap-date { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.1rem 0.6rem; margin: 0; }
+.ap-first .ap-date b { font-size: 1.3rem; line-height: 1.35; color: var(--heading); }
+.ap-page .ap-best p { margin: 0.12rem 0; }
+.ap-time b { font-weight: 600; font-size: 1.1rem; white-space: nowrap; }
+.ap-next .ap-time b { font-size: 1rem; }
+.ap-every { margin: 0.6rem 0 0; }
+.ap-time .ap-byday { display: block; }
+.ap-warn { color: #8f1f1a; }
+.ap-warn .gd-term { color: var(--muted); }
+.gd-best-list .ap-warn .gd-term { display: block; }
+.ap-page .ap-best .ap-remind { display: flex; gap: 0.4rem; align-items: baseline; }
+.ap-remind a { padding: 0.35rem 0; }
+.ap-sub { margin: 0.9rem 0 0.4rem; font-size: 1rem; }
+.ap-agreed { display: grid; margin: 0.7rem 0 0; }
+.ap-agreed .check { display: flex; align-items: center; gap: 0.6rem; min-height: 2.75rem; cursor: pointer; }
+.ap-agreed input { flex: none; width: 1.2rem; height: 1.2rem; }
+.ap-avoid-list { display: grid; gap: 0.55rem; margin: 0 0 0.5rem; padding: 0; list-style: none; }
+.ap-avoid-list li { padding-left: 0.6rem; border-left: 4px dashed var(--fire); overflow-wrap: anywhere; }
+.ap-month { display: inline-block; margin-inline-end: 0.6rem; }
+.ap-avoid-why { display: block; }
+.ap-order { margin: 0.6rem 0 0; }
+.layout-computer .ap-two { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); align-items: start; }
+.layout-computer .ap-pills { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.layout-computer .ap-pills.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.layout-computer .ap-common { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+/* The question page. */
+.ap-qs { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0 0 0.5rem; }
+.ap-subs { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; margin: 0 0 0.8rem; }
+.ap-answer { display: grid; gap: 0.8rem; }
+.ap-answer > * { margin: 0; min-width: 0; }
+.ap-answer .ap-part h3 { margin: 0 0 0.3rem; }
+.ap-part h4 { margin: 0 0 0.2rem; font-size: 1rem; }
+.ap-lead .subject-head { font-size: 1.15rem; font-weight: 600; color: var(--heading); }
+.ap-months { margin: 0.4rem 0 0; padding: 0; list-style: none; }
+.ap-links { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 1.2rem; }
+.ap-row { display: flex; align-items: center; gap: 0.6rem; width: 100%; min-height: 2.75rem; padding: 0.3rem 0; border: 0; background: none; color: var(--text); font: inherit; text-align: start; cursor: pointer; }
+.ap-row > span:nth-child(2) { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.ap-row > span:last-child { color: var(--accent); font-size: 1.3rem; }
+.ap-row:hover { color: var(--accent); }
+.ap-links .link { min-height: 2.75rem; }
+.ap-links .btn { min-height: 2.75rem; text-align: start; }
+.ap-sides { margin: 0.7rem 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.8rem; }
+.ap-sides ul { margin: 0; padding-left: 1.1rem; overflow-wrap: anywhere; }
+.ap-sides .good li::marker { content: '👍 '; }
+.ap-sides .care li::marker { content: '⚠ '; color: var(--fire); }
+.ap-with { align-self: center; }
+.ap-tip { display: block; }
+.ap-moves { margin: 0; padding: 0; list-style: none; }
+.ap-moves li + li { border-top: 1px solid var(--border); }
+.ap-when-head { margin: 0.2rem 0 0.4rem; }
+.ap-when .ap-two { margin: 0; }
+.ap-more-days { margin-top: 0.7rem; }
+.ap-rule > summary { display: flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; cursor: pointer; color: var(--accent); }
+.ap-rule > summary::before { content: '▸'; }
+.ap-rule[open] > summary::before { content: '▾'; }
+
+.ap-homes { margin: 0 0 0.8rem; }
+.ap-homes h4 { margin: 0.7rem 0 0.3rem; font-size: 1rem; }
+.ap-doors { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; }
+.ap-doors fieldset { display: grid; gap: 0.4rem; min-width: 0; margin: 0; padding: 0.5rem 0.6rem; border: 2px solid var(--moo-pink-mid); border-radius: 12px; }
+.ap-doors legend { padding: 0 0.3rem; font-weight: 600; }
+.ap-doors label { display: grid; gap: 0.15rem; min-width: 0; }
+.ap-doors select, .ap-doors input { min-height: 2.75rem; width: 100%; min-width: 0; }
+.ap-verdict { margin: 0.7rem 0 0.4rem; }
+.ap-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.ap-table th, .ap-table td { padding: 0.45rem 0.4rem; border-bottom: 1px solid var(--border); text-align: start; vertical-align: top; overflow-wrap: anywhere; }
+.ap-table thead td { width: 22%; }
+.ap-table th .small, .ap-cell { display: block; font-weight: 400; }
+
+.layout-computer .ap-answer { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+.layout-computer .ap-answer > .ap-lead, .layout-computer .ap-answer > .ap-when, .layout-computer .ap-answer > :last-child { grid-column: 1 / -1; }
+.ap-thai { font-weight: 400; }
+.layout-computer .ap-page .good-list { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+
+/* The first view of the question page: a card a question, its smaller questions inside. */
+.ap-ask .ap-find { margin-top: 0.3rem; }
+.ap-cards { display: grid; gap: 0.7rem; margin: 0 0 0.6rem; }
+.ap-page .ap-card { margin: 0; padding: 0.6rem 0.8rem 0.8rem; }
+.ap-card-head { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 0.7rem; width: 100%; min-height: 3.4rem; padding: 0.2rem 0; border: 0; background: none; color: var(--text); font: inherit; text-align: start; cursor: pointer; }
+.ap-card-head strong { display: block; font-family: var(--display); font-weight: 500; font-size: 1.12rem; line-height: 1.35; color: var(--heading); }
+.ap-card-head .small { display: block; line-height: 1.45; }
+.ap-card-icon { display: grid; place-items: center; width: 2.7rem; height: 2.7rem; border-radius: 50%; background: var(--moo-gold-soft); font-size: 1.45rem; line-height: 1; }
+.ap-go { color: var(--accent); font-size: 1.5rem; }
+.ap-card-head:hover strong { color: var(--accent); }
+.ap-page .ap-mark { margin: 0.25rem 0 0.5rem; }
+.ap-card-subs { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.3rem; }
+.ap-more { margin: 1rem 0 0.8rem; }
+.ap-more h3 { margin: 0 0 0.5rem; }
+.ap-asked { margin-top: 0; }
+.layout-computer .ap-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; }
+.layout-computer .ap-more > div { grid-template-columns: repeat(5, minmax(0, 1fr)); }

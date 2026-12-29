@@ -6,6 +6,7 @@ import { createRoot, type Root } from 'react-dom/client'
 import { afterEach } from 'vitest'
 import { DEFAULT_FORM, type FormState } from '../chart/formState.ts'
 import { KEYS, write, writeJson } from '../core/store/index.ts'
+import { _resetMainCache } from '../shared/main/main.ts'
 import { _resetPeopleCache } from '../people/people.ts'
 import { _resetFollowed } from '../shared/lens/customs.ts'
 import { _resetLensCache, type Lens } from '../shared/lens/lens.ts'
@@ -52,8 +53,49 @@ export async function drawLoaded(page: ReactNode): Promise<HTMLDivElement> {
 
 const forget = () => {
   _resetLensCache()
+  _resetMainCache()
   _resetFollowed()
   _resetPeopleCache()
+}
+
+/** Presses "Show 12 more" or "Show all 90" until every list drawn, which starts short, is whole. */
+export function showAll(): void {
+  for (let i = 0; i < 40; i++) {
+    const more = [...box.querySelectorAll<HTMLElement>('.mp-more button')].findLast((b) => /\d/.test(b.textContent!))
+    if (!more) return
+    act(() => more.click())
+  }
+  throw new Error('a list never came to its end')
+}
+
+/**
+ * Presses "Copy to ask an AI", the one button at the foot of a page drawn inside <main>, and gives every part it offers,
+ * in the panel's order, with the text it would copy. `people`: with the names and birth details added, which are left
+ * out until the reader ticks them. `inside`: the panel over the page whose own button it is.
+ */
+export function askParts(people = false, inside?: Element): { name: string; text: string }[] {
+  const button = [...(inside ?? document).querySelectorAll<HTMLElement>('.ask-foot .ask-ai-btn')].find((b) => inside || !b.closest('[role="dialog"]'))
+  if (!button) return []
+  act(() => button.click())
+  const sheet = [...document.querySelectorAll('.sheet')].find((x) => x.querySelector('.ask-ai-panel'))!
+  const read = (name: string) => {
+    const who = sheet.querySelector<HTMLInputElement>('.ask-ai-who input')
+    if (who && who.checked !== people) act(() => who.click())
+    return { name, text: sheet.querySelector('.ask-ai-text')!.textContent! }
+  }
+  const which = sheet.querySelector<HTMLSelectElement>('.ask-foot-part')
+  // With one part there is nothing to choose: its name is the text's own heading.
+  const parts = which
+    ? [...which.options].map((o) => {
+        act(() => {
+          which.value = o.value
+          which.dispatchEvent(new Event('change', { bubbles: true }))
+        })
+        return read(o.textContent!)
+      })
+    : [read('')].map(({ text }) => ({ name: /^# (.*)$/m.exec(text)![1], text }))
+  act(() => sheet.querySelector<HTMLElement>('.sheet-done')!.click())
+  return parts
 }
 
 /** What the app finds saved: the language, what to see, and the peoples followed for their customs. */

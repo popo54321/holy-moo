@@ -50,11 +50,8 @@ export interface CompassWords {
   /** The front and back this reading gives. */
   gives: (front: string, back: string) => string
   useThis: string
-  typeInstead: string
-  typeTitle: string
   /** What the typed number is. */
   typedIs: Record<Stance, string>
-  typedIsLabel: string
   degreesLabel: string
   degreesHelp: string
   pickLabel: string

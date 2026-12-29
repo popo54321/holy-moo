@@ -5,16 +5,45 @@
 <h2>Compatibility<!-- --> <span class="muted">合婚</span>⟦n-Ho6Pe⟧
 </h2>
 <p class="small muted">Two saved people, compared in each art the way that art matches couples or partners. Every art has its own method, so they will not always agree.</p>⟦z-5zgSu⟧
-<div class="adjust-row mt-adjust">⟦8KGezDq⟧
-<span class="small adjust-summary">⟦jWuyTNC⟧
-<b>Test and London 1987</b> · <!-- -->Partner or marriage</span>⟦uqkeEuR⟧
-<button type="button" class="btn secondary adjust-btn" aria-haspopup="dialog" aria-expanded="false">Adjust</button>
+<section class="card mp-match-who" data-no-ask="true">⟦OyEMmSn⟧
+<p class="small">First person:<!-- --> <b>Test</b> <span class="muted">(change at the top of the page)</span>⟦svNWcea⟧
+</p>
+<p class="mp-label">Compared with</p>⟦9_-0OlU⟧
+<div class="mp-row">
+<button class="person-chip active" aria-pressed="true">London 1987</button>⟦J2vfNCW⟧
+<button class="person-chip" aria-pressed="false">Tokyo 2000, no time</button>⟦pWCT34A⟧
+<button type="button" class="person-chip">+ <!-- -->Add a person</button>⟦as8O6vL⟧
 </div>
+<p class="mp-label">Who is this for?</p>⟦t2bjE-M⟧
+<div class="mp-row" role="group" aria-label="Who is this for?">⟦XHlkRyj⟧
+<button type="button" class="person-chip active" aria-pressed="true">Partner or marriage</button>⟦AfyhjO2⟧
+<button type="button" class="person-chip" aria-pressed="false">Business partners</button>⟦8i-TXgW⟧
+<button type="button" class="person-chip" aria-pressed="false">Coworker or boss</button>⟦ArVabSB⟧
+<button type="button" class="person-chip" aria-pressed="false">Friends</button>⟦ifY5012⟧
+<button type="button" class="person-chip" aria-pressed="false">Parent and child</button>⟦oQOUKcV⟧
+<button type="button" class="person-chip" aria-pressed="false">Brothers and sisters</button>⟦fy3m00Q⟧
+</div>
+</section>
 <div data-ask="true" data-ask-in="Test and London 1987 · Partner or marriage">⟦xqJ5ca7⟧
 <div class="card mt-summary mt-good">⟦Gu8R5t8⟧
 <h3>Test and London 1987:<!-- --> <span class="mt-tone good">Good</span>⟦1afb4nj⟧
 </h3>
 <p>On the whole, the arts favour this match. 6 of 9 arts say good; the average score is 64 of 100.</p>⟦YImP_OM⟧
+<p class="mt-sub">What works</p>⟦BMCQWvz⟧
+<ul class="small">
+<li>Your personal feng shui numbers make a good pair for love, harmony at home and a long life together.<!-- --> <span class="muted">(<!-- -->Feng shui<!-- -->)</span>⟦sJ8mxZ-⟧
+</li>
+<li>Your birth days make a friendly pair: you help each other.<!-- --> <span class="muted">(<!-- -->Thai<!-- -->)</span>⟦tx4ktby⟧
+</li>
+<li>You are naturally drawn to each other: your core elements fit together.<!-- --> <span class="muted">(<!-- -->Bazi<!-- -->)</span>⟦YqDaKd6⟧
+</li>
+</ul>
+<p class="small mt-first">⟦p6CJLt2⟧
+<b>What to watch<!-- -->: <!-- -->Feeling crowded or drained</b> <span class="muted">(<!-- -->Bazi, Korean<!-- -->)</span>⟦bNIQ_u9⟧
+<span class="mt-tip">
+<b>What to do:</b> <!-- -->Give each other time alone and interests of your own. Time apart keeps your time together good.</span>⟦Uko3zN-⟧
+</p>
+<p class="mt-sub">Score in each art</p>⟦vU1YcZc⟧
 <div class="mt-bars" role="group" aria-label="Score in each art">⟦CeOlDfz⟧
 <div class="mt-bar-row" data-ask-as="line">⟦uBaV8Py⟧
 <span class="small">Bazi</span>⟦0TT_V3I⟧
@@ -90,15 +119,8 @@
 </div>
 </div>
 <p class="small muted">Scores are out of 100: 60 or more is good, 40 or less needs care.</p>⟦rKM018n⟧
-<p class="small mt-first">⟦p6CJLt2⟧
-<b>What to watch<!-- -->: <!-- -->Feeling crowded or drained</b> <span class="muted">(<!-- -->Bazi, Korean<!-- -->)</span>⟦bNIQ_u9⟧
-<span class="mt-tip">
-<b>What to do:</b> <!-- -->Give each other time alone and interests of your own. Time apart keeps your time together good.</span>⟦Uko3zN-⟧
-</p>
-<div class="ask-ai ask-whole">⟦mb_dWng⟧
-<button type="button" class="ask-ai-btn" aria-label="Ask AI about all of this: Compatibility">⟦jpOpDt1⟧
-<span aria-hidden="true">💬</span> <!-- -->Ask AI about all of this</button>⟦L4tGMNm⟧
-</div>
+<span hidden="" class="ask-mark">⟦kFv-7PT⟧
+</span>
 </div>
 <p class="pic-open">
 <button type="button" class="btn secondary">🖼️ <!-- -->Share as a picture</button>⟦nTN9TGC⟧
@@ -185,7 +207,7 @@
 </li>
 </ul>
 </section>
-<p class="mt-sub">What works</p>⟦BMCQWvz⟧
+⟦BMCQWvz⟧
 <ul class="small">
 <li>
 <b>Feng shui<!-- -->:</b> <!-- -->Your personal feng shui numbers make a good pair for love, harmony at home and a long life together.</li>⟦B91H0oF⟧
@@ -455,10 +477,8 @@
 <li>Peach Blossom 桃花 across the two charts: a quick attraction. It adds no points.</li>⟦OYVuZmQ⟧
 </ul>
 </details>
-<div class="ask-ai">
-<button type="button" class="ask-ai-btn" aria-label="Ask AI about: Bazi">⟦HRtmhrh⟧
-<span aria-hidden="true">💬</span> <!-- -->Ask AI</button>⟦D-UaFb9⟧
-</div>
+⟦kFv-7PT⟧
+</span>
 </div>
 <div class="card mt-art mt-mixed" data-ask="true">⟦4wU-0r8⟧
 <h3>Zi Wei<!-- --> <span class="muted" lang="zh">合盤</span> <span class="mt-tone mixed">Mixed</span>⟦FToRFWI⟧
@@ -545,10 +565,8 @@
 <li>Test&#x27;s birth-year stem 甲 turns 太陽 into 化忌 (trouble and worry) in London 1987&#x27;s 福德 palace (wellbeing).</li>⟦qyGD3Co⟧
 </ul>
 </details>
-<div class="ask-ai">
-<button type="button" class="ask-ai-btn" aria-label="Ask AI about: Zi Wei">⟦GFcl_97⟧
-⟦D-UaFb9⟧
-</div>
+⟦kFv-7PT⟧
+</span>
 </div>
 ⟦IHe8Wqk⟧
 <h3>Feng shui<!-- --> <span class="muted" lang="zh">八宅</span> <span class="mt-tone good">Good</span>⟦pOKqbNw⟧
@@ -596,10 +614,8 @@
 <li>Directions good for both of you (for a shared bed head or sofa): west, north-east, south-west and north-west.</li>⟦JBzun-Y⟧
 </ul>
 </details>
-<div class="ask-ai">
-<button type="button" class="ask-ai-btn" aria-label="Ask AI about: Feng shui">⟦otT_zaj⟧
-⟦D-UaFb9⟧
-</div>
+⟦kFv-7PT⟧
+</span>
 </div>
 ⟦4wU-0r8⟧
 <h3>Nine Star Ki<!-- --> <span class="muted" lang="zh">相性</span> <span class="mt-tone mixed">Mixed</span>⟦l4oldUS⟧
@@ -664,10 +680,8 @@
 <li>Month stars (月命星, your inner nature): 三碧木星 (Three Jade Wood) and 九紫火星 (Nine Purple Fire) are 相生, the best match in Nine Star Ki: Test&#x27;s element feeds London 1987&#x27;s.</li>⟦LtP9WUR⟧
 </ul>
 </details>
-<div class="ask-ai">
-<button type="button" class="ask-ai-btn" aria-label="Ask AI about: Nine Star Ki">⟦pbp7E3n⟧
-⟦D-UaFb9⟧
-</div>
+⟦kFv-7PT⟧
+</span>
 </div>
 ⟦IHe8Wqk⟧
 <h3>Korean<!-- --> <span class="muted" lang="ko">궁합</span> <span class="mt-tone good">Good</span>⟦2AZqG-v⟧
@@ -753,10 +767,8 @@
 <li>Test&#x27;s day stem is London 1987&#x27;s 정재(正財).</li>⟦5vn1QPc⟧
 </ul>
 </details>
-<div class="ask-ai">
-<button type="button" class="ask-ai-btn" aria-label="Ask AI about: Korean">⟦MwyCd-y⟧
-⟦D-UaFb9⟧
-</div>
+⟦kFv-7PT⟧
+</span>
 </div>
 ⟦IHe8Wqk⟧
 <h3>Thai<!-- --> <span class="muted" lang="th">ดวงคู่</span> <span class="mt-tone good">Good</span>⟦Ikx19fR⟧
@@ -819,10 +831,8 @@
 <li>Rising signs (ลัคนา): Test Taurus (พฤษภ), London 1987 Cancer (กรกฎ), in โยค (three signs apart): helpful and friendly.</li>⟦Z5tJ4D4⟧
 </ul>
 </details>
-<div class="ask-ai">
-<button type="button" class="ask-ai-btn" aria-label="Ask AI about: Thai">⟦CnIlty0⟧
-⟦D-UaFb9⟧
-</div>
+⟦kFv-7PT⟧
+</span>
 </div>
 ⟦4wU-0r8⟧
 <h3>Indian<!-- --> <span class="muted" lang="sa">गुण मिलान</span> <span class="mt-tone mixed">Mixed</span>⟦Wa76oPm⟧
@@ -943,10 +953,8 @@
 <li>Neither has Mangal (Mars) dosha, so there is nothing to weigh here.</li>⟦wSUGs79⟧
 </ul>
 </details>
-<div class="ask-ai">
-<button type="button" class="ask-ai-btn" aria-label="Ask AI about: Indian">⟦IvWPNgZ⟧
-⟦D-UaFb9⟧
-</div>
+⟦kFv-7PT⟧
+</span>
 </div>
 ⟦IHe8Wqk⟧
 <h3>Western<!-- --> <span class="muted">☉ ☽</span> <span class="mt-tone good">Good</span>⟦jOKQ3iF⟧
@@ -1052,10 +1060,8 @@
 <li>London 1987&#x27;s Sun falls in Test&#x27;s house 5.</li>⟦fIGloVd⟧
 </ul>
 </details>
-<div class="ask-ai">
-<button type="button" class="ask-ai-btn" aria-label="Ask AI about: Western">⟦30HDPef⟧
-⟦D-UaFb9⟧
-</div>
+⟦kFv-7PT⟧
+</span>
 </div>
 ⟦IHe8Wqk⟧
 <h3>Numerology<!-- --> <span class="muted">1–9</span> <span class="mt-tone good">Good</span>⟦MYuj5Zt⟧
@@ -1109,10 +1115,8 @@
 <li>In 2026, Test is in Personal Year 2 (patience, partnership and co-operation) and London 1987 in 6 (home, family, responsibility and love).</li>⟦-PN4Pcj⟧
 </ul>
 </details>
-<div class="ask-ai">
-<button type="button" class="ask-ai-btn" aria-label="Ask AI about: Numerology">⟦4DIzo93⟧
-⟦D-UaFb9⟧
-</div>
+⟦kFv-7PT⟧
+</span>
 </div>
 <div class="card copy-for-claude" data-no-ask="true">⟦gk723QK⟧
 <button class="btn" aria-live="polite">Copy the comparison</button>⟦H-70nEB⟧
@@ -1133,6 +1137,14 @@
 <li>For two men, two women or any match other than a couple, the arts that read a bride and a groom put the first person on the groom’s side.</li>⟦9U_l-ac⟧
 </ul>
 </details>
+<section class="card mp-further" data-no-ask="true">⟦S8fz7i1⟧
+<h3>See further ahead</h3>⟦VMoE-N-⟧
+<p class="small">For big plans, look at the longer stretches too.<!-- --> </p>⟦klmaltj⟧
+<div class="mp-two">
+<a class="btn secondary" href="#moves">When Rahu, Saturn and Jupiter move</a>⟦mxd01NM⟧
+<a class="btn secondary" href="#read">Your life periods</a>⟦ghGPc2q⟧
+</div>
+</section>
 </div>
 
 ==================== th ====================
@@ -1141,16 +1153,45 @@
 ⟦n-Ho6Pe⟧
 </h2>
 ⟦z-5zgSu⟧
-⟦8KGezDq⟧
-⟦jWuyTNC⟧
-⟦uqkeEuR⟧
-<button type="button" class="btn secondary adjust-btn" aria-haspopup="dialog" aria-expanded="false">เปลี่ยนตัวเลือก</button>
+⟦OyEMmSn⟧
+⟦svNWcea⟧
+</p>
+⟦9_-0OlU⟧
+<div class="mp-row">
+⟦J2vfNCW⟧
+⟦pWCT34A⟧
+⟦as8O6vL⟧
 </div>
+⟦t2bjE-M⟧
+⟦XHlkRyj⟧
+⟦AfyhjO2⟧
+⟦8i-TXgW⟧
+⟦ArVabSB⟧
+⟦ifY5012⟧
+⟦oQOUKcV⟧
+⟦fy3m00Q⟧
+</div>
+</section>
 ⟦xqJ5ca7⟧
 ⟦Gu8R5t8⟧
 ⟦1afb4nj⟧
 </h3>
 ⟦YImP_OM⟧
+⟦BMCQWvz⟧
+<ul class="small">
+⟦sJ8mxZ-⟧
+</li>
+⟦tx4ktby⟧
+</li>
+⟦YqDaKd6⟧
+</li>
+</ul>
+⟦p6CJLt2⟧
+⟦bNIQ_u9⟧
+<span class="mt-tip">
+⟦Uko3zN-⟧
+</p>
+⟦vU1YcZc⟧
 ⟦CeOlDfz⟧
 ⟦uBaV8Py⟧
 ⟦0TT_V3I⟧
@@ -1226,15 +1267,8 @@
 </div>
 </div>
 ⟦rKM018n⟧
-⟦p6CJLt2⟧
-⟦bNIQ_u9⟧
-<span class="mt-tip">
-⟦Uko3zN-⟧
-</p>
-⟦mb_dWng⟧
-⟦jpOpDt1⟧
-⟦L4tGMNm⟧
-</div>
+⟦kFv-7PT⟧
+</span>
 </div>
 <p class="pic-open">
 ⟦nTN9TGC⟧
@@ -1591,10 +1625,8 @@
 ⟦OYVuZmQ⟧
 </ul>
 </details>
-<div class="ask-ai">
-⟦HRtmhrh⟧
-⟦D-UaFb9⟧
-</div>
+⟦kFv-7PT⟧
+</span>
 </div>
 ⟦4wU-0r8⟧
 ⟦FToRFWI⟧
@@ -1681,10 +1713,8 @@
 ⟦qyGD3Co⟧
 </ul>
 </details>
-<div class="ask-ai">
-⟦GFcl_97⟧
-⟦D-UaFb9⟧
-</div>
+⟦kFv-7PT⟧
+</span>
 </div>
 ⟦IHe8Wqk⟧
 ⟦pOKqbNw⟧
@@ -1732,10 +1762,8 @@
 ⟦JBzun-Y⟧
 </ul>
 </details>
-<div class="ask-ai">
-⟦otT_zaj⟧
-⟦D-UaFb9⟧
-</div>
+⟦kFv-7PT⟧
+</span>
 </div>
 ⟦4wU-0r8⟧
 ⟦l4oldUS⟧
@@ -1800,10 +1828,8 @@
 ⟦LtP9WUR⟧
 </ul>
 </details>
-<div class="ask-ai">
-⟦pbp7E3n⟧
-⟦D-UaFb9⟧
-</div>
+⟦kFv-7PT⟧
+</span>
 </div>
 ⟦IHe8Wqk⟧
 ⟦2AZqG-v⟧
@@ -1889,10 +1915,8 @@
 ⟦5vn1QPc⟧
 </ul>
 </details>
-<div class="ask-ai">
-⟦MwyCd-y⟧
-⟦D-UaFb9⟧
-</div>
+⟦kFv-7PT⟧
+</span>
 </div>
 ⟦IHe8Wqk⟧
 ⟦Ikx19fR⟧
@@ -1955,10 +1979,8 @@
 ⟦Z5tJ4D4⟧
 </ul>
 </details>
-<div class="ask-ai">
-⟦CnIlty0⟧
-⟦D-UaFb9⟧
-</div>
+⟦kFv-7PT⟧
+</span>
 </div>
 ⟦4wU-0r8⟧
 ⟦Wa76oPm⟧
@@ -2079,10 +2101,8 @@
 ⟦wSUGs79⟧
 </ul>
 </details>
-<div class="ask-ai">
-⟦IvWPNgZ⟧
-⟦D-UaFb9⟧
-</div>
+⟦kFv-7PT⟧
+</span>
 </div>
 ⟦IHe8Wqk⟧
 ⟦jOKQ3iF⟧
@@ -2188,10 +2208,8 @@
 ⟦fIGloVd⟧
 </ul>
 </details>
-<div class="ask-ai">
-⟦30HDPef⟧
-⟦D-UaFb9⟧
-</div>
+⟦kFv-7PT⟧
+</span>
 </div>
 ⟦IHe8Wqk⟧
 ⟦MYuj5Zt⟧
@@ -2245,10 +2263,8 @@
 ⟦-PN4Pcj⟧
 </ul>
 </details>
-<div class="ask-ai">
-⟦4DIzo93⟧
-⟦D-UaFb9⟧
-</div>
+⟦kFv-7PT⟧
+</span>
 </div>
 ⟦gk723QK⟧
 ⟦H-70nEB⟧
@@ -2269,4 +2285,12 @@
 ⟦9U_l-ac⟧
 </ul>
 </details>
+⟦S8fz7i1⟧
+⟦VMoE-N-⟧
+⟦klmaltj⟧
+<div class="mp-two">
+⟦mxd01NM⟧
+⟦ghGPc2q⟧
+</div>
+</section>
 </div>

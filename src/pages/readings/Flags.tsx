@@ -18,6 +18,7 @@ import type { ArtFlags, FlagLine } from '../../systems/flags.types.ts'
 import { systemText } from '../../systems/systems.ts'
 import { usePicturePeople } from '../small/picturePeople.ts'
 import { READINGS_PAGE_WORDS as W } from './words.ts'
+import { mainFirst } from '../../shared/main/main.ts'
 import './glance.css'
 
 const SIDES = ['good', 'care'] as const
@@ -58,8 +59,9 @@ function FlagsBody({ chart, arts }: { chart: ChartResult; arts: readonly ArtId[]
   const work = useMemo(() => () => flagsInSteps(chart, key.split(',') as ArtId[], { today }, lang), [chart, key, today, lang])
   const each = useInSteps(work)
   if (!each) return null
-  // The reader's own tradition speaks first.
-  const first = (a: ArtFlags) => (own && ART_BASE[a.art].tradition === own ? 0 : 1)
+  // The reader's own tradition speaks first, or the main one.
+  const lead = mainFirst(arts)
+  const first = (a: ArtFlags) => (lead ? Number(a.art !== lead) : own && ART_BASE[a.art].tradition === own ? 0 : 1)
   const all = flagsOf([...each].sort((a, b) => first(a) - first(b)))
   const shown = { good: all.good.slice(0, FLAGS_SHOWN), care: all.care.slice(0, FLAGS_SHOWN) }
   const more = SIDES.some((side) => all[side].length > shown[side].length)
@@ -73,7 +75,7 @@ function FlagsBody({ chart, arts }: { chart: ChartResult; arts: readonly ArtId[]
       ))}
       {more && (
         <Fold title={w.all}>
-          {each.map((a) => (
+          {[...each].sort((a, b) => (lead ? first(a) - first(b) : 0)).map((a) => (
             <section key={a.art}>
               <h4>{systemText(a.art, lang).name}</h4>
               {SIDES.map((side) => (

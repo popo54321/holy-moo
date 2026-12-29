@@ -2,15 +2,15 @@
 
 ## Readings
 
-`#read` (`src/pages/readings/`). Each culture has a card of main results, then one closed row an art. The plain reading comes first and the chart after it: an art's view draws `<ReadingView chartBelow>`, then its chart inside `<ChartPart>`.
+`#read` (`src/pages/readings/`, drawn by `src/shared/read/ReadNew.tsx`) has four tabs: the main tradition's reading, by subject, the other traditions (one closed line each), and life periods with the lucky colours. It remembers the subject for the visit (`readMemory.ts`). Each culture has a card of main results, then one closed row an art. The plain reading comes first and the chart after it: an art's view draws `<ReadingView chartBelow>`, then its chart inside `<ChartPart>`.
 
-- **Life at a glance** (`LifeGlance.tsx`, `src/systems/glance.ts`), at the top: love, money, work, health and family as bars of three levels, never a percentage. The marks are the ones "By subject" gives, and a tap opens that subject there. Combined, one set of bars; otherwise one art at a time, the reader's own tradition first. An art with fewer than two marks has no bars (Western, numerology, Nine Star Ki, feng shui), and no mark is made up for it.
+- **Life at a glance** (`LifeGlance.tsx`, `src/systems/glance.ts`), at the top: love, money, work, health and family as bars of three levels, never a percentage. The marks are the ones "By subject" gives, and a tap opens that subject there. Combined, one set of bars; otherwise one art at a time, the main tradition first. The card names the art whose bars it shows, and a tap opens that art's answer. An art with fewer than two marks has no bars (Western, numerology, Nine Star Ki, feng shui), and no mark is made up for it.
 - **Green flags and red flags** (`Flags.tsx`, `src/systems/flags.ts`), folded under it: three of each, one art in turn, and all of them art by art in a fold. Each art's lines are in `arts/<id>/flags.ts` (the `flags` slot of `ArtAnswers`), taken from its own texts. In Thai they are ข้อดี and เรื่องที่ต้องระวัง: ธงเขียว and ธงแดง are dating slang. Keep a line short; `flags.test.ts` holds the length.
 - The words come from each art's `reading.ts`: sections with an id, paragraphs (detail) and `plain` ones. `ReadingSection` may also have `note` (a small line), `fold` (starts closed) and `rows` (a heading and a text each); they show in the plain view only.
 - The AI texts print the detail, so a change there changes exports and golden files.
-- **Opening Readings on something:** `askReading({ culture, art? })` in `src/pages/readings/handoff.ts`, for one visit. With an art, that art opens. Use it, not `saveGroupChoice`, from other pages. `openHouseChart` first adds feng shui to "What to see" with `withArt`.
+- **Opening Readings on something:** `askReading({ culture, art? })` in `src/pages/readings/handoff.ts`, for one visit. With an art, that art opens. `openHouseChart` first adds feng shui to "What to see" with `withArt`.
 - **Read together** (`src/systems/together.ts`): each art's summary is in `arts/<id>/together.ts`; the notes on where a culture's arts meet are `NOTES`, or `togetherNotes` for a new culture.
-- **More about you**, folded: lucky colours, "Using your elements" (`src/planner/elements.ts`), life periods.
+- **Life periods and colours**, a tab of its own: lucky colours, "Using your elements" (`src/planner/elements.ts`), life periods.
 - **Life periods** (`src/lifeperiods/`): each art's `lifePeriods.ts`, drawn from birth to 90 years on one line.
 
 **By subject** (love, work, money, health, family).
@@ -31,6 +31,7 @@
 
 `#year`: twelve months (`src/yearahead/yearAhead.ts`), the year in one card, dates to note.
 
+- **With several arts, not combined,** the main tradition leads. When it says nothing on months, the first art that does leads, and a line says so.
 - `YearAheadPage.tsx` keeps the choices and the order of the page; `YearCard.tsx` is the answer, `YearGraph.tsx` its graph, `MonthCard.tsx` a month.
 - **The graph** has three lanes and a point a month, with a shape for each mark. A month without a mark has no point and the line stops there. A tap opens the month's card. With several arts not combined it shows one art at a time, and the list under it keeps every art's good and hard months. The heights in `yearahead.css` and `YearGraph.tsx` must match.
 - Each art fills `yearAhead`: `month` (a tone, a title, a text and a `term`), `keyDates`, and `year` (a card of its own, `ArtYear[]`). The month is read at the 15th; `month` is also given the window. An art with `year` and no `month` is `yearOnly`.
@@ -45,7 +46,8 @@
 
 `#match` compares two saved people, for a partner, family or business (`src/match/`, each art's `match.ts`).
 
-- `MatchPage.tsx` keeps the two people and the comparison; `Answer.tsx` is the answer card and "Why?", `ArtCard.tsx` one art's card.
+- **From the top:** who, and what for, in the open (`MatchParts.tsx`), the main tradition's advice, its score, then the others. With one person saved, the page asks for the second.
+- `MatchPage.tsx` keeps the two people and the comparison; `src/pages/match/summary.ts` is the summary that `#ask` shows too; `Answer.tsx` is the answer card and "Why?", `ArtCard.tsx` one art's card.
 - Each art starts at 50 of 100 and adds or takes points; 60 or more is good, 40 or less hard. A point says what it is `about` and has a `plain` line, with the art's term under it.
 - **Cards:** `src/match/card.ts`: `artCard` sorts an art's points into what goes well, where they rub (by topic) and notes; `tipsTold` makes sure a topic's advice is given by one card only. The advice for strengths is `use` in `advice.words.ts`, chosen by what the good points are about. With one art, or each art on its own, the summary under "Why?" keeps only the roles, since the cards say the rest.
 - `years`, `lives` and `now` on `ArtMatch` are words only: no score, topic or advice reads them. `tie`: an art that names a kind of tie in place of a score. `noMark`: a sentence and no badge. `always`: lines under every result, on the page, in the copy and on the picture.

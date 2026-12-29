@@ -2,10 +2,10 @@
 // and every section's, in TAB_ORDER, and which tab an address opens. The bottom bar
 // groups them into five places (places.ts, ROADMAP J17).
 import { lazyPage } from '../core/ui/lazyPage.ts'
-import { tr, useLang } from '../i18n/lang.ts'
 import { SECTIONS, TAB_ORDER } from '../sections/registry.ts'
 import type { SectionModule, TabEntry, TabProps } from '../sections/types.ts'
 import { APP_WORDS as W } from './words.ts'
+import { both } from '../shared/day/words.ts'
 
 /** The shell's own tabs, which belong to no section. They wear the app's own look (Holy Moo). */
 export const SHELL_TABS: readonly TabEntry[] = [
@@ -14,18 +14,7 @@ export const SHELL_TABS: readonly TabEntry[] = [
     label: { en: W.en.home, th: W.th.home },
     icon: '🐮',
     note: { en: W.en.homeNote, th: W.th.homeNote },
-    onHome: false,
-    Page: lazyPage(() =>
-      import('../pages/home/HomePage.tsx').then(({ default: HomePage }) => ({
-        default: function HomeTab({ go }: TabProps) {
-          const [lang] = useLang()
-          const link = ({ id, label, note, icon }: TabEntry) => ({ id, label: tr(label, lang), note: tr(note, lang), icon })
-          const sections = SECTIONS.map((s) => ({ id: s.id, name: tr(s.name, lang), note: tr(s.note, lang), links: s.tabs.map(link) }))
-          const more = SHELL_TABS.filter((t) => t.onHome !== false).map(link)
-          return <HomePage sections={sections} more={more} onGo={go} />
-        },
-      })),
-    ),
+    Page: lazyPage(() => import('../pages/home/HomePage.tsx')),
   },
   { id: 'learn', label: { en: W.en.aboutTheArts, th: W.th.aboutTheArts }, icon: '📚', note: { en: W.en.whereEachArtComes, th: W.th.whereEachArtComes }, Page: lazyPage(() => import('../pages/learn/LearnPage.tsx')) },
   {
@@ -42,8 +31,9 @@ export const SHELL_TABS: readonly TabEntry[] = [
   { id: 'settings', label: { en: W.en.settings, th: W.th.settings }, icon: '⚙️', note: { en: W.en.settingsNote, th: W.th.settingsNote }, Page: lazyPage(() => import('./SettingsPage.tsx')) },
   { id: 'reminders', label: { en: W.en.reminders, th: W.th.reminders }, icon: '🔔', note: { en: W.en.remindersNote, th: W.th.remindersNote }, Page: lazyPage(() => import('../pages/reminders/RemindersPage.tsx')) },
   { id: 'wallpaper', label: { en: W.en.wallpaper, th: W.th.wallpaper }, icon: '🖼️', note: { en: W.en.wallpaperNote, th: W.th.wallpaperNote }, Page: lazyPage(() => import('../pages/wallpaper/WallpaperPage.tsx')) },
-  // The bottom bar's More button opens this list; the home page has its own links, so it is not one of them.
-  { id: 'more', label: { en: W.en.more, th: W.th.more }, icon: '☰', note: { en: W.en.moreNote, th: W.th.moreNote }, onHome: false, Page: lazyPage(() => import('./MorePage.tsx')) },
+  { id: 'ask', label: both('askLabel'), note: both('askNote'), icon: '🙋', Page: lazyPage(() => import('../pages/ask/AskPage.tsx')) },
+  // The bottom bar's More button opens this list.
+  { id: 'more', label: { en: W.en.more, th: W.th.more }, icon: '☰', note: { en: W.en.moreNote, th: W.th.moreNote }, Page: lazyPage(() => import('./MorePage.tsx')) },
 ]
 
 /** The first tab, opened by an empty or unknown address. */

@@ -1,7 +1,7 @@
 // @vitest-environment happy-dom
 // The header's "What to see" button and the Today page following it (ROADMAP J16): a
 // choice of one culture shows only its arts, and several arts give one combined answer
-// only when the person combines them.
+// only when the person combines them. Until then the main tradition answers first.
 import { afterEach, describe, expect, it, vi } from 'vitest'
 vi.hoisted(() => {
   vi.useFakeTimers({ toFake: ['Date'] })
@@ -17,8 +17,8 @@ import { _resetLensCache, getLensState } from './lens.ts'
 
 afterEach(reset)
 
-function show(ui: React.ReactNode, lens?: object) {
-  localStorage.setItem('bazi.lang.v1', 'en')
+function show(ui: React.ReactNode, lens?: object, lang = 'en') {
+  localStorage.setItem('bazi.lang.v1', lang)
   if (lens) localStorage.setItem('bazi.lens.v1', JSON.stringify(lens))
   _resetLensCache()
   draw(ui)
@@ -43,14 +43,22 @@ describe('Today follows the choice of what to see', () => {
     expect(box.querySelector('.today-now')).not.toBeNull()
   })
   it('gives no combined answer for several arts until the person combines them', () => {
+    const verdict = () => box.querySelector('.agree-head-line')!.textContent
+    show(<TodayPage />, { lens: 'art:bazi', combine: false, chosen: true })
+    const alone = verdict()
     show(<TodayPage />, { lens: 'all', combine: false, chosen: true })
-    expect(box.querySelector('.lens-own')).not.toBeNull()
-    expect(box.querySelector('.today-now')).toBeNull()
-    // Each art answers on its own, one line each, in the answer card (ROADMAP J18).
-    expect(box.querySelectorAll('.today-each li').length).toBeGreaterThan(1)
+    // The main tradition's own answer, word for word, and nothing counted over the arts.
+    expect(box.querySelectorAll('.today-now')).toHaveLength(1)
+    expect(verdict()).toBe(alone)
+    expect(box.querySelector('.today-now')!.textContent).not.toMatch(/\d+ of \d+ traditions/)
+    // Each art answers on its own under it, one line each (ROADMAP J18), and all of them are there.
+    const others = box.querySelector<HTMLDetailsElement>('.mp-others-fold')!
+    expect(others.open).toBe(false)
+    expect(others.querySelector('.lens-own')).not.toBeNull()
+    expect(others.querySelectorAll('.today-each li').length).toBeGreaterThan(1)
     act(() => button('Combine them into one answer').click())
     expect(getLensState().combine).toBe(true)
-    expect(box.querySelector('.today-now')).not.toBeNull()
+    expect(box.querySelector('.today-now')!.textContent).toMatch(/\d+ of \d+ traditions/)
     expect(box.querySelector('.today-each')).toBeNull()
     expect(box.querySelector('.lens-own')).toBeNull()
   })
@@ -62,20 +70,31 @@ describe('Today follows the choice of what to see', () => {
 })
 
 describe('the header button', () => {
-  it('names the choice and changes it from its panel', () => {
+  it('names the choice, the main tradition first, and changes it from its panel', () => {
     show(<LensSwitch />, { lens: 'all', combine: false, chosen: true })
     const pill = box.querySelector<HTMLButtonElement>('.lens-pill')!
-    expect(pill.textContent).toContain('Everything')
+    expect(pill.textContent).toContain('Chinese + 5 more')
     // The label is on the button itself, not only in its accessible name (J47).
     expect(pill.querySelector('.lens-pill-label')!.textContent).toContain('What to see')
-    expect(pill.getAttribute('aria-label')).toBe('What to see: Everything')
+    expect(pill.getAttribute('aria-label')).toBe('What to see: Chinese + 5 more')
     act(() => pill.click())
     expect(box.querySelector('[role="dialog"]')).not.toBeNull()
-    expect(box.querySelectorAll('.lens-region ul')).toHaveLength(0)
     expect([...box.querySelectorAll('.lens-region-head b')].map((b) => b.textContent)).toEqual(['East Asia', 'South and South-East Asia', 'Tibet, Mongolia and Central Asia', 'The West'])
-    act(() => button('East Asia').click())
+    // A tap takes off that one alone, and one button clears the rest.
+    expect(row('Korean').getAttribute('aria-pressed')).toBe('true')
     act(() => row('Korean').click())
-    expect(getLensState()).toEqual({ lens: 'culture:korean', combine: false, chosen: true })
+    expect(getLensState().lens).toBe('mix:chinese+japanese+thai+indian+western')
+    act(() => button('Keep only Chinese').click())
+    expect(getLensState()).toEqual({ lens: 'culture:chinese', combine: false, chosen: true })
+    // Another main tradition: it joins the choice and stands first, and the one before stays.
+    expect(box.querySelector('.day-main-row')!.textContent).toContain('Main tradition: Chinese')
+    act(() => button('Change').click())
+    act(() => [...box.querySelectorAll<HTMLButtonElement>('.day-pick button')].find((b) => b.textContent === 'Korean')!.click())
+    expect(box.querySelector('.day-main-row')!.textContent).toContain('Main tradition: Korean')
+    expect(pill.textContent).toContain('Korean + Chinese')
+    expect(button('East Asia').textContent).toContain('2 of 3 on')
+    act(() => box.querySelector<HTMLButtonElement>('[aria-label="Take off Chinese"]')!.click())
+    expect(getLensState().lens).toBe('culture:korean')
     expect(pill.textContent).toContain('Korean')
     // Korean has one art, so there is nothing to combine.
     expect(box.querySelector('.lens-combine')).toBeNull()
@@ -86,17 +105,17 @@ describe('the header button', () => {
     expect(getLensState().lens).toBe('mix:korean+chinese+japanese+art.sukuyo')
     expect(box.querySelector('.lens-combine')).not.toBeNull()
     // Anything can be added to it, and a second tap takes it off.
-    act(() => button('The West').click())
-    act(() => row('Western').click())
+    act(() => button('Western').click())
     expect(getLensState().lens).toBe('mix:korean+chinese+japanese+art.sukuyo+western')
-    expect(pill.textContent).toContain('+ 4 more')
+    expect(pill.textContent).toContain('Korean + 3 more')
     expect(row('Western').getAttribute('aria-pressed')).toBe('true')
     act(() => row('Western').click())
     expect(getLensState().lens).toBe('mix:korean+chinese+japanese+art.sukuyo')
     expect(row('Western').getAttribute('aria-pressed')).toBe('false')
-    // Korean comes off from "Your choice" too, with no hunting for its region.
+    // Korean comes off from "Your choice" too, with no hunting for its region, and the next one answers first.
     act(() => box.querySelector<HTMLButtonElement>('[aria-label="Take off Korean"]')!.click())
     expect(getLensState().lens).toBe('mix:chinese+japanese+art.sukuyo')
+    expect(pill.textContent).toContain('Chinese + Japanese')
     act(() => button('Done').click())
     expect(box.querySelector('[role="dialog"]')).toBeNull()
   })
@@ -144,7 +163,7 @@ describe('the header button', () => {
     expect(getLensState().lens).toBe('culture:chinese')
     expect(box.querySelector('.lens-mine')).toBeNull()
     clear()
-    show(<LensChoices lang="th" />, { lens: 'mix:chinese+thai+western', combine: false, chosen: true })
+    show(<LensChoices lang="th" />, { lens: 'mix:chinese+thai+western', combine: false, chosen: true }, 'th')
     act(() => button('เหลือแค่ไทย').click())
     expect(getLensState().lens).toBe('culture:thai')
   })

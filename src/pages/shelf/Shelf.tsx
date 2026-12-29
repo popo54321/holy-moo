@@ -1,10 +1,10 @@
 // The parts the list sections share (charms, places to pray, signs): the intro
 // with the cow, the filters (topic buttons, pills and drop-downs), the cards, the detail frame
 // and the sources.
-import { useEffect, useRef, type ReactNode } from 'react'
+import { createContext, use, useEffect, useRef, type ReactNode } from 'react'
 import { Chips } from '../../shared/answer/Chips.tsx'
 import { focusOn } from '../../core/ui/goTo.ts'
-import { Cow, type CowPose } from '../../mascot/Cow.tsx'
+import { type CowPose } from '../../mascot/Cow.tsx'
 import { useWords } from '../../core/text/t.ts'
 import type { Source } from '../../sections/content.types.ts'
 import { SHELF_WORDS } from './words.ts'
@@ -18,20 +18,14 @@ import type { Person } from '../../people/people.ts'
 import { AdjustRow } from '../../shared/answer/AdjustRow.tsx'
 import { FollowPeople } from '../../shared/lens/FollowPeople.tsx'
 import { ANSWER_WORDS } from '../../shared/answer/words.ts'
+import { Fold } from '../../shared/answer/Fold.tsx'
+import { SmallTop, TopicGrid } from '../../shared/shelf/ListParts.tsx'
+import { useBoxOnTop } from '../../shared/shelf/useBoxOnTop.ts'
 import './shelf.css'
 
-/** The top of a section page: the cow, the title, what the page holds and the notice. */
-export function ShelfIntro({ pose, cowAlt, title, children, notice }: { pose: CowPose; cowAlt: string; title: string; children: ReactNode; notice: string }) {
-  return (
-    <section className="shelf-intro card">
-      <Cow pose={pose} size={72} title={cowAlt} className="shelf-cow" />
-      <div>
-        <h2>{title}</h2>
-        {children}
-        <p className="shelf-notice small">{notice}</p>
-      </div>
-    </section>
-  )
+/** The top of a section page: the cow, the title, what the page holds and the notice. `noticeBelow`: the page shows the notice under its list (ShelfNotice). */
+export function ShelfIntro({ pose, cowAlt, title, children, notice, noticeBelow }: { pose: CowPose; cowAlt: string; title: string; children: ReactNode; notice: string; noticeBelow?: boolean }) {
+  return <SmallTop pose={pose} cowAlt={cowAlt} title={title} notice={noticeBelow ? undefined : notice}>{children}</SmallTop>
 }
 
 const NOBODY: readonly Person[] = []
@@ -66,25 +60,7 @@ interface TopicOption<T extends string> {
 /** The big topic buttons with an icon, a name and a count, and "All" first, as in every other filter: the main way into a list. */
 export function Topics<T extends string>({ id, title, options, value, onChange }: { id: string; title: string; options: readonly TopicOption<T>[]; value: T | null; onChange: (v: T | null) => void }) {
   const all = useWords(SHELF_WORDS).all
-  return (
-    <section className="shelf-topics-box" aria-labelledby={id}>
-      <h3 id={id}>{title}</h3>
-      <div className="shelf-topics" role="group" aria-labelledby={id}>
-        <button className={`shelf-topic shelf-topic-all${value === null ? ' active' : ''}`} aria-pressed={value === null} onClick={() => onChange(null)}>
-          <span className="shelf-topic-name">{all}</span>
-        </button>
-        {options.map((o) => (
-          <button key={o.id} className={`shelf-topic${value === o.id ? ' active' : ''}`} aria-pressed={value === o.id} disabled={!o.count} onClick={() => onChange(value === o.id ? null : o.id)}>
-            <span className="shelf-topic-icon" aria-hidden="true">
-              {o.icon}
-            </span>
-            <span className="shelf-topic-name">{o.label}</span>
-            <span className="shelf-topic-count small">{o.countLabel}</span>
-          </button>
-        ))}
-      </div>
-    </section>
-  )
+  return <TopicGrid id={id} title={title} all={all} options={options} value={value} onChange={onChange} />
 }
 
 /** A labelled drop-down with "All" first: for filters with too many choices for a row of pills on a phone. */
@@ -158,8 +134,9 @@ export function ShelfAdjust({ shown, total, on, onClear, children }: { shown: nu
 
 /** The search box over a list (ROADMAP J31): always in view, with an example in it. */
 export function ShelfSearch({ label, hint, value, onChange }: { label: string; hint: string; value: string; onChange: (v: string) => void }) {
+  const box = useBoxOnTop(value)
   return (
-    <label className="shelf-filter shelf-search">
+    <label className="shelf-filter shelf-search" ref={box}>
       <span className="small muted">{label}</span>
       <input type="search" enterKeyHint="search" autoComplete="off" value={value} placeholder={hint} onChange={(e) => onChange(e.target.value)} />
     </label>
@@ -255,32 +232,38 @@ function focusCard(title: string, tries = 10) {
 }
 
 /** The focus goes to the entry's heading when it opens, and back to its card after it, so a list of a hundred is read on from there. */
-function useEntryFocus(title: string) {
+function useEntryFocus(title: string, on = true) {
   const heading = useRef<HTMLHeadingElement>(null)
   useEffect(() => {
+    if (!on) return
     if (heading.current) focusOn(heading.current)
     return () => focusCard(title)
-  }, [title])
+  }, [title, on])
   return heading
 }
 
+/** This stands on an entry's page. */
+const InEntry = createContext(false)
+
 /** The frame of one entry's page: back, the title and the parts. With `origins`, the end of the page has "Always show … customs" for its peoples (J100). With `ask`, "Ask AI" about the entry, which is about nobody in particular. */
-export function ShelfDetail({ title, sub, back, onBack, ask, origins, stacked, children }: { /** The page counts its open screens itself for Back (Dreams). */ stacked?: boolean; title: string; sub?: string; origins?: readonly OriginId[]; /** What the back button says, when it does not go to the list. */ back?: string; onBack: () => void; ask?: boolean; children: ReactNode }) {
+export function ShelfDetail({ title, sub, back, onBack, ask, origins, stacked, children }: { /** The page counts its open screens itself for Back (Dreams). */ stacked?: boolean; title: string; sub?: string; origins?: readonly OriginId[]; /** What the back button says, when it does not go to the list. */ back?: string; /** Left out where the page stands in a tab of its own: there is no list to go back to. */ onBack?: () => void; ask?: boolean; children: ReactNode }) {
   const w = useWords(SHELF_WORDS)
   // Back goes to the list, not to the page before it.
-  useBackCloses(!stacked, onBack)
-  const heading = useEntryFocus(title)
+  useBackCloses(!stacked && !!onBack, onBack ?? (() => {}))
+  const heading = useEntryFocus(title, !!onBack)
   return (
     <article className="shelf-detail" data-ask={ask ? '' : undefined}>
-      <button className="btn secondary" onClick={onBack}>
-        ← {back ?? w.back}
-      </button>
+      {onBack && (
+        <button className="btn secondary" onClick={onBack}>
+          ← {back ?? w.back}
+        </button>
+      )}
       <header className="card">
         <h2 ref={heading}>{title}</h2>
         {sub && <p className="small muted">{sub}</p>}
         {ask && <AskAi title={title} people={[]} />}
       </header>
-      {children}
+      <InEntry value={true}>{children}</InEntry>
       {origins && <FollowPeople origins={origins} />}
     </article>
   )
@@ -323,18 +306,25 @@ export const SourceLink = ({ source: { title, url } }: { source: Source }) =>
   )
 
 /** The sources of an entry. */
-export function Sources({ sources }: { sources: readonly Source[] }) {
+export function Sources({ sources, closed }: { sources: readonly Source[]; /** A page of its own that closes them too. */ closed?: boolean }) {
+  const inEntry = use(InEntry)
   const w = useWords(SHELF_WORDS)
-  return (
-    <Part title={w.sources}>
-      <ul className="small">
-        {sources.map((s) => (
-          <li key={s.title + (s.by ?? '')}>
-            <SourceLink source={s} />
-            {(s.by || s.year) && <span className="source-by">{[s.by, s.year && `(${s.year})`].filter(Boolean).join(' ')}</span>}
-          </li>
-        ))}
-      </ul>
-    </Part>
+  const list = (
+    <ul className="small">
+      {sources.map((s) => (
+        <li key={s.title + (s.by ?? '')}>
+          <SourceLink source={s} />
+          {(s.by || s.year) && <span className="source-by">{[s.by, s.year && `(${s.year})`].filter(Boolean).join(' ')}</span>}
+        </li>
+      ))}
+    </ul>
   )
+  // On an entry's page they are closed under one line that says how many there are.
+  if (inEntry || (closed))
+    return (
+      <Fold title={`${w.sources} (${sources.length})`} eager className="shelf-sources">
+        {list}
+      </Fold>
+    )
+  return <Part title={w.sources}>{list}</Part>
 }

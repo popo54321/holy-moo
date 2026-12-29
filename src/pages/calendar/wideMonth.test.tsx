@@ -167,7 +167,7 @@ it('works out the dots of the next month too, without anything else on the page 
     expect(box.querySelectorAll('.mg-dot').length).toBeGreaterThanOrEqual(28)
   }
   await allDots()
-  act(() => [...box.querySelectorAll('button')].find((b) => b.textContent?.includes('Next month'))!.click())
+  act(() => box.querySelector<HTMLButtonElement>('button[aria-label="Next month"]')!.click())
   expect(title()).toContain('January 2027')
   await allDots()
 }, 40_000)

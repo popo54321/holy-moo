@@ -27,7 +27,7 @@ export default function PersonSelect({ value, onChange, lang, exclude, showDate,
       <>
         {s.people.map((p, i) =>
           p.id === exclude ? null : (
-            <button key={p.id} className={`person-chip${p.id === value ? ' active' : ''}`} onClick={() => onChange(p.id)}>
+            <button key={p.id} className={`person-chip${p.id === value ? ' active' : ''}`} aria-pressed={p.id === value} onClick={() => onChange(p.id)}>
               {personLabel(p, i, lang)}
               {p.id === s.meId && <span className="me-tag">{pick(W, lang).me}</span>}
               {p.locked && <span className="lock-tag" title={pick(W, lang).locked}>🔒</span>}

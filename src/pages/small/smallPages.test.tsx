@@ -8,6 +8,7 @@ import { DEFAULT_FORM } from '../../chart/formState.ts'
 import { addPerson, setActive } from '../../people/people.ts'
 import { setLang } from '../../i18n/lang.ts'
 import { setLens, type Lens } from '../../shared/lens/lens.ts'
+import { last } from '../../shared/main/tabMemory.ts'
 import ReadPage from '../readings/ReadPage.tsx'
 
 beforeAll(() => {
@@ -21,11 +22,15 @@ afterEach(() => {
   vi.useRealTimers()
   setLang('en')
   setLens('all')
+  last.clear() // the page remembers its open tab for the visit
 })
 function show(lens: Lens, lang: 'en' | 'th' = 'en') {
   setLang(lang)
   setLens(lens)
   draw(<ReadPage onEdit={() => {}} />)
+  // The small arts stand with the life periods and the lucky colours, in a tab of their own.
+  const life = lang === 'th' ? 'ช่วงชีวิต' : 'Life & luck'
+  act(() => [...box.querySelectorAll<HTMLButtonElement>('[role=tab]')].find((b) => b.textContent!.startsWith(life))!.click())
 }
 /** Opens a fold and gives back its text. */
 async function open(cls: string): Promise<string> {

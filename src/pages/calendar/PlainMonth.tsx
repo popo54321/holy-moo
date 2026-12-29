@@ -37,8 +37,14 @@ import { stepDay } from './dayKeys.ts'
 import { currentLayout, useLayout } from '../../app/layout.ts'
 import { openPanels } from '../../app/back.ts'
 import './month.css'
+import { DatesFrom, HolyList, MonthTally } from '../../shared/read/CalendarParts.tsx'
+import { holyDaysOf } from '../../shared/read/holyDays.ts'
+import { READ_WORDS } from '../../shared/read/words.ts'
+import type { Purpose } from '../../calendar/purposes.ts'
 import { yearIn } from '../../i18n/years.ts'
 import { dayMonth, monthYear } from '../../i18n/dates.ts'
+
+const NO_DAYS: ReadonlySet<string> = new Set()
 
 /** What a month shows of the days' own words while they are still being worked out. */
 const NOT_YET = { plan: [] as PlanDay[], fests: new Map<string, DayFestival[]>() }
@@ -52,13 +58,16 @@ interface PlainMonthProps {
   setCulture: (c: CultureId) => void
   /** The arts behind the dots: one, or several combined. */
   dotArts: ArtId[]
+  /** What the days are judged for: the matter saved on Today. */
+  purpose?: Purpose
 }
 
-export default function PlainMonth({ head, culture, cultures, setCulture, dotArts }: PlainMonthProps) {
+export default function PlainMonth({ head, culture, cultures, setCulture, dotArts, purpose }: PlainMonthProps) {
   const [lang] = useLang()
   const w = pick(PLANNER_WORDS, lang)
   const dw = pick(CALENDAR_PAGE_WORDS, lang)
   const mw = pick(MONTH_GRID_WORDS, lang)
+  const rw = pick(READ_WORDS, lang)
   const who = usePerson()
   const lens = useLens()
   // Which month is open is page state only: it opens on this month every time.
@@ -108,17 +117,37 @@ export default function PlainMonth({ head, culture, cultures, setCulture, dotArt
   const today = todayIso()
   const heads = isos.map((iso) => head?.(iso))
   /** The month's best days: the strongest of the green dots above them, so the two can never disagree (J110). */
-  const goodDays = isos
-    .flatMap((iso, k) => (dotOf(heads[k]) === 'good' ? [{ iso, plan: plan[k], score: heads[k]!.score }] : []))
+  const green = isos.flatMap((iso, k) => (dotOf(heads[k]) === 'good' ? [{ iso, plan: plan[k], score: heads[k]!.score }] : []))
+  /** It lists the days still to come; those already gone stand in a line under them. */
+  const fresh = true
+  const goneDays = fresh && isos[n - 1] >= today ? green.filter((d) => d.iso < today) : []
+  const goodDays = green
+    .filter((d) => !goneDays.includes(d))
     .sort((a, b) => b.score - a.score)
     .slice(0, 5)
     .sort((a, b) => a.iso.localeCompare(b.iso))
+  /** Days to tap, each with what it is about. */
+  const bestList = (days: typeof goodDays) => (
+    <ul>
+      {days.map(({ iso, plan: p }) => (
+        <li key={iso}>
+          <button className="mg-link" data-ask-keep onClick={() => setOpen(iso)}>
+            {w.weekdays[weekdayOf(ymdOf(iso))]} {dayMonth(iso, lang)}
+          </button>
+          {p && <span className="small"> {themeOf(p, lang)}{clashes(p) && ` · ${dw.clashMark}`}</span>}
+        </li>
+      ))}
+    </ul>
+  )
   const allIn = heads.every((h) => h !== undefined)
   /** The arts read name the days and mark none (ArtDay.noView), so there are no dots to explain. */
   const silent = allIn && heads.every((h) => h?.verdict === null)
   const dotSource = dotArts.length > 1 ? dw.dotsAll : dotArts.length ? dw.dotsFrom(tr(ART_BASE[dotArts[0]].names.short, lang), !!who) : ''
+  /** The holy days, whatever festival shares the day. */
+  const holy = fresh && lens.has('thai') ? holyDaysOf(ym.year, ym.month) : NO_DAYS
   /** Each day in words: for its button's name, and for "Ask AI" in place of the grid. */
   const said = isos.map((iso, k) => saidOf({ iso, trad: trad[k], fests: fests.get(iso) ?? [], dot: dotOf(heads[k]), plan: plan[k], today: iso === today, lang }))
+  if (holy.size) for (const [k, iso] of isos.entries()) if (holy.has(iso) && !said[k].includes(rw.holySaid)) said[k].splice(1, 0, rw.holySaid)
   const shown = open && open.startsWith(isos[0].slice(0, 8)) ? open : null
   /** An arrow key on a day: move to the next day, week, or into the month before or after. */
   const onArrow = (e: KeyboardEvent<HTMLDivElement>) => {
@@ -159,9 +188,9 @@ export default function PlainMonth({ head, culture, cultures, setCulture, dotArt
           {w.noPerson} <a href="#people">{w.enterBirthDetails}</a>
         </p>
       )}
-      <div className="plan-nav">
+      <div className={`plan-nav${fresh ? ' mp-nav' : ''}`}>
         <button className="btn secondary" onClick={() => setYm(shift(ym, -1))} aria-label={w.prevMonth}>
-          ‹ {w.prevMonth}
+          ‹{!fresh && ` ${w.prevMonth}`}
         </button>
         <select value={ym.month} onChange={(e) => setYm({ ...ym, month: Number(e.target.value) })} aria-label={dw.month}>
           {w.months.map((m, k) => (
@@ -174,7 +203,7 @@ export default function PlainMonth({ head, culture, cultures, setCulture, dotArt
           ))}
         </select>
         <button className="btn secondary" onClick={() => setYm(shift(ym, 1))} aria-label={w.nextMonth}>
-          {w.nextMonth} ›
+          {!fresh && `${w.nextMonth} `}›
         </button>
         {(ym.year !== now.year || ym.month !== now.month) && (
           <button className="btn secondary" onClick={() => setYm(now)}>
@@ -182,12 +211,12 @@ export default function PlainMonth({ head, culture, cultures, setCulture, dotArt
           </button>
         )}
       </div>
-      {cultures.length > 1 && (
+      {cultures.length > 1 && (fresh ? <DatesFrom cultures={cultures} culture={culture} setCulture={setCulture} /> : (
         <div className="mg-from" data-no-ask role="group" aria-label={dw.datesFrom}>
           <span className="small muted">{dw.datesFrom}</span>
           <Chips options={cultures.map((id) => ({ id, label: mw.culture[id] }))} value={culture} onChange={setCulture} />
         </div>
-      )}
+      ))}
       <div className="mg-grid" onKeyDown={onArrow} data-ask-say={isos.map((_, k) => `- ${w.weekdays[(lead + k) % 7]} ${said[k].join(', ')}`).join('\n')}>
         {w.weekdays.map((d, k) => (
           <div key={d} className={`mg-wdh${k === 0 ? ' sun' : ''}`} aria-hidden="true">{d}</div>
@@ -205,11 +234,14 @@ export default function PlainMonth({ head, culture, cultures, setCulture, dotArt
             today={iso === today}
             selected={iso === shown}
             said={said[k]}
+            holy={holy.has(iso)}
             lang={lang}
             onOpen={() => setOpen(iso)}
           />
         ))}
       </div>
+      {fresh && allIn && !silent && <MonthTally dots={heads.map(dotOf)} purpose={purpose} />}
+      {holy.size > 0 && <HolyList days={[...holy]} today={today} onOpen={setOpen} />}
       {!silent && <p className="small muted mg-legend">
         <span data-no-ask>{dw.legend(!!who)} {dotArts.length > 1 && `${dw.legendSplit} `}</span>{dotSource}
         {chinese && views && <span data-no-ask> {dw.legendClash}</span>}
@@ -236,20 +268,17 @@ export default function PlainMonth({ head, culture, cultures, setCulture, dotArt
       )}
       {read && allIn && !silent && (
         <section className="plan-best">
-          <h4>{w.best}</h4>
+          <h4>{goneDays.length ? rw.bestLeft : w.best}</h4>
           {goodDays.length ? (
-            <ul>
-              {goodDays.map(({ iso, plan: p }) => (
-                <li key={iso}>
-                  <button className="mg-link" data-ask-keep onClick={() => setOpen(iso)}>
-                    {w.weekdays[weekdayOf(ymdOf(iso))]} {dayMonth(iso, lang)}
-                  </button>
-                  {p && <span className="small"> {themeOf(p, lang)}{clashes(p) && ` · ${dw.clashMark}`}</span>}
-                </li>
-              ))}
-            </ul>
+            bestList(goodDays)
           ) : (
-            <p className="small muted">{dw.noGood(!!who)}</p>
+            <p className="small muted">{goneDays.length ? rw.bestNoneLeft : dw.noGood(!!who)}</p>
+          )}
+          {goneDays.length > 0 && (
+            <details className="mp-how">
+              <summary>{rw.bestGone(goneDays.length)}</summary>
+              {bestList(goneDays)}
+            </details>
           )}
         </section>
       )}
@@ -322,15 +351,17 @@ function saidOf({ iso, trad, fests, dot, plan, today, lang }: DayFacts): string[
   ].filter(Boolean)
 }
 
-function Cell({ iso, weekday, trad, fests, dot, plan, today, selected, said, lang, onOpen }: DayFacts & {
+function Cell({ iso, weekday, trad, fests, dot, plan, today, selected, said, lang, onOpen, holy }: DayFacts & {
   weekday: number
+  /** A Buddhist holy day, shown with a lotus of its own. */
+  holy: boolean
   selected: boolean
   said: string[]
   onOpen: () => void
 }) {
   const day = Number(iso.slice(8))
   const starting = fests.filter((f) => f.starts)
-  const label = starting.length ? shortName(starting[0], lang) : trad?.label
+  const label = starting.length ? shortName(starting[0], lang) : holy && trad?.mark === 'key' && trad.label === pick(MONTH_GRID_WORDS, lang).holyDay ? undefined : trad?.label
   const clash = clashes(plan)
   const cls = ['mg-day', weekday === 0 ? 'sun' : '', today ? 'today' : '', selected ? 'selected' : '', trad?.mark ? `mark-${trad.mark}` : ''].filter(Boolean).join(' ')
   return (
@@ -340,6 +371,11 @@ function Cell({ iso, weekday, trad, fests, dot, plan, today, selected, said, lan
         <span className="mg-num">{day}</span>
         {dot && <span className={`mg-dot ${dot}`} aria-hidden="true" />}
       </span>
+      {holy && (
+        <span className="mp-holy" aria-hidden="true">
+          🪷
+        </span>
+      )}
       {trad && <span className="mg-trad">{trad.short}</span>}
       {trad?.word && <span className="mg-word">{trad.word}</span>}
       {label && (

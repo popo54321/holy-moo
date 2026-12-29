@@ -30,14 +30,23 @@ async function show(lens: Lens, lang: 'en' | 'th' = 'en') {
   await drawLoaded(<YearAheadPage />)
 }
 const book = () => box.querySelector<HTMLDetailsElement>('details.ya-korean')
+/** Opened as a tap does: the inside is drawn then. */
+const open = () =>
+  act(async () => {
+    book()!.open = true
+    book()!.dispatchEvent(new Event('toggle'))
+  })
 
 describe('Korea’s New Year fortune book', () => {
-  it('is closed with everything chosen, and open when Korea is the only choice', async () => {
+  it('waits closed under the months, with everything chosen or Korea alone, and opens on the year’s verse', async () => {
     await show('all')
     expect(book()!.open).toBe(false)
     clear()
     await show('culture:korean')
-    expect(book()!.open).toBe(true)
+    expect(book()!.open).toBe(false)
+    expect(book()!.querySelector('summary')!.textContent).toContain('Korea')
+    expect(book()!.textContent).not.toContain('Your verse for 2027')
+    await open()
     // 15 May 1990 in 2027 is verse 163.
     expect(book()!.textContent).toContain('Your verse for 2027')
     expect(book()!.textContent).toContain('the autumn fan is put away')
@@ -49,6 +58,7 @@ describe('Korea’s New Year fortune book', () => {
   })
   it('changes year with a tap, and stops a year either side', async () => {
     await show('culture:korean')
+    await open()
     const [back, on] = [...book()!.querySelectorAll<HTMLButtonElement>('.year-pick button')]
     act(() => back.click())
     expect(book()!.textContent).toContain('Your verse for 2026')
@@ -60,6 +70,7 @@ describe('Korea’s New Year fortune book', () => {
   })
   it('speaks Thai, with Thai years', async () => {
     await show('culture:korean', 'th')
+    await open()
     expect(book()!.textContent).toContain('คำทำนายปี 2570')
     expect(book()!.textContent).toContain('ลองทำตามนี้')
   })
