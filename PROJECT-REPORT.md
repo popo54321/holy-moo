@@ -39,6 +39,14 @@ As of 29 December 2026:
 
 Newest first. Every pull request or push adds an entry here, with what was asked, added, changed, removed and kept, the decisions and their reasons, and what was and wasn't checked.
 
+### 2026-12-29: The Android key is saved, and its job removed
+
+- **Asked for (Po):** he said he had saved both the key file and its password.
+- **Removed:** the one-off job, its scripts and the locked file on GitHub, because they had done their work.
+- **Kept:** the two `ANDROID_` secrets, which new Android versions need. How to make such a copy again is in #241.
+- **Checked:** the job confirmed that the real key opens with its saved password and is the one the app is signed with.
+- **For Po:** delete the secret `BACKUP_PASSWORD`. Nothing uses it now.
+
 ### 2026-12-29: A locked copy of the Android key
 
 - **Asked for (Po):** whether Holy Moo has a key he should save, then "give me file to download".
