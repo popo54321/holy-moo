@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>Holy Moo Android key (locked)</title>
+<style>
+  body { font: 18px/1.5 system-ui, sans-serif; background: #fff8f3; color: #3a2a2a; max-width: 34rem; margin: 0 auto; padding: 1.5rem 1rem; }
+  h1 { font-size: 1.5rem; }
+  input, button { font: inherit; padding: .7rem; border-radius: .6rem; border: 1px solid #8a6a6a; width: 100%; box-sizing: border-box; margin: .4rem 0; }
+  button { background: #8c2f4b; color: #fff; border: 0; cursor: pointer; }
+  output { display: block; background: #fff; border: 1px solid #8a6a6a; border-radius: .6rem; padding: .7rem; overflow-wrap: anywhere; font-family: monospace; }
+</style>
+</head>
+<body>
+<h1>Holy Moo Android key</h1>
+<form id="form">
+  <label for="pw">Your backup password (the one you saved on GitHub as BACKUP_PASSWORD)</label>
+  <input id="pw" type="password" autocomplete="off" required>
+  <button id="open">Open</button>
+</form>
+<p id="note" role="status">This page works without internet and sends nothing anywhere.</p>
+<div id="result" hidden>
+  <p><strong>1.</strong> Save the key file, and keep a second copy on a USB stick.</p>
+  <button id="save" type="button">Save destiny-atlas.p12</button>
+  <p><strong>2.</strong> Copy this password into your password manager. It opens the key file.</p>
+  <output id="keypw"></output>
+</div>
+<script>
+const LOCKED = "LOCKED"
+const $ = (id) => document.getElementById(id)
+const bytes = (b64) => Uint8Array.from(atob(b64), (c) => c.charCodeAt(0))
+$('form').addEventListener('submit', async (e) => {
+  e.preventDefault()
+  $('open').disabled = true
+  $('note').textContent = 'Opening. This can take a few seconds.'
+  try {
+    const base = await crypto.subtle.importKey('raw', new TextEncoder().encode($('pw').value.trim()), 'PBKDF2', false, ['deriveKey'])
+    const key = await crypto.subtle.deriveKey({ name: 'PBKDF2', hash: 'SHA-256', salt: bytes(LOCKED.salt), iterations: LOCKED.rounds }, base, { name: 'AES-GCM', length: 256 }, false, ['decrypt'])
+    const plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: bytes(LOCKED.iv) }, key, bytes(LOCKED.data))
+    const { file, password } = JSON.parse(new TextDecoder().decode(plain))
+    $('keypw').textContent = password
+    $('save').onclick = () => {
+      const a = document.createElement('a')
+      a.href = URL.createObjectURL(new Blob([bytes(file)], { type: 'application/x-pkcs12' }))
+      a.download = 'destiny-atlas.p12'
+      a.click()
+    }
+    $('pw').value = ''
+    $('form').hidden = true
+    $('result').hidden = false
+    $('note').textContent = 'Opened.'
+  } catch {
+    $('note').textContent = window.crypto && crypto.subtle
+      ? 'That password doesn’t open it. Check for a missing letter and try again.'
+      : 'This browser can’t open the page. Try Chrome or Edge on a computer.'
+  }
+  $('open').disabled = false
+})
+</script>
+</body>
+</html>

@@ -45,6 +45,7 @@ Nothing here is a job yet. Take one when Po says so, or when you are changing th
 
 **Only Po, or a real phone**
 
+- **A copy of the Android key for Po.** Po adds the GitHub secret `BACKUP_PASSWORD`, then the job "Locked copy of the Android key" is run. Once Po has opened the copy, delete that secret, the run's file, `.github/workflows/key-backup.yml` and `scripts/key-backup/`.
 - Nobody has opened the app on a real phone since 21 December 2026: the list is in `docs/last-check.md`. First: the Android update, reminders arriving while the phone sleeps, pictures to share, the compass, large letters, a screen reader.
 - Android 2.2.1 has to be installed by hand once, over the app that is there. Older ones look for updates at the old web address, which is gone.
 - Six optional ideas for the year lord (`docs/world-2026/arts/yearlord/fit.md`, part 8).
@@ -165,3 +166,4 @@ The newest lines. When you add one at the end, move the oldest to `docs/history/
 - 25 December 2026 (#236): **only the chosen traditions in the drop-down, and the new address.** "Which tradition do you follow most?" lists only what is chosen in "What to see", and isn't there with one tradition. Po renamed the repository to holy-moo, so every address in the app is now popo54321.github.io/holy-moo, with Android 2.2.1 to carry it. Somebody new is now asked which traditions to see, right after their birth date, in Thai as well.
 - 29 December 2026: J126 done (#238). **A friendlier Holy Moo, live after Po tried it.** One main tradition answers first and the others stand under it; Home and Today are one page; "Ask a question" is new; Good days asks what you are planning and remembers it; long lists start short with a search; and one "Copy to ask an AI" button a page. Everything people had chosen or saved stays. Several places where two pages gave different answers to one question are put right.
 - 29 December 2026 (#239): **the Android download has a page of its own.** On Po's phone the old link got stuck in the small browser window. “Download for Android” now opens a page on our own site, in the whole browser, with the file and the steps. Apps from before 2.2.1 still have the old link inside.
+- 29 December 2026 (#241): a job on GitHub that gives Po a locked copy of the Android key. It waits for Po's secret `BACKUP_PASSWORD` and goes away after use. The app didn't change.
