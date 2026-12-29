@@ -72,7 +72,7 @@ describe('the Reminders page', () => {
     phone.way = 'old-app'
     await show()
     expect(box.textContent).toContain(REMINDERS_WORDS.en.way['old-app'])
-    expect(box.querySelector('a.btn')!.getAttribute('href')).toMatch(/\.apk$/)
+    expect(box.querySelector('a.btn')!.getAttribute('href')).toMatch(/\/android\/$/)
     await act(async () => switches()[0].click())
     expect(phone.asked).toBe(0)
     expect(box.textContent).toContain(REMINDERS_WORDS.en.save)

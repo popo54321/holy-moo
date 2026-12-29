@@ -12,6 +12,17 @@ export const CHANGELOG: ChangeEntry[] = [
   {
     date: '2026-12-29',
     en: {
+      title: 'The Android download has a page of its own',
+      notes: ['“Download for Android” got stuck on some phones. It now opens a page in your browser with the file, the steps, and what to do if it stops.', 'If the Android app can’t check for updates while you are online, it now says how to get past it.'],
+    },
+    th: {
+      title: 'ดาวน์โหลดแอป Android จากหน้าใหม่',
+      notes: ['บางเครื่องกด “ดาวน์โหลดแอป Android” แล้วค้าง ตอนนี้จะเปิดหน้าดาวน์โหลดในเบราว์เซอร์ให้ มีไฟล์ ขั้นตอน และวิธีแก้ถ้าโหลดไม่สำเร็จ', 'ถ้าต่อเน็ตอยู่แต่แอป Android เช็กอัปเดตไม่ได้ แอปจะบอกว่าต้องทำยังไงต่อ'],
+    },
+  },
+  {
+    date: '2026-12-29',
+    en: {
       title: 'One main tradition answers first, and a page to ask on',
       notes: [
         'If you follow several traditions, your main one now answers first. The others are in “What the others say”, right under it. Nothing you ticked has changed.',

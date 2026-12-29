@@ -28,6 +28,7 @@ export interface InstallWords {
   updateHistory: string
   hideUpdateHistory: string
   getTheApp: string
+  couldNotCheckApp: string
   androidPage: string
   iphoneWebApp: string
   androidSteps: string

@@ -46,7 +46,7 @@ async function keep({ build, opened, all }, sender) {
   try {
     if (had?.build !== build || (all && !had.all)) {
       const site = await (await fetch('./version.json', { cache: 'no-store' })).json()
-      const files = site.files.filter((f) => !['index.html', 'sw.js', 'next/index.html'].includes(f.path)).sort((a, b) => a.size - b.size)
+      const files = site.files.filter((f) => !['index.html', 'sw.js', 'next/index.html', 'android/index.html'].includes(f.path)).sort((a, b) => a.size - b.size)
       const total = files.reduce((n, f) => n + f.size, 0)
       let done = 0
       let told = -1
@@ -139,7 +139,7 @@ self.addEventListener('fetch', (e) => {
     return
   }
   // The newest build's stamp ("Check for a new version"): always from the network.
-  if (url.pathname.endsWith('/version.json')) return
+  if (url.pathname.endsWith('/version.json') || url.pathname.endsWith('.apk')) return
   // Built files have a fingerprint in their name, so a stored one is never out of date.
   e.respondWith(
     stored(req).then(

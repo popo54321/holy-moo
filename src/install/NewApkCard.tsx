@@ -4,7 +4,7 @@ import { useState } from 'react'
 import { KEYS, readJson, writeJson } from '../core/store/index.ts'
 import { pick, useLang } from '../i18n/lang.ts'
 import { downloadPeople } from '../people/people.ts'
-import { ANDROID_APK_URL } from './android.ts'
+import { ANDROID_GET_PAGE } from './android.ts'
 import { isNative } from './native.ts'
 import { useNativeUpdate } from './useNativeUpdate.ts'
 import { INSTALL_WORDS } from './words.ts'
@@ -33,7 +33,7 @@ export default function NewApkCard() {
         <button type="button" className="btn secondary" onClick={downloadPeople}>
           {w.savePeopleFirst}
         </button>
-        <a className="btn" href={ANDROID_APK_URL} download>
+        <a className="btn" href={ANDROID_GET_PAGE}>
           {w.newApkGet}
         </a>
         <button

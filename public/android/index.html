@@ -1,0 +1,74 @@
+<!doctype html>
+<!-- The download page of the Android app. holy-moo.apk beside it is put there by .github/workflows/deploy.yml, from
+the newest Android release. A page of our own, because the release's link on GitHub is passed on twice to an address
+that soon expires, and a download started straight in another app's small browser window got stuck (Po's phone, 29 December 2026). -->
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Holy Moo Android</title>
+    <link rel="icon" href="../favicon.svg" />
+    <style>
+      body { margin: 0; padding: 1.25rem; background: #fff6ea; color: #231d18; font: 1.05rem/1.7 'Noto Sans Thai', system-ui, sans-serif; }
+      main { max-width: 34rem; margin: 0 auto; }
+      section { padding: 1.25rem; margin-bottom: 1rem; background: #fffefa; border: 2px solid #f6b9cd; border-radius: 1.25rem; }
+      h1 { margin: 0 0 1rem; color: #67213f; font-size: 1.45rem; line-height: 1.4; }
+      h2 { margin: 1.5rem 0 0.25rem; color: #67213f; font-size: 1.1rem; }
+      a { color: #a3325d; }
+      .get { display: block; padding: 0.9rem 1rem; border-radius: 2rem; background: #a3325d; color: #fff; font-weight: 700; text-align: center; text-decoration: none; }
+      .copy { min-height: 2.75rem; padding: 0.4rem 1.25rem; border: 2px solid #a3325d; border-radius: 2rem; background: #fffefa; color: #a3325d; font: inherit; font-weight: 600; }
+      ol { padding-left: 1.4rem; }
+      li { margin-bottom: 0.6rem; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <section lang="th">
+        <h1>🤖 แอป Holy Moo สำหรับ Android</h1>
+        <a class="get" href="holy-moo.apk" download>ดาวน์โหลดแอป (9 MB)</a>
+        <ol>
+          <li>กดปุ่มด้านบน ถ้าเบราว์เซอร์เตือนเรื่องไฟล์ ให้กดดาวน์โหลดต่อ มือถือเตือนแบบนี้กับทุกแอปที่ไม่ได้มาจาก Play Store</li>
+          <li>เปิดไฟล์ holy-moo.apk แล้วกดติดตั้ง ถ้ามือถือถามว่าให้เบราว์เซอร์ติดตั้งแอปได้ไหม กดอนุญาต</li>
+          <li>ถ้ามี Holy Moo อยู่แล้ว ติดตั้งทับได้เลย รายชื่อที่บันทึกไว้ยังอยู่ครบ <strong>อย่าลบแอปเดิมก่อน</strong> เพราะรายชื่อจะหายไปด้วย</li>
+        </ol>
+        <h2>ดาวน์โหลดแล้วค้าง หรือไม่สำเร็จ</h2>
+        <p>หน้านี้อาจเปิดอยู่ในหน้าต่างของแอปอื่น เช่น LINE กด ⋮ ที่มุมจอ แล้วเลือก “เปิดใน Chrome” หรือ “เปิดในเบราว์เซอร์” จากนั้นดาวน์โหลดใหม่ หรือคัดลอกลิงก์นี้ไปวางใน Chrome เอง</p>
+        <button class="copy" type="button" data-done="คัดลอกแล้ว">คัดลอกลิงก์</button>
+      </section>
+      <section lang="en">
+        <h1>🤖 Holy Moo for Android</h1>
+        <a class="get" href="holy-moo.apk" download>Download the app (9 MB)</a>
+        <ol>
+          <li>Press the button above. If the browser warns you about the file, choose to download it anyway: it says so of every app from outside the Play Store.</li>
+          <li>Open holy-moo.apk and press Install. If your phone asks whether the browser may install apps, allow it.</li>
+          <li>If you have Holy Moo already, install over it. The people you saved stay. <strong>Don’t remove the old app first</strong>, or they go with it.</li>
+        </ol>
+        <h2>The download is stuck or failed</h2>
+        <p>This page may be open in another app’s window, such as LINE. Press ⋮ in the corner and choose “Open in Chrome” or “Open in browser”, then download again. Or copy this link and paste it into Chrome yourself.</p>
+        <button class="copy" type="button" data-done="Copied">Copy the link</button>
+      </section>
+      <p><a href="https://github.com/popo54321/holy-moo/releases/latest">ทุกเวอร์ชันบน GitHub · All versions on GitHub</a></p>
+    </main>
+    <script>
+      // The language chosen in the app, or the phone's. With no script both languages stay.
+      let lang = /^th/i.test(navigator.language) ? 'th' : 'en'
+      try {
+        lang = localStorage.getItem('bazi.lang.v1') || lang
+      } catch {
+        // Storage blocked: the phone's language.
+      }
+      document.documentElement.lang = lang === 'en' ? 'en' : 'th'
+      for (const s of document.querySelectorAll('section')) s.hidden = s.lang !== document.documentElement.lang
+      for (const b of document.querySelectorAll('.copy'))
+        b.addEventListener('click', async () => {
+          const link = location.origin + location.pathname
+          try {
+            await navigator.clipboard.writeText(link)
+            b.textContent = b.dataset.done
+          } catch {
+            prompt('', link) // The browser may not copy by itself: the link is there to select.
+          }
+        })
+    </script>
+  </body>
+</html>

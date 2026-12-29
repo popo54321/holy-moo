@@ -2,6 +2,7 @@
 // at start-up. Outside links open in the phone's browser, files are handed to Android's share
 // sheet, and printing uses Android's print window (android/.../PrinterPlugin.java).
 import { Capacitor, registerPlugin } from '@capacitor/core'
+import { isDownloadPage } from './android.ts'
 
 /** True inside the Android app; false in a browser and on an iPhone home screen. */
 export const isNative = (): boolean => Capacitor.isNativePlatform()
@@ -67,6 +68,8 @@ export function setUpNative(): void {
     (e) => {
       const a = (e.target as Element | null)?.closest?.('a[href]') as HTMLAnchorElement | null
       if (!a || !leavesApp(a.href, location.origin)) return
+      // Left to Android, which opens it in the whole browser: a download in the small window got stuck.
+      if (isDownloadPage(a.href)) return
       e.preventDefault()
       void openOutside(a.href)
     },

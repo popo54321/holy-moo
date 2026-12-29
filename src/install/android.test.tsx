@@ -1,7 +1,9 @@
 import { renderToString } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
 import AppCard from './AppCard.tsx'
-import { ANDROID_PACKAGE, ANDROID_RELEASES_PAGE, ANDROID_APK_URL, LIVE_WEB_APP, showAndroidDownload } from './android.ts'
+import page from '../../public/android/index.html?raw'
+import deploy from '../../.github/workflows/deploy.yml?raw'
+import { ANDROID_GET_PAGE, ANDROID_PACKAGE, ANDROID_RELEASES_PAGE, LIVE_WEB_APP, showAndroidDownload } from './android.ts'
 import capText from '../../capacitor.config.ts?raw'
 import gradleText from '../../android/app/build.gradle?raw'
 import stringsText from '../../android/app/src/main/res/values/strings.xml?raw'
@@ -28,7 +30,7 @@ describe('Download for Android', () => {
       const html = renderToString(<AppCard kind={kind} androidBrowser={false} />)
       expect(html).toContain('App and updates')
       expect(html).toContain('Download for Android')
-      expect(html).toContain(ANDROID_APK_URL)
+      expect(html).toContain(ANDROID_GET_PAGE)
       expect(html).toContain(ANDROID_RELEASES_PAGE)
       expect(html).toContain(LIVE_WEB_APP)
       expect(html).toContain('install unknown apps')
@@ -40,7 +42,7 @@ describe('Download for Android', () => {
   })
 
   it('makes the Android download the main button in an Android browser', () => {
-    const main = /<a class="btn" href="[^"]*destiny-atlas\.apk"/
+    const main = /<a class="btn" href="[^"]*holy-moo\/android\/"/
     expect(renderToString(<AppCard kind="website" androidBrowser />)).toMatch(main)
     expect(renderToString(<AppCard kind="website" androidBrowser={false} />)).not.toMatch(main)
   })
@@ -70,5 +72,18 @@ describe('Download for Android', () => {
     expect(cloud).not.toContain('<include')
     const places = ['root', 'file', 'database', 'sharedpref', 'external']
     for (const p of [...places, ...places.filter((x) => x !== 'external').map((x) => `device_${x}`)]) expect(cloud).toContain(`<exclude domain="${p}" path="." />`)
+  })
+})
+
+describe('the download page', () => {
+  it('offers the file that the deploy puts beside it, in both languages', () => {
+    expect(page.match(/href="holy-moo\.apk"/g)).toHaveLength(2)
+    expect(deploy).toContain('--output dist/android/holy-moo.apk')
+    // After the build, or the file would be in version.json and every phone would fetch it with an update.
+    expect(deploy.indexOf('dist/android/holy-moo.apk')).toBeGreaterThan(deploy.indexOf('npm run build'))
+  })
+  it('tells people not to remove the old app first', () => {
+    expect(page).toContain('อย่าลบแอปเดิมก่อน')
+    expect(page).toContain('Don’t remove the old app first')
   })
 })

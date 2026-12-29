@@ -3,7 +3,7 @@
 // steps for each. Built like the same card in Po's Money Tracking and Tally apps.
 import { useEffect, useState } from 'react'
 import { pick, useLang } from '../i18n/lang.ts'
-import { ANDROID_RELEASES_PAGE, LIVE_WEB_APP, ANDROID_APK_URL, showAndroidDownload } from './android.ts'
+import { ANDROID_GET_PAGE, ANDROID_RELEASES_PAGE, LIVE_WEB_APP, showAndroidDownload } from './android.ts'
 import type { ChangeEntry } from './changelog.ts'
 import { applyUpdate, BUILD, buildDate, checkForUpdate, currentAppKind, type AppKind, type UpdateCheck } from './updates.ts'
 import { INSTALL_WORDS as W } from './words.ts'
@@ -132,7 +132,7 @@ export default function AppCard({ kind = currentAppKind(), androidBrowser = onAn
         </p>
       )}
       {check === 'latest' && <p className="small app-card-status">✅ {w.youHaveTheNewest}</p>}
-      {check === 'failed' && <p className="small app-card-status">{w.couldNotCheck}</p>}
+      {check === 'failed' && <p className="small app-card-status">{isNative() ? w.couldNotCheckApp : w.couldNotCheck}</p>}
       {history && (
         <ol className="app-card-history">
           {changes.map((c, i) => {
@@ -155,7 +155,7 @@ export default function AppCard({ kind = currentAppKind(), androidBrowser = onAn
       <div>
       <h3>{w.getTheApp}</h3>
       <div className="btn-row">
-        <a className={`btn${androidBrowser ? '' : ' secondary'}`} href={ANDROID_APK_URL} download>
+        <a className={`btn${androidBrowser ? '' : ' secondary'}`} href={ANDROID_GET_PAGE}>
           🤖 {w.downloadForAndroid}
         </a>
         <a className="btn secondary" href={ANDROID_RELEASES_PAGE} target="_blank" rel="noreferrer">
