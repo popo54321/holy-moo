@@ -8,7 +8,7 @@ import { SHORT_MONTHS_EN, SHORT_MONTHS_TH, shortDate } from '../../i18n/dates.ts
 import { pick, tr, type Lang } from '../../i18n/lang.ts'
 import { thaiList } from '../../i18n/thai.ts'
 import { PLANNER_WORDS } from '../../planner/words.ts'
-import { Chips } from '../../shared/answer/Chips.tsx'
+import { Chips } from '../../core/ui/answer/Chips.tsx'
 import { AskAi } from '../../shared/askai/AskAi.tsx'
 import { useLens } from '../../shared/lens/lens.ts'
 import { useTradition } from '../../shared/tradition.ts'

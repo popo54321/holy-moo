@@ -1,4 +1,4 @@
-// The Thai words of the app shell (App.tsx and app/tabs.tsx). The English is in words.ts.
+// The Thai words of the app shell (App.tsx and app/tabs.ts). The English is in words.ts.
 import type { AppWords } from './words.types.ts'
 
 export const TH: AppWords = {
@@ -7,8 +7,6 @@ export const TH: AppWords = {
   homeTitle: 'Holy Moo ดูดวงฟรี ดวงวันนี้ สีมงคล หาฤกษ์',
   toTop: 'กลับขึ้นด้านบน',
   tagline: 'รวมทุกเรื่องมู จากทั่วโลก',
-  loading: 'กำลังโหลด…',
-  entertainmentOnly: 'เป็นความเชื่อส่วนบุคคล โปรดใช้วิจารณญาณ',
   allInBrowser: 'ทุกอย่างคำนวณในเครื่องของคุณ',
   home: 'หน้าแรก',
   homeNote: 'ดวงวันนี้ และทุกหมวด',

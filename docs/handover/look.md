@@ -20,7 +20,7 @@ Each art's own sections carry `data-art` and that art's theme from `themes.ts` (
 **Badges and buttons.**
 - **Buttons in a row:** class `btn-row` (`src/index.css`). On a phone it is a grid whose buttons have one width; `--btn-least` is the least width of a button, `btn-row short` is for short pairs such as Save and Cancel. `shelf-switch` is two by two. Don't write another flex row for buttons.
 - **A name in its own script beside a name:** `<Native of name>` (`src/shared/Native.tsx`). It shows nothing when the two are the same, or in Thai when it has English letters.
-- Buttons to choose one from: `Chips` (`src/shared/answer/Chips.tsx`; `big` for full buttons). Colours in a row: `Swatches` (`src/lucky/Swatches.tsx`).
+- Buttons to choose one from: `Chips` (`src/core/ui/answer/Chips.tsx`; `big` for full buttons). Colours in a row: `Swatches` (`src/lucky/Swatches.tsx`).
 
 ## Readable colours
 
@@ -29,11 +29,11 @@ Each art's own sections carry `data-art` and that art's theme from `themes.ts` (
 
 ## Shared parts for answer-first pages
 
-- **Panels over a page** use `useDialog(open, close)` (`src/shared/sheet/useDialog.ts`): it takes the focus, keeps Tab inside, gives the focus back and stops the page behind from scrolling, also when one panel opens over another. `Sheet`, "What to see", the person panel and the Calendar's day panel use it. On a computer the day beside the month is part of the page, so `PlainMonth` keeps its own Escape.
-- **The bottom panel** (`src/shared/sheet/Sheet.tsx`) closes with Done, a tap on the dimmed page, Escape or a drag down.
+- **Panels over a page** use `useDialog(open, close)` (`src/core/ui/sheet/useDialog.ts`): it takes the focus, keeps Tab inside, gives the focus back and stops the page behind from scrolling, also when one panel opens over another. `Sheet`, "What to see", the person panel and the Calendar's day panel use it. On a computer the day beside the month is part of the page, so `PlainMonth` keeps its own Escape.
+- **The bottom panel** (`src/core/ui/sheet/Sheet.tsx`) closes with Done, a tap on the dimmed page, Escape or a drag down.
 - **Adjust:** `AdjustRow` says what the page shows now and opens its choices in the bottom panel. `ChoiceList` is a labelled row of choices inside it, `ArtFilter` the row of arts.
   - `Fold` is a closed `<details>` whose inside is drawn only once it is opened, so long readings cost nothing until wanted. `main` styles its summary as the page's one main button (like Today's "Why?"); `eager` draws the inside even while closed, for cheap content that tests should find.
-- **Lists** (`src/pages/shelf/`): `ShelfAdjust` for the filters, `ShelfResults` for the notes, the list, the rest of the world and "nothing found", `useOpenEntry` for the opened entry. `keepTyped` shows everything found when a filter would hide it all.
+- **Lists** (`src/shared/entries/`): `ShelfAdjust` for the filters, `ShelfResults` for the notes, the list, the rest of the world and "nothing found", `useOpenEntry` for the opened entry. `keepTyped` shows everything found when a filter would hide it all.
 
 ## Getting around
 
@@ -42,8 +42,8 @@ Each art's own sections carry `data-art` and that art's theme from `themes.ts` (
 - **Tabs at the top** (`src/app/SubTabs.tsx`): a place with two tabs shows them above the page: Readings and Year ahead under Me, Calendar, Good days and the month's list under Calendar.
 - **The header** (`App.tsx`): the cow and Holy Moo, the person's avatar (`src/app/PersonAvatar.tsx`: the first letter of the name, two for a Thai name that starts with a leading vowel) and the "What to see" pill. Its second line uses `shortLensLabel`; the full name stays for screen readers.
 - **Settings**: the language, the years, "What to see", and "App and updates". The language row is written in both languages, so someone who can't read the one on screen finds it.
-- **Back** (`src/app/back.ts`). Each tab is a history entry with its depth, and each open panel has its own (`{ moo: n, panels: 1 }`), in the browser and in the Android app. `useBackCloses(open, close, dialog)` is the way in, and the one stack of open things: Escape closes the newest only when it is a panel. For screens opened one over the other pass how many are open, as `DreamsPage` does. `ShelfDetail` calls it itself, or takes `stacked`. In the Android app, back closes the app only from Home with nothing left to go back to.
-- **Back to the top** (`src/shared/BackToTop.tsx`): on phones, after a screen and a half.
+- **Back** (`src/core/ui/back.ts`). Each tab is a history entry with its depth, and each open panel has its own (`{ moo: n, panels: 1 }`), in the browser and in the Android app. `useBackCloses(open, close, dialog)` is the way in, and the one stack of open things: Escape closes the newest only when it is a panel. For screens opened one over the other pass how many are open, as `DreamsPage` does. `ShelfDetail` calls it itself, or takes `stacked`. In the Android app, back closes the app only from Home with nothing left to go back to.
+- **Back to the top** (`src/app/BackToTop.tsx`): on phones, after a screen and a half.
 - `--bar-room` (the bar's height plus the safe area) keeps the page's foot above the bottom bar.
 
 ## Keyboard, screen readers and large text
@@ -60,7 +60,7 @@ Each art's own sections carry `data-art` and that art's theme from `themes.ts` (
 
 From 1024 px. Below that nothing changes.
 
-- **Which layout** (`src/app/layout.ts`). `layoutFor(width, phoneFix)` gives `phone` below 700 px, `tablet` from 700 px and `computer` from 1024 px. A phone asking for the desktop site (`html.phone-fix`) always gets `phone`. `useLayout()` asks the same media queries as the style sheets and follows resizing and turning; drawn to a string, it is `phone`. `App.tsx` puts `layout-computer` or `layout-tablet` on `.app`, and phones keep a plain `app`. The wide CSS is keyed on those classes, not on media queries, so the code and the styles always agree, and the build's phone-fix copy (it copies only `max-width` rules) never touches it.
+- **Which layout** (`src/shared/layout.ts`). `layoutFor(width, phoneFix)` gives `phone` below 700 px, `tablet` from 700 px and `computer` from 1024 px. A phone asking for the desktop site (`html.phone-fix`) always gets `phone`. `useLayout()` asks the same media queries as the style sheets and follows resizing and turning; drawn to a string, it is `phone`. `App.tsx` puts `layout-computer` or `layout-tablet` on `.app`, and phones keep a plain `app`. The wide CSS is keyed on those classes, not on media queries, so the code and the styles always agree, and the build's phone-fix copy (it copies only `max-width` rules) never touches it.
 - **Tablets** get the phone layout. The cards already fill the width (the page is up to 1100 px wide), and the More list puts two pages side by side (`src/app/wide.css`).
 - **The sidebar** (`src/app/SideBar.tsx`, `wide.css`) takes the place of the slim header and the bottom bar. From the top: Holy Moo and the tagline; the person (the avatar button with "Reading for" and the name, `PersonAvatar withName`) and the "What to see" pill; the five places, with every More item listed under More (`moreTabs`). The open place is marked (`aria-current`). Under More only the open item is marked, and More itself only on the More page. The tabs at the top of Me and Calendar stay above the page. The sidebar stays in view while the page scrolls and scrolls on its own on a short screen. The person panel and the "What to see" panel open in the middle of the screen, as they do on a tablet. The bottom bar and Back to the top are not drawn.
 - **Keyboard.** Everything is a button or a link, so Tab reaches it. The first Tab shows "Skip to the page" (`.skip-link`), which moves the focus past the sidebar to `main`. Esc closes the person panel, the "What to see" panel, the Adjust panels and the day beside the month. On the Calendar's month the arrow keys move a day left or right and a week up or down, into the month before or after (`src/pages/calendar/dayKeys.ts`, `stepDay`). The arrow keys work on any screen.

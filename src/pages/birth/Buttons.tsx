@@ -1,6 +1,6 @@
 // The buttons the clash-year page and the birthday page share: the twelve animals, and a link to
 // a place in Places to pray.
-import { Chips } from '../../shared/answer/Chips.tsx'
+import { Chips } from '../../core/ui/answer/Chips.tsx'
 import { BRANCHES, type Branch } from '../../core/ganzhi/index.ts'
 import { pick, useLang } from '../../i18n/lang.ts'
 import { openPlace } from '../pray/handoff.ts'

@@ -12,13 +12,13 @@ import { useLens } from '../../shared/lens/lens.ts'
 import { pick, type Lang } from '../../i18n/lang.ts'
 import type { YaMonth, YearAhead } from '../../yearahead/types.ts'
 import { officerTone } from '../../calendar/plainDay.ts'
-import { useProgress } from '../../shared/useInSteps.ts'
+import { useProgress } from '../../core/ui/useInSteps.ts'
 import { overallSentence } from '../../shared/agree/rows.ts'
 import { bestDays, monthPlan, type PlanDay } from '../../planner/month.ts'
 import { BestDays, MonthGrid } from '../../planner/MonthGrid.tsx'
 import { ElementGuideCard } from '../../planner/ElementGuide.tsx'
 import { PLANNER_WORDS } from '../../planner/words.ts'
-import { APP_WORDS } from '../../app/words.ts'
+import { COMMON_WORDS } from '../../shared/commonWords.ts'
 import { YEARAHEAD_PAGE_WORDS as W } from './words.ts'
 import { monthWord } from './monthWord.ts'
 import { PrintArtYears } from './ArtYears.tsx'
@@ -79,7 +79,7 @@ export default function PrintYear({ who, ya, lang, onBack }: { who: PersonView; 
         <h2>{w.printTitle(personLabel(who.person, who.index, lang))}</h2>
         <p className="muted">{w.printFor(first.label, last.label, `${shortDate(who.person.form.date, lang)}${!who.person.form.timeUnknown ? ` ${who.person.form.time}` : ''}`)}</p>
         <p className="small">
-          <b>{pick(APP_WORDS, lang).entertainmentOnly}</b>
+          <b>{pick(COMMON_WORDS, lang).entertainmentOnly}</b>
         </p>
       </section>
 
@@ -148,7 +148,7 @@ export default function PrintYear({ who, ya, lang, onBack }: { who: PersonView; 
           </>
         )}
         <p>
-          <b>{pick(APP_WORDS, lang).entertainmentOnly}</b>
+          <b>{pick(COMMON_WORDS, lang).entertainmentOnly}</b>
         </p>
       </section>
     </div>

@@ -10,7 +10,7 @@ import { COUNTRY_READINGS } from '../../sections/dreams/countries.ts'
 import { DREAM_CHOICES } from '../../sections/dreams/choices/index.ts'
 import { BAD_DREAM_CUSTOMS } from '../../sections/dreams/after.ts'
 import type { Dream } from '../../sections/dreams/types.ts'
-import { Part } from '../shelf/Shelf.tsx'
+import { Part } from '../../shared/entries/Shelf.tsx'
 import { mainCulture } from '../../shared/main/main.ts'
 import { FIRST_SIX, ORIGINS, REGIONS, originRank, originsIn, shownWith, type OriginId } from '../../systems/regions.ts'
 

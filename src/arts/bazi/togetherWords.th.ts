@@ -2,8 +2,8 @@
 // used by the notes in systems/togetherWords.th.ts that compare Bazi with other arts.
 import type { Element } from '../../core/ganzhi/index.ts'
 import { thaiList as list, thaiYear } from '../../i18n/thai.ts'
-import type { Verdict } from './flow.ts'
-import type { StrengthLabel } from './strength.ts'
+import type { Verdict } from '../../core/fourpillars/flow.ts'
+import type { StrengthLabel } from '../../core/fourpillars/strength.ts'
 import type { BaziTogetherWords } from './togetherWords.ts'
 
 /** The five elements in Thai. */

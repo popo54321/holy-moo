@@ -10,7 +10,7 @@ const LATER = '20261221T000000-bbbbbbb'
 const phone = vi.hoisted(() => ({ base: 'public', persisted: '', fs: new Map<string, string>(), site: {} as Record<string, string>, downloads: [] as string[] }))
 const WEB = '/data/files/web/'
 
-vi.mock('./native.ts', () => ({ isNative: () => true }))
+vi.mock('../core/device/native.ts', () => ({ isNative: () => true }))
 vi.mock('./updates.ts', () => ({ BUILD: { time: '', commit: '', build: '20261220T000000-aaaaaaa' } }))
 vi.mock('@capacitor/app', () => ({ App: { getInfo: async () => ({ version: '2.1.0' }), addListener: () => {} } }))
 vi.mock('@capacitor/core', () => ({

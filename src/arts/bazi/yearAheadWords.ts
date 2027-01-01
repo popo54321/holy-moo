@@ -4,7 +4,7 @@
 import type { Branch, Stem } from '../../core/ganzhi/index.ts'
 import { andList as list, cap } from '../../core/text/index.ts'
 import { areasOf } from './areas.ts'
-import type { Verdict } from './flow.ts'
+import type { Verdict } from '../../core/fourpillars/flow.ts'
 import { BEHIND, PLAIN_LUCK, type PlainFacts } from './plainLuck.ts'
 import { BAZI_WORDS } from './words.ts'
 

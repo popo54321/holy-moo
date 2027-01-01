@@ -3,17 +3,15 @@
 // The search box (ROADMAP J31) is the main way in; the topic and the tradition are filters. The data is in
 // src/sections/signs/data.ts.
 import { useMemo, useState } from 'react'
-import { Fold } from '../../shared/answer/Fold.tsx'
 import { inFilter, type CultureFilter } from '../../shared/lens/lens.ts'
 import { filterLabel } from '../../shared/lens/lensLabel.ts'
 import { useCultureFilter } from '../../shared/lens/useCultureFilter.ts'
 import { pick, useLang } from '../../i18n/lang.ts'
 import { useBoth, useWords } from '../../core/text/t.ts'
 import { SIGNS, UNDO_WAYS } from '../../sections/signs/data.ts'
-import { SIGN_TOPICS, type Sign, type SignReading, type SignTable, type SignTopic, type UndoWay } from '../../sections/signs/types.ts'
-import type { Source } from '../../sections/content.types.ts'
-import { OriginPicker, Part, ShelfAdjust, ShelfCard, ShelfDetail, ShelfIntro, ShelfSearch, Sources, Topics, type ShelfTag } from '../shelf/Shelf.tsx'
-import { useOpenEntry } from '../shelf/useOpenEntry.ts'
+import { SIGN_TOPICS, type Sign, type SignReading, type SignTopic } from '../../sections/signs/types.ts'
+import { OriginPicker, ShelfAdjust, ShelfCard, ShelfIntro, ShelfSearch, Topics, type ShelfTag } from '../../shared/entries/Shelf.tsx'
+import { useOpenEntry } from '../../shared/entries/useOpenEntry.ts'
 import { filterSigns, orderedReadings, readingShows, searchSigns, signTraditions, topicCounts, withReadings } from './filters.ts'
 import { Moles } from './Moles.tsx'
 import { SIGNS_WORDS } from './words.ts'
@@ -25,22 +23,20 @@ import { SHELF_NEW_WORDS } from '../../shared/shelf/words.ts'
 import { SIGNS_WORLD } from '../../sections/world.ts'
 import { CUSTOMS_WORDS } from '../../shared/lens/customsWords.ts'
 import { sortWorld, useWorld } from '../../shared/lens/useWorld.ts'
-import { useFolds } from '../shelf/useFolds.ts'
-import { WorldFold } from '../shelf/WorldFold.tsx'
-import { ShelfResults } from '../shelf/ShelfResults.tsx'
-import { keepTyped } from '../shelf/keepTyped.ts'
-import { fromElsewhere, originsIn, shownWith, type OriginId } from '../../systems/regions.ts'
+import { useFolds } from '../../shared/entries/useFolds.ts'
+import { WorldFold } from '../../shared/entries/WorldFold.tsx'
+import { ShelfResults } from '../../shared/entries/ShelfResults.tsx'
+import { keepTyped } from '../../shared/entries/keepTyped.ts'
+import { originsIn, shownWith, type OriginId } from '../../systems/regions.ts'
+import { SignDetail } from './SignDetail.tsx'
+import { toneLabel } from './toneLabel.ts'
+import { UndoWays } from './UndoWays.tsx'
 
 /** The signs people look up most, offered when a search finds nothing. */
 const COMMON_SIGNS = ['eye-twitch', 'lizard-call', 'black-cat', 'itchy-palm', 'broken-mirror', 'owl']
 
 /** An icon per topic, on the topic buttons. */
 const TOPIC_ICON: Record<SignTopic, string> = { body: '👁️', animals: '🦎', home: '🪞', taboos: '🚫' }
-
-/** The short tag for a reading's tone; a don't that is bad says "bad luck if you do it". */
-function toneLabel(r: SignReading, topic: SignTopic, w: ReturnType<typeof useWords<typeof SIGNS_WORDS.en>>): string {
-  return topic === 'taboos' && r.tone === 'bad' ? w.taboo : w.tone[r.tone]
-}
 
 /** One tag a tradition on a card; one whose own readings differ (Britain says bad, Scotland good) is "good or bad". */
 function cardTags(all: SignReading[], topic: SignTopic, first: CultureFilter<OriginId>, w: ReturnType<typeof useWords<typeof SIGNS_WORDS.en>>, more: (n: number) => string): ShelfTag[] {
@@ -56,180 +52,6 @@ function cardTags(all: SignReading[], topic: SignTopic, first: CultureFilter<Ori
     return tone === 'good' ? label : { label, tone: tone === 'bad' ? ('bad' as const) : ('even' as const) }
   })
   return others ? [...tags, more(others)] : tags
-}
-
-function Reading({ r, topic }: { r: SignReading; topic: SignTopic }) {
-  const w = useWords(SIGNS_WORDS)
-  const t = useBoth()
-  return (
-    <li className={`sign-reading tone-${r.tone}`}>
-      <div className="sign-reading-head">
-        <strong>
-          {w.traditions[r.tradition]}
-          {r.where && <span className="muted"> · {t(r.where)}</span>}
-        </strong>
-        <span className={`sign-tone small tone-${r.tone}`}>{toneLabel(r, topic, w)}</span>
-      </div>
-      <p>{t(r.meaning)}</p>
-    </li>
-  )
-}
-
-function Table({ table }: { table: SignTable }) {
-  const w = useWords(SIGNS_WORDS)
-  const t = useBoth()
-  return (
-    <Part title={`${t(table.title)} (${w.traditions[table.tradition]})`}>
-      <div className="sign-table-wrap">
-        <table className="sign-table" role="table">
-          <thead role="rowgroup">
-            <tr role="row">
-              <th scope="col" role="columnheader">{t(table.rowLabel)}</th>
-              {table.columns.map((c) => (
-                <th key={c.en} scope="col" role="columnheader">
-                  {t(c)}
-                </th>
-              ))}
-            </tr>
-          </thead>
-          <tbody role="rowgroup">
-            {table.rows.map((row) => (
-              <tr key={row.label.en} role="row">
-                <th scope="row" role="rowheader">{t(row.label)}</th>
-                {row.cells.map((c, i) => (
-                  <td key={i} role="cell" data-label={table.columns[i] ? t(table.columns[i]) : undefined}>
-                    {t(c)}
-                  </td>
-                ))}
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-    </Part>
-  )
-}
-
-function SignDetail({ s, first, onBack }: { s: Sign; first: CultureFilter<OriginId>; onBack: () => void }) {
-  const [lang] = useLang()
-  const w = useWords(SIGNS_WORDS)
-  const t = useBoth()
-  const other = lang === 'th' ? s.names.en : s.names.th
-  const local = s.names.local?.map((n) => n.text) ?? []
-  const folds = useFolds()
-  const readings = orderedReadings(s, first)
-  // A sign gets longer with each people: the rest of the world's readings fold, unless they are all there is.
-  const open = readings.filter((r) => readingShows(r.tradition, first))
-  const rest = open.length ? readings.filter((r) => !open.includes(r)) : []
-  /** The pages behind the folded readings stay in the fold with them. */
-  const sourcesOf = (l: readonly SignReading[]) => [...new Set(l.flatMap((r) => ('sources' in r ? (r.sources as Source[]) : [])))]
-  const away = sourcesOf(rest)
-  const kept = sourcesOf(open)
-  const people = originsIn(s.readings.map((r) => r.tradition))
-  return (
-    <ShelfDetail title={t(s.names)} sub={`${w.topic[s.topic]} · ${[other, ...local].join(' · ')}`} onBack={onBack} ask origins={fromElsewhere(people) && people.length <= 3 ? people : undefined}>
-      <Part title={w.whatTheySay}>
-        <ul className="sign-readings">
-          {(open.length ? open : readings).map((r, i) => (
-            <Reading key={i} r={r} topic={s.topic} />
-          ))}
-        </ul>
-        <WorldFold entries={rest} peopleOf={(r) => [r.tradition]} folds={folds}>
-          {(l) => (
-            <>
-              <ul className="sign-readings">
-                {l.map((r, i) => (
-                  <Reading key={i} r={r} topic={s.topic} />
-                ))}
-              </ul>
-              <SmallSources sources={sourcesOf(l)} />
-            </>
-          )}
-        </WorldFold>
-        <p className="small muted">{w.beliefNote}</p>
-      </Part>
-      {s.tables?.map((tb) => <Table key={tb.title.en} table={tb} />)}
-      {s.undo && s.undo.length > 0 && (
-        <Part title={w.undo}>
-          <ul>
-            {s.undo.map((u) => (
-              <li key={u.text.en}>
-                <strong>{w.traditions[u.tradition]}:</strong> {t(u.text)}
-              </li>
-            ))}
-          </ul>
-        </Part>
-      )}
-      {s.known && (
-        <Part title={w.known} tone="care">
-          <p>{t(s.known)}</p>
-        </Part>
-      )}
-      <Sources sources={s.sources.filter((x) => !away.includes(x) || kept.includes(x))} />
-    </ShelfDetail>
-  )
-}
-
-/** The sources of one way or one group of readings, in small type inside their part. */
-const SmallSources = ({ sources }: { sources: readonly Source[] }) => (
-  <ul className="small sign-undo-sources">
-    {sources.map((s) => (
-      <li key={s.title}>
-        {s.url ? (
-          <a href={s.url} target="_blank" rel="noreferrer">
-            {s.title}
-          </a>
-        ) : (
-          s.title
-        )}
-        {s.by && `, ${s.by}`}
-      </li>
-    ))}
-  </ul>
-)
-
-/** The ways to undo bad luck, tradition by tradition. */
-function UndoWays({ ways }: { ways: readonly UndoWay[] }) {
-  const w = useWords(SIGNS_WORDS)
-  const t = useBoth()
-  return (
-    <>
-      {originsIn(ways.map((u) => u.tradition)).map((tr) => {
-        const own = ways.filter((u) => u.tradition === tr)
-        return (
-          <section key={tr} className="sign-undo-group">
-            <h3>{w.traditions[tr]}</h3>
-            {own.map((u) => {
-              const text = (
-                <>
-                  <p>{t(u.what)}</p>
-                  {u.how.length > 0 && (
-                    <>
-                      <p className="small">
-                        <strong>{w.howItIsDone}</strong>
-                      </p>
-                      <ul>
-                        {u.how.map((h) => (
-                          <li key={h.en}>{t(h)}</li>
-                        ))}
-                      </ul>
-                    </>
-                  )}
-                  <SmallSources sources={u.sources} />
-                </>
-              )
-              // Each way is closed under its name.
-              return (
-                  <Fold key={u.id} title={t(u.names)} note={u.names.local?.map((n) => n.text).join(' · ')} eager className="sign-undo">
-                    {text}
-                  </Fold>
-                )
-            })}
-          </section>
-        )
-      })}
-    </>
-  )
 }
 
 export default function SignsPage() {

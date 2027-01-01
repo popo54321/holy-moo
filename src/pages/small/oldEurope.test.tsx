@@ -7,7 +7,7 @@ import { box, clear, draw } from '../../testing/page.tsx'
 import { DEFAULT_FORM } from '../../chart/formState.ts'
 import { setLang } from '../../i18n/lang.ts'
 import { _resetPeopleCache, addPerson, setActive } from '../../people/people.ts'
-import { SMALL_ARTS } from '../../sections/small/registry.ts'
+import { SMALL_ARTS } from './registry.ts'
 import { setFollowed } from '../../shared/lens/customs.ts'
 import ShortPage from './ShortPage.tsx'
 

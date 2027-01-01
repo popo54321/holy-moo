@@ -8,10 +8,10 @@ import { clashes, type Pillar } from '../../core/ganzhi/index.ts'
 import { purposeById } from '../../calendar/purposes.ts'
 import { S } from '../thai/thai.ts'
 import { kalaClash } from '../thai/thaiDays.ts'
-import { meetPillar, type FlowAssessment } from './flow.ts'
-import type { SimplePillar } from './pillars.ts'
+import { meetPillar, type FlowAssessment } from '../../core/fourpillars/flow.ts'
+import type { SimplePillar } from '../../core/fourpillars/pillars.ts'
 import { judgeHour, nextDayClash, rateDay, type Personal } from './rateDay.ts'
-import { yearClash, type YearClash } from './yearClash.ts'
+import { yearClash, type YearClash } from '../../core/fourpillars/yearClash.ts'
 import { isoOf } from '../../core/time/index.ts'
 
 const ANY = purposeById('any')!

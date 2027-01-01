@@ -14,7 +14,7 @@ import { _resetPeopleCache } from '../../people/people.ts'
 import { _resetLensCache } from '../../shared/lens/lens.ts'
 import CalendarPage from './CalendarPage.tsx'
 import { stepDay } from './dayKeys.ts'
-import { openPanels } from '../../app/back.ts'
+import { openPanels } from '../../core/ui/back.ts'
 
 type HappyWindow = { happyDOM: { setViewport: (v: { width: number; height: number }) => void } }
 const resize = (width: number) => (window as unknown as HappyWindow).happyDOM.setViewport({ width, height: 900 })

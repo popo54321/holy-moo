@@ -2,7 +2,7 @@
 // Two presses and no dragging, so it works the same by finger, mouse and keyboard.
 import { useState, type ReactNode } from 'react'
 import { pick, useLang } from '../../i18n/lang.ts'
-import { Chips } from '../../shared/answer/Chips.tsx'
+import { Chips } from '../../core/ui/answer/Chips.tsx'
 import { lensCultures, useLens } from '../../shared/lens/lens.ts'
 import { ROWS, type KuaProfile, type NatalChart, type Palace } from './flyingstars.ts'
 import type { Home } from './home.ts'

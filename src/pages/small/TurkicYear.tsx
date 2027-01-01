@@ -1,7 +1,7 @@
 // The Turkic animal year of a birth (ROADMAP J108).
 import { pick, useLang } from '../../i18n/lang.ts'
 import { useWords } from '../../core/text/t.ts'
-import type { SmallCardProps } from '../../sections/small/registry.ts'
+import type { SmallCardProps } from './registry.ts'
 import { TURKIC_ANIMALS, TURKIC_SOURCES, turkicYear } from '../../sections/small/turkic.ts'
 import { AskAi } from '../../shared/askai/AskAi.tsx'
 import { SmallAbout } from './SmallAbout.tsx'

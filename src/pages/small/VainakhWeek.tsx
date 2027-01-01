@@ -6,7 +6,7 @@ import { todayYmd, weekdayOf } from '../../core/time/index.ts'
 import type { Person } from '../../people/people.ts'
 import { VAINAKH_DAYS, VAINAKH_SOURCES } from '../../sections/small/vainakh.ts'
 import { AskAi } from '../../shared/askai/AskAi.tsx'
-import { Fold } from '../../shared/answer/Fold.tsx'
+import { Fold } from '../../core/ui/answer/Fold.tsx'
 import { SmallAbout } from './SmallAbout.tsx'
 import './small.css'
 

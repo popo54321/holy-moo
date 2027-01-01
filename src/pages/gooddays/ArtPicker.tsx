@@ -1,4 +1,4 @@
-import { Chips } from '../../shared/answer/Chips.tsx'
+import { Chips } from '../../core/ui/answer/Chips.tsx'
 import type { ArtId } from '../../arts/types.ts'
 import { ART_NAMES } from '../../calendar/gooddays/types.ts'
 import type { FamilyId } from '../../systems/groups.ts'

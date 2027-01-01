@@ -6,7 +6,7 @@
 
 Po: "I want every page every section about reading have it own export to AI button... just what it is on that section." The code is `src/shared/askai/`.
 
-- **To add one:** put `data-ask` on the element that is the section and `<AskAi title="…" />` inside it. The button turns that element into text as it stands on the screen (`sectionText.ts`), folded parts included, so the copy and the page never differ. It is in the reader's language. In lists and detail pages, `Part` and `ShelfDetail` (`src/pages/shelf/Shelf.tsx`) take `ask`.
+- **To add one:** put `data-ask` on the element that is the section and `<AskAi title="…" />` inside it. The button turns that element into text as it stands on the screen (`sectionText.ts`), folded parts included, so the copy and the page never differ. It is in the reader's language. In lists and detail pages, `Part` and `ShelfDetail` (`src/shared/entries/Shelf.tsx`) take `ask`.
 - **A part that takes in other parts** needs `whole="page"` or `whole="all"`, so the list says how much it takes.
 - **What the text doesn't say itself** (the art, date, purpose, animal, year) goes in `data-ask-in` on an element around it.
 - **Inside a card,** `AskPart` marks a part. A new art view puts its chart cards inside `ChartPart` (`src/reading/ChartPart.tsx`).

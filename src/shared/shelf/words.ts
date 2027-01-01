@@ -1,5 +1,5 @@
 // The words of the list pages, the house, the compass and About the arts.
-import type { Region } from './provinces.ts'
+import type { Region } from '../../sections/pray/provinces.ts'
 
 interface Words {
   about: string

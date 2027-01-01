@@ -5,7 +5,7 @@
 import { enActivity } from '../../core/almanac/almanac.ts'
 import { BRANCH_INFO, type Branch, type Element, type Stem, type PillarName } from '../../core/ganzhi/index.ts'
 import type { WeddingWarnings } from './dayTaboos.ts'
-import type { YearClash } from './yearClash.ts'
+import type { YearClash } from '../../core/fourpillars/yearClash.ts'
 import type { Role } from '../../calendar/purposes.ts'
 
 /** The Chinese almanac's verdict on a day, as facts, so each language can word it. */

@@ -10,7 +10,7 @@ import YearAheadPage from '../yearahead/YearAheadPage.tsx'
 import { _resetPeopleCache } from '../../people/people.ts'
 import { _resetLensCache } from '../../shared/lens/lens.ts'
 
-vi.mock('../../shared/useInSteps.ts', () => import('../../shared/atOnce.ts'))
+vi.mock('../../core/ui/useInSteps.ts', () => import('../../core/ui/atOnce.ts'))
 
 const place = { name: 'Bangkok', country: 'Thailand', latitude: 13.75, longitude: 100.5, timeZone: 'Asia/Bangkok' }
 const form = (name: string, date: string) => ({ name, date, time: '09:31', timeUnknown: false, place, manualZone: '', manualLongitude: '', manualLatitude: '', gender: 'male', useTrueSolarTime: false, ziHourRule: 'next-day' })

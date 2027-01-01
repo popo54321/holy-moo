@@ -6,7 +6,7 @@ import type { CalendarDayHook } from '../arts/types.ts'
 import { todayIso, weekdayOf, type YearMonth } from '../core/time/index.ts'
 import { MONTHS_EN, MONTHS_TH, SHORT_DAYS_EN, SHORT_DAYS_TH, yearIn } from '../i18n/dates.ts'
 import { useLang } from '../i18n/lang.ts'
-import NumberInput from '../shared/NumberInput.tsx'
+import NumberInput from '../core/ui/NumberInput.tsx'
 import MonthStep from './MonthStep.tsx'
 import './calendar.css'
 

@@ -27,7 +27,7 @@ import type { Saved } from './dayParts.ts'
 import { holyToday } from './holyToday.ts'
 import { nextGoodDaySteps } from './nextGoodDay.ts'
 import { nextGoodHoursSteps } from './nextGoodHours.ts'
-import MyDay from '../../shared/day/MyDay.tsx'
+import MyDay from './MyDay.tsx'
 import { YOUR_DAY_WORDS } from './yourDayWords.ts'
 
 const FORM = { ...DEFAULT_FORM, name: 'Ann', date: '1994-04-15', time: '09:31', gender: 'female' as const }

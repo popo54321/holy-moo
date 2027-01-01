@@ -1,6 +1,6 @@
 // Which part Lucky numbers opens on when another page sends people there (Lucky home's
 // house number link).
-import { makeAsk } from '../../shared/makeAsk.ts'
+import { makeAsk } from '../../core/ui/makeAsk.ts'
 import type { NumberKind } from '../../shared/numbers/words.types.ts'
 
 export type PartId = NumberKind

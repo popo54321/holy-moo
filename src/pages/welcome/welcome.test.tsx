@@ -4,18 +4,18 @@ import { act } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import App from '../../App.tsx'
-import { TABS } from '../../app/tabs.tsx'
+import { TABS } from '../../app/tabs.ts'
 import { APP_WORDS } from '../../app/words.ts'
 import { DEFAULT_FORM, NEW_FORM } from '../../chart/formState.ts'
 import { KEYS } from '../../core/store/index.ts'
 import { _resetPeopleCache, activePerson, addPerson, exportPeople, getPeople, removePerson, startWith } from '../../people/people.ts'
-import { PRIVACY_NOTE } from '../../people/privacyNote.ts'
+import { PRIVACY_NOTE } from '../../chart/privacyNote.ts'
 import { EMPTY_VOW, addVow, vowsOf } from '../../people/vows.ts'
 import { _resetLensCache, getLensState } from '../../shared/lens/lens.ts'
 import { _resetMainCache } from '../../shared/main/main.ts'
 
 const native = vi.hoisted(() => ({ on: false, back: null as null | (() => void), exit: vi.fn() }))
-vi.mock('../../install/native.ts', async (load) => ({ ...(await load<typeof import('../../install/native.ts')>()), isNative: () => native.on }))
+vi.mock('../../core/device/native.ts', async (load) => ({ ...(await load<typeof import('../../core/device/native.ts')>()), isNative: () => native.on }))
 vi.mock('@capacitor/app', () => ({ App: { addListener: async (_: string, fn: () => void) => ((native.back = fn), { remove: async () => {} }), exitApp: native.exit } }))
 
 let root: Root | null = null

@@ -11,7 +11,7 @@ import { ROOM_WORDS } from './roomWords.ts'
 import { chartSummary } from './reading.ts'
 import { AskAi } from '../../shared/askai/AskAi.tsx'
 import { SHELF_NEW_WORDS } from '../../shared/shelf/words.ts'
-import { withoutBalcony } from '../../shared/shelf/noBalcony.ts'
+import { withoutBalcony } from './noBalcony.ts'
 
 export function CondoFronts({ home, kua, today }: { home: Home; kua: KuaProfile; today: Date }) {
   const [lang] = useLang()

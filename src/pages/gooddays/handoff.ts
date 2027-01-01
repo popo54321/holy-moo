@@ -2,7 +2,7 @@
 // day" link, or Compatibility's "find a day for both"): the purpose, the first day, how many days and, for two
 // people, the second person.
 import type { ArtId } from '../../arts/ids.ts'
-import { makeAsk } from '../../shared/makeAsk.ts'
+import { makeAsk } from '../../core/ui/makeAsk.ts'
 
 export interface GoodDaysAsk {
   /** A purpose id from src/calendar/purposes.ts. */

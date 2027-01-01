@@ -11,7 +11,7 @@ import { usePerson } from '../../people/usePerson.ts'
 import { deviceOffset, ymdOf } from '../../core/time/index.ts'
 import { DayBrings } from '../../planner/MonthGrid.tsx'
 import type { PlanDay } from '../../planner/month.ts'
-import { Fold } from '../../shared/answer/Fold.tsx'
+import { Fold } from '../../core/ui/answer/Fold.tsx'
 import { PLANNER_WORDS } from '../../planner/words.ts'
 import { MONTH_GRID_WORDS } from './words.ts'
 

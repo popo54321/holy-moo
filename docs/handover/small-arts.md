@@ -2,7 +2,7 @@
 
 The small arts: old ways of reading with one card each.
 
-`SMALL_ARTS` in `src/sections/small/registry.ts`. The Short readings page (`src/pages/small/ShortPage.tsx`, tab `short`), Readings and Year ahead all read it. A small art has no `ArtId`, is not in "What to see" and never joins the combined answer.
+`SMALL_ARTS` in `src/pages/small/registry.ts`. The Short readings page (`src/pages/small/ShortPage.tsx`, tab `short`), Readings and Year ahead all read it. A small art has no `ArtId`, is not in "What to see" and never joins the combined answer.
 
 **To add one:**
 1. Rules, words and sources in `src/sections/small/`, the card in `src/pages/small/`.

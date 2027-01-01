@@ -22,7 +22,7 @@ describe('addresses outside the app', () => {
     const asks = (f: string) => [...code[f].matchAll(/(?:fetch(?:Fn)?\(|url: )(`[^`]*`)/g)].map((m) => m[1])
     expect(code['./chart/engine/places.ts']).toContain(`const SERVICE = '${TOWN_SEARCH}'`)
     expect(asks('./chart/engine/places.ts').map((a) => a.slice(0, 12))).toEqual(['`${SERVICE}/'])
-    // LIVE_WEB_APP is the app's own address (install/android.ts); './' is the same.
+    // LIVE_WEB_APP is the app's own address (core/device/android.ts); './' is the same.
     expect(asks('./install/androidUpdate.ts').every((a) => a.startsWith('`${LIVE_WEB_APP}'))).toBe(true)
     expect(asks('./install/androidUpdate.ts')).toHaveLength(2)
     expect(asks('./install/updates.ts').every((a) => a.startsWith('`./'))).toBe(true)

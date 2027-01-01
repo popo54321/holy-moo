@@ -14,7 +14,7 @@ import { setLang } from '../../i18n/lang.ts'
 import { setLens, type Lens } from '../../shared/lens/lens.ts'
 import YearAheadPage from './YearAheadPage.tsx'
 
-vi.mock('../../shared/useInSteps.ts', () => import('../../shared/atOnce.ts'))
+vi.mock('../../core/ui/useInSteps.ts', () => import('../../core/ui/atOnce.ts'))
 
 beforeAll(async () => {
   setActive(addPerson({ ...DEFAULT_FORM, name: 'Nid', date: '1990-05-15', time: '09:31' }))

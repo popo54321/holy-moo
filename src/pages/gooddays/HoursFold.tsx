@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react'
 import { flushSync } from 'react-dom'
 import { wakingSlots, type TimeSlot } from '../../calendar/gooddays/types.ts'
 import { pick, type Lang } from '../../i18n/lang.ts'
-import '../../shared/answer/answer.css'
+import '../../core/ui/answer/answer.css'
 import SlotTimeline from './SlotTimeline.tsx'
 import { GOODDAYS_PAGE_WORDS as W } from './words.ts'
 

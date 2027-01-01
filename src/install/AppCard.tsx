@@ -3,11 +3,11 @@
 // steps for each. Built like the same card in Po's Money Tracking and Tally apps.
 import { useEffect, useState } from 'react'
 import { pick, useLang } from '../i18n/lang.ts'
-import { ANDROID_GET_PAGE, ANDROID_RELEASES_PAGE, LIVE_WEB_APP, showAndroidDownload } from './android.ts'
+import { ANDROID_GET_PAGE, ANDROID_RELEASES_PAGE, LIVE_WEB_APP, showAndroidDownload } from '../core/device/android.ts'
 import type { ChangeEntry } from './changelog.ts'
 import { applyUpdate, BUILD, buildDate, checkForUpdate, currentAppKind, type AppKind, type UpdateCheck } from './updates.ts'
 import { INSTALL_WORDS as W } from './words.ts'
-import { isNative, isStandalone } from './native.ts'
+import { isNative, isStandalone } from '../core/device/native.ts'
 import { repairIfMissing } from './missingFile.ts'
 import { downloadPeople } from '../people/people.ts'
 import { savingData, storeApp, useOffline } from './offline.ts'

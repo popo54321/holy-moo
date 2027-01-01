@@ -5,7 +5,7 @@ import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import MatchPage from '../pages/match/MatchPage.tsx'
 import { TEST_PERSON, box, choose, draw, reset, savePeople } from '../testing/page.tsx'
 
-vi.mock('../shared/useInSteps.ts', () => import('../shared/atOnce.ts'))
+vi.mock('../core/ui/useInSteps.ts', () => import('../core/ui/atOnce.ts'))
 
 beforeEach(() => {
   choose('art:thai')

@@ -1,5 +1,5 @@
 // Interpretation texts for the Korean Saju reading. Traditional meanings, plain English.
-import type { Structure } from '../bazi/strength.ts'
+import type { Structure } from '../../core/fourpillars/strength.ts'
 import type { Element, Stem, TenGod } from '../../core/ganzhi/index.ts'
 import type { RelationKo } from './relations.ts'
 import type { Shinsal12, ShinsalKo } from './sinsal.ts'

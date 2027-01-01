@@ -1,7 +1,7 @@
 // The words of the Korean year card (ROADMAP J89): the three careful years (삼재), the year by birth
 // animal, and the sides of a home left alone. In our own words from the sources at the foot.
 import type { AnimalYear, Side } from '../../arts/saju/koreanYear.ts'
-import type { Verdict } from '../../arts/bazi/flow.ts'
+import type { Verdict } from '../../core/fourpillars/flow.ts'
 import { yearIn } from '../../i18n/dates.ts'
 import type { Lang } from '../../i18n/lang.ts'
 import type { Source } from '../content.types.ts'

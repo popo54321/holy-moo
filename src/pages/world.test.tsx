@@ -42,7 +42,7 @@ import PrayPage from './pray/PrayPage.tsx'
 import SignsPage from './signs/SignsPage.tsx'
 import { holyToday } from './today/holyToday.ts'
 
-vi.mock('../shared/useInSteps.ts', () => import('../shared/atOnce.ts'))
+vi.mock('../core/ui/useInSteps.ts', () => import('../core/ui/atOnce.ts'))
 
 const T = (s: string) => ({ en: s, th: `ทดสอบ ${s}` })
 const FAIR = { year: 2027, month: 3, day: 10 }

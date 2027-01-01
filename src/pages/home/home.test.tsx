@@ -2,8 +2,8 @@
 // The home page: one page for today, with what people come with, the way to Good days and the season under it.
 import { act } from 'react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-vi.mock('../../shared/useInSteps.ts', async () => await import('../../shared/atOnce.ts'))
-import { TABS } from '../../app/tabs.tsx'
+vi.mock('../../core/ui/useInSteps.ts', async () => await import('../../core/ui/atOnce.ts'))
+import { TABS } from '../../app/tabs.ts'
 import SettingsPage from '../../app/SettingsPage.tsx'
 import { KEYS } from '../../core/store/index.ts'
 import { mainCulture, setMain } from '../../shared/main/main.ts'

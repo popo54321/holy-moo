@@ -7,7 +7,7 @@ import { todayYmd } from '../../core/time/today.ts'
 import type { Person } from '../../people/people.ts'
 import { BENIN_DAYS, BENIN_SOURCES, beninDay, beninGood } from '../../sections/small/benin.ts'
 import { AskAi } from '../../shared/askai/AskAi.tsx'
-import { Fold } from '../../shared/answer/Fold.tsx'
+import { Fold } from '../../core/ui/answer/Fold.tsx'
 import { SmallAbout } from './SmallAbout.tsx'
 import './small.css'
 

@@ -11,9 +11,10 @@ import { box, clear, draw } from '../testing/page.tsx'
 import App from '../App.tsx'
 import { NEW_FORM } from '../chart/formState.ts'
 import { _resetPeopleCache, startWith } from '../people/people.ts'
-import { HOME, SHELL_TABS, TABS, buildTabs, tabOf } from './tabs.tsx'
+import { HOME, SHELL_TABS, TABS, buildTabs, tabOf } from './tabs.ts'
 import { SECTIONS, TAB_ORDER } from '../sections/registry.ts'
 import { ORDER } from '../arts/base.ts'
+import { PAGES } from './pages.tsx'
 import { PLACES, placeOf } from './places.ts'
 
 /** Every tab, in TAB_ORDER, then the tabs it doesn't list, section by section. */
@@ -70,6 +71,9 @@ describe('tabs from the registry', () => {
     for (const t of all) {
       expect(t.label.en && t.label.th && t.note.en && t.note.th && t.icon).toBeTruthy()
     }
+  })
+  it('gives every tab a page, and no page without a tab', () => {
+    expect(Object.keys(PAGES).sort()).toEqual([...IDS].sort())
   })
   it('puts every tab in one place, Home with Today', () => {
     for (const id of IDS) expect(PLACES.filter((p) => p.tabs.includes(id)), id).toHaveLength(1)

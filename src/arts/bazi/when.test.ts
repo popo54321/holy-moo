@@ -5,8 +5,8 @@ import { baziReading } from './reading.ts'
 import { plainProblems } from '../../reading/plainCheck.ts'
 import { PEOPLE, peopleOf } from './people.ts'
 import { firstYear, whenAll, whenOf, yearsAhead } from './when.ts'
-import { starBranches } from './stars.ts'
-import { simplePillars } from './pillars.ts'
+import { starBranches } from '../../core/fourpillars/stars.ts'
+import { simplePillars } from '../../core/fourpillars/pillars.ts'
 
 const born = (year: number, month: number, day: number, time: [number, number] | null, gender: 'male' | 'female') =>
   computeChart({ date: { year, month, day }, time: time && { hour: time[0], minute: time[1] }, timeZone: 'Asia/Bangkok', longitude: 100.5, latitude: 13.75, gender, useTrueSolarTime: false, ziHourRule: 'next-day' } as ChartInput)

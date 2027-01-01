@@ -3,7 +3,7 @@
 // beforeinstallprompt event); Safari on iPhone and iPad does not, so there the
 // app shows the Share, then Add to Home Screen steps instead.
 import { createStore, useStore } from '../core/store/index.ts'
-import { isNative, isStandalone } from './native.ts'
+import { isNative, isStandalone } from '../core/device/native.ts'
 import { setUpOffline } from './offline.ts'
 
 interface InstallPromptEvent extends Event {

@@ -4,8 +4,8 @@
 import type { Branch, Element, Stem, TenGod } from '../../core/ganzhi/index.ts'
 import { andList as list, cap } from '../../core/text/index.ts'
 import type { YMD } from '../../core/time/index.ts'
-import type { Verdict } from '../bazi/flow.ts'
-import type { PillarKey } from '../bazi/pillars.ts'
+import type { Verdict } from '../../core/fourpillars/flow.ts'
+import type { PillarKey } from '../../core/fourpillars/pillars.ts'
 import { AREA_PLAIN, ELEMENT_PLAIN, GOD_PLAIN } from './plainTexts.ts'
 import type { Samjae } from './sinsal.ts'
 

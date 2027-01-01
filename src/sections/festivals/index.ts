@@ -2,7 +2,6 @@
 // traditions, with their dates worked out for each year. One tab, loaded
 // when first opened; it opens from More in the bottom bar (ROADMAP J17) and from its
 // home tile.
-import { lazyPage } from '../../core/ui/lazyPage.ts'
 import type { SectionModule } from '../types.ts'
 
 export const festivals: SectionModule = {
@@ -16,7 +15,6 @@ export const festivals: SectionModule = {
       label: { en: 'Festivals and offerings', th: 'เทศกาลและของไหว้' },
       icon: '🏮',
       note: { en: 'Dates for any year, offerings, customs and calendar files', th: 'วันเทศกาลทุกปี ของไหว้ ธรรมเนียม และไฟล์ปฏิทิน' },
-      Page: lazyPage(() => import('../../pages/festivals/FestivalsPage.tsx')),
     },
   ],
 }

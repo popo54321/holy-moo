@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { computeChart } from '../../chart/engine/chart.ts'
-import { mingGua } from '../bazi/mingGua.ts'
+import { mingGua } from '../../core/fourpillars/mingGua.ts'
 import { solarYearMonth } from '../../core/luoshu/index.ts'
 import { avoidDay, clashesPerson, fsDay, fsMonth } from './calendarDays.ts'
 import {

@@ -1,5 +1,5 @@
 // Korean Saju on the card of main results (systems/together.ts): its headline and its facts.
-import { stretchNow } from '../bazi/luckNow.ts'
+import { stretchNow } from '../../core/fourpillars/luckNow.ts'
 import { gzKo } from './korean.ts'
 import { nextSamjae, sajuReading, sajuYearOf } from './reading.ts'
 import { plainFirst } from '../../systems/context.ts'

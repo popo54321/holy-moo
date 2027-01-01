@@ -21,7 +21,7 @@ Holy Moo (มู as in มูเตลู; "Destiny Atlas" until December 2026) 
 | Thai and English, plain words, years, "today", search | [language](docs/handover/language.md) | `src/i18n/`, `src/core/time/` |
 | Saved people, storage, the people file, diary, vows, privacy | [people](docs/handover/people.md) | `src/people/`, `src/core/store/` |
 | Birth details and how each art counts the time | [birth-time](docs/handover/birth-time.md) | `src/chart/` |
-| Today, Home, the welcome screen, long sums | [today-home](docs/handover/today-home.md) | `src/shared/day/`, `src/pages/today/` |
+| Today, Home, the welcome screen, long sums | [today-home](docs/handover/today-home.md) | `src/pages/today/`, `src/pages/home/`, `src/pages/welcome/` |
 | Good days, Ask a question, the Calendar, calendar files | [calendar-gooddays](docs/handover/calendar-gooddays.md) | `src/pages/ask/`, `src/calendar/` |
 | How several arts give one answer | [combine](docs/handover/combine.md) | `src/core/agree/` |
 | Readings, by subject, lucky colours, Year ahead, Compatibility | [readings](docs/handover/readings.md) | `src/reading/`, `src/systems/`, `src/yearahead/`, `src/match/` |
@@ -53,19 +53,27 @@ Other documents: [docs/README.md](docs/README.md).
 
 `src/structure.test.ts` and oxlint's `import/no-cycle` hold this.
 
-| Folder | Holds | May not import |
-|---|---|---|
-| `src/core/` | shared blocks: `almanac`, `ganzhi`, `luoshu`, `lunisolar`, `agree`, `store`, `text`, `time`, `tone`, `ui` | pages, arts, sections |
-| `src/arts/<id>/` | one art; `index.ts` is its registry entry | another art, as a rule |
-| `src/arts/*.ts` | the doors to the arts: `ids`, `base` (names, `ORDER`), `registry` (`ARTS`), `views`, `calendars`, `answers`, `lateArts`, `lateParts`, `articles`, `personData`, `thaiRules`, `koreanRules`, `japaneseDays`, `planetMoves` | |
-| `src/sections/<id>/` | data and rules of the sections | |
-| `src/pages/<page>/` | one tab's page, loaded when it opens | anything inside an art's folder |
-| `src/calendar`, `yearahead`, `match`, `export`, `reminders`, `lucky`, `lifeperiods`, `planner`, `systems` | engines the arts plug into | pages |
-| `src/people`, `chart`, `i18n`, `astro`, `install`, `shared`, `app`, `fonts`, `mascot` | people, the birth chart, languages, planet positions, install and updates, shared parts, the shell | |
-| `src/golden`, `src/testing` | saved outputs; what the page tests share | |
+Four layers, lowest first. A file may use its own layer and the ones below it, never one above.
 
+| Layer | Folder | Holds |
+|---|---|---|
+| 1 Ground | `src/core/` | knows no art and no page: `almanac`, `ganzhi`, `fourpillars` (what Bazi and Saju share), `luoshu`, `lunisolar`, `agree`, `store`, `text`, `time`, `tone`, `device` (the Android app or the web), `ui` (plain controls, panels, folds, Back) |
+| | `src/i18n`, `astro` | languages, planet positions |
+| 2 Knowledge | `src/arts/<id>/` | one art; `index.ts` is its registry entry |
+| | `src/arts/*.ts` | the doors to the arts: `ids`, `base` (names, `ORDER`), `registry` (`ARTS`), `views`, `calendars`, `answers`, `homes`, `lateArts`, `lateParts`, `articles`, `personData`, `thaiRules`, `koreanRules`, `planetMoves`, `load`, `types` |
+| | `src/sections/<id>/` | data and rules of the sections, and the names of their tabs |
+| | `src/calendar`, `yearahead`, `match`, `export`, `reminders`, `lucky`, `lifeperiods`, `planner`, `systems`, `reading` | engines the arts plug into |
+| | `src/people`, `chart`, `install`, `learn`, `mascot` | people, the birth chart, install and updates, the articles' shape, the cow |
+| | `src/shared/` | parts that several pages or arts draw: what to see (`lens`), the main tradition (`main`), lists of entries (`entries`, `shelf`), "Ask AI", pictures |
+| 3 Pages | `src/pages/<page>/` | one tab's page, loaded when it opens |
+| 4 Shell | `src/app/`, `App.tsx`, `main.tsx` | the frame, the menus, the address (`useTab.ts`), and which page each tab opens (`pages.tsx`) |
+| | `src/golden`, `src/testing` | saved outputs; what the page tests share |
+
+- Only the engines and the sections open an art's own folder. Pages, `shared` and the shell go through the doors.
+- A part that one page draws lives with that page. It moves to `shared` when a second page needs it, and to `core/ui` if it knows nothing of arts or people.
+- A new folder in `src/` needs its layer in `src/structure.test.ts`.
 - Every import names its file in full (`./words.ts`), so Vite, Vitest and plain Node read the same paths. Single quotes, no semicolons.
-- Two art folders that need the same rule get it from `core/`.
+- Two art folders that need the same rule get it from `core/`. The seven pairs that still open each other's folder are listed in `src/structure.test.ts`; don't add one.
 
 ## Use these, don't write your own
 
@@ -76,8 +84,8 @@ Other documents: [docs/README.md](docs/README.md).
 - `ageOn`, `isAdult`: `core/time/age.ts`. `fmtTime`: `core/time`
 - `andList`, `ordinal`, `cap`, `lowerFirst`, `safe`, `safeOr`, `copyText`, `download`: `core/text/`
 - `houseFrom`, `phaseAt`: `astro/ephemeris.ts`. `bisect`: `astro/bisect.ts`. `sunDay`, `dayClock`, `planetHours`: `calendar/gooddays/sun.ts`. Sunset for the small arts: `sections/small/sunset.ts`
-- `lazyPage`, `NumberInput`, `DateField`, `goTo`: `core/ui/`
-- `ymdOf`, `weekdayOf`: `core/time`. `makeAsk` (`shared/makeAsk.ts`): what a page asks the next one to open with. `useDialog` (`shared/sheet/`): a panel over the page
+- `lazyPage`, `NumberInput`, `DateField`, `goTo`, `useInSteps`: `core/ui/`. `Fold`, `Chips`, `AdjustRow`: `core/ui/answer/`
+- `ymdOf`, `weekdayOf`: `core/time`. `makeAsk` (`core/ui/makeAsk.ts`): what a page asks the next one to open with. `useDialog` (`core/ui/sheet/`): a panel over the page
 
 ## Run, test, publish
 
@@ -101,7 +109,7 @@ One branch a change from `main`, a pull request with Before / After / How, the "
 - A test must pass on any day. Set the clock (`vi.setSystemTime`) when the page shows "today" or "the next 12 months". To try another day: `faketime '2027-03-12 00:20:00' npx vitest run`.
 - Golden files change only on purpose (`npx vitest run src/golden -u`, then read the diff). Good days, Today and the pages are saved with each long text once and a mark such as `⟦c0Vw1xk⟧` where it comes again; `src/golden/fold.ts` says how to read such a file whole.
 - An error an art hides (`safe`, `safeOr`) fails the test (`src/testSetup.ts`). A test that reads all the arts loads the late ones first.
-- Tests that look at a whole page mock `useInSteps.ts` with `src/shared/atOnce.ts`.
+- Tests that look at a whole page mock `useInSteps.ts` with `src/core/ui/atOnce.ts`.
 
 ## When you finish a job
 

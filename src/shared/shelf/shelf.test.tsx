@@ -12,8 +12,8 @@ import { addPerson } from '../../people/people.ts'
 import { AskPageFoot } from './AskFoot.tsx'
 import { partNames } from './askStore.ts'
 import { nextHolyDay, nextNewYear } from './holyDay.ts'
-import { asRead } from './noBalcony.ts'
-import { PROVINCES, provinceNamed, provinceOf } from './provinces.ts'
+import { asRead } from '../../arts/flyingstars/noBalcony.ts'
+import { PROVINCES, provinceNamed, provinceOf } from '../../sections/pray/provinces.ts'
 
 afterEach(() => setLang('en'))
 

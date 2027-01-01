@@ -6,10 +6,10 @@ import { computeChart, lifeStage, type ChartResult } from '../../chart/engine/ch
 import { BIRTH_TIME } from '../../chart/engine/artTime.ts'
 import { hourBorder, isLateNight, slotHours, slotOf, type HourBorder } from '../../chart/engine/border.ts'
 import type { Branch, Element, Stem, TenGod } from '../../core/ganzhi/index.ts'
-import { analyseChart } from './analysis.ts'
-import { meetPillar, type Verdict } from './flow.ts'
-import { stretchNow } from './luckNow.ts'
-import { simplePillars, type SimplePillar } from './pillars.ts'
+import { analyseChart } from '../../core/fourpillars/analysis.ts'
+import { meetPillar, type Verdict } from '../../core/fourpillars/flow.ts'
+import { stretchNow } from '../../core/fourpillars/luckNow.ts'
+import { simplePillars, type SimplePillar } from '../../core/fourpillars/pillars.ts'
 import { hhmm } from '../../core/time/index.ts'
 
 /** From how many of the twelve hours the first helping element counts as settled. */

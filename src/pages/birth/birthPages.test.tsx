@@ -17,7 +17,7 @@ import ChongPage from './ChongPage.tsx'
 import { CUSTOM_WORDS } from './customWords.ts'
 import { BIRTH_WORDS } from './words.ts'
 
-vi.mock('../../shared/useInSteps.ts', () => import('../../shared/atOnce.ts'))
+vi.mock('../../core/ui/useInSteps.ts', () => import('../../core/ui/atOnce.ts'))
 
 const go = vi.fn()
 const born = (date: string, time?: string) => setActive(addPerson({ ...DEFAULT_FORM, name: 'Nid', date, time: time ?? '12:00', timeUnknown: !time }))

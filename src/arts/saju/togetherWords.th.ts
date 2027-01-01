@@ -1,7 +1,7 @@
 // Korean Saju's Read together words in Thai (see togetherWords.ts). The verdicts are named as the
 // art's own Thai word set names them (words.th.ts).
 import type { SajuTogetherWords } from './togetherWords.ts'
-import type { StrengthLabel } from '../bazi/strength.ts'
+import type { StrengthLabel } from '../../core/fourpillars/strength.ts'
 import { elKo } from './korean.ts'
 import { TH as SJ } from './words.th.ts'
 import { STEM_INFO, type Element } from '../../core/ganzhi/index.ts'

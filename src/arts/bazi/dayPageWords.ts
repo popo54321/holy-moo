@@ -1,6 +1,6 @@
 // The words on the Chinese day page (DayPage.tsx, J82), in English. The Thai is in dayPageWords.th.ts.
 import type { DayPageWords } from './dayPageWords.types.ts'
-import type { YearClash } from './yearClash.ts'
+import type { YearClash } from '../../core/fourpillars/yearClash.ts'
 import { DAY_PAGE_TH } from './dayPageWords.th.ts'
 import { andList } from '../../core/text/index.ts'
 

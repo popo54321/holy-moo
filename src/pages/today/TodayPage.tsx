@@ -23,20 +23,20 @@ import { TODAY_PAGE_WORDS as W } from './words.ts'
 import type { TabProps } from '../../sections/types.ts'
 import DateOnlyNote from '../../people/DateOnlyNote.tsx'
 import { VowsDue } from '../chants/VowsDue.tsx'
-import { useLayout } from '../../app/layout.ts'
+import { useLayout } from '../../shared/layout.ts'
 import { mainFirst } from '../../shared/main/main.ts'
 import { lazyPage } from '../../core/ui/lazyPage.ts'
 
 // The festivals load after the answer is on screen: their texts and dates are a lot to work out.
 const HolyDays = lazy(() => import('./HolyDays.tsx'))
 
-const OneToday = lazyPage(() => import('../../shared/day/OneToday.tsx'))
+const OneToday = lazyPage(() => import('./OneToday.tsx'))
 
 const never = () => () => {}
 
 export { DayReading }
 
-/** There is one page for today, at #home and at #today (src/shared/day/OneToday.tsx); this page is its second tab. */
+/** There is one page for today, at #home and at #today (src/pages/today/OneToday.tsx); this page is its second tab. */
 export default function TodayPage({ go }: Partial<TabProps>) {
   return go ? <OneToday go={go} start="hours" /> : <TodayWhole go={go} />
 }

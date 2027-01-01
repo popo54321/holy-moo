@@ -2,7 +2,7 @@
 // ฤกษ์แต่งงาน, ฤกษ์ขึ้นบ้านใหม่. One purpose, one month, five days at most, each with its lunar day, the
 // reason and the time. The person's own days are one tap away in Good days.
 import { useMemo, useState } from 'react'
-import { Chips } from '../../shared/answer/Chips.tsx'
+import { Chips } from '../../core/ui/answer/Chips.tsx'
 import { useWords } from '../../core/text/index.ts'
 import { useLang } from '../../i18n/lang.ts'
 import { longDate, monthYear } from '../../i18n/dates.ts'
@@ -17,7 +17,7 @@ import { useThaiRegion } from '../../shared/thaiRegion/thaiRegion.ts'
 import { RegionFold } from '../../shared/thaiRegion/RegionChoice.tsx'
 import { AskAi } from '../../shared/askai/AskAi.tsx'
 import { SharePicture } from '../../shared/picture/SharePicture.tsx'
-import { Fold } from '../../shared/answer/Fold.tsx'
+import { Fold } from '../../core/ui/answer/Fold.tsx'
 import type { TabProps } from '../../sections/types.ts'
 import { DayNotes } from '../gooddays/DayNotes.tsx'
 import TermText from '../gooddays/TermText.tsx'

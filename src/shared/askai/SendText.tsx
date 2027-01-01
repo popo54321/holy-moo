@@ -1,7 +1,7 @@
 // The buttons that take a text to an AI chat: copy, send to another app, save as a file.
 import { useState } from 'react'
 import { useWords, copyText, download } from '../../core/text/index.ts'
-import { isNative, shareText } from '../../install/native.ts'
+import { isNative, shareText } from '../../core/device/native.ts'
 import { todayIso } from '../../core/time/index.ts'
 import { ASK_AI_WORDS } from './words.ts'
 import './askai.css'

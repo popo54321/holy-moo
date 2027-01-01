@@ -15,7 +15,7 @@ import { whole } from '../core/steps.ts'
 import { almanacFor } from '../core/almanac/almanac.ts'
 import type { TenGod } from '../core/ganzhi/index.ts'
 import type { GdPerson } from '../calendar/gooddays/person.ts'
-import type { Verdict } from '../arts/bazi/flow.ts'
+import type { Verdict } from '../core/fourpillars/flow.ts'
 import { personDay } from '../arts/bazi/dayPage.ts'
 import { baziDay } from '../arts/bazi/lucky.ts'
 import { deviceOffset, ymdOf } from '../core/time/index.ts'
@@ -86,7 +86,7 @@ function planDay(d: CalendarDay, person: GdPerson): PlanDay {
 /** Every day of a month for the person, in the time zone given (hours from UTC; the device's in mid-month by default). */
 export const monthPlan = (year: number, month: number, person: GdPerson, utcOffset?: number): PlanDay[] => whole(monthPlanInSteps(year, month, person, utcOffset))
 
-/** The same, stopping after each day, for the Calendar (shared/useInSteps.ts). */
+/** The same, stopping after each day, for the Calendar (core/ui/useInSteps.ts). */
 export function* monthPlanInSteps(year: number, month: number, person: GdPerson, utcOffset = deviceOffset(new Date(year, month - 1, 15))): Generator<void, PlanDay[]> {
   const out: PlanDay[] = []
   for (const d of getCalendar(year, { utcOffset, month })) {

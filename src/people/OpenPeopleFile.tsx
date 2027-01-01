@@ -2,7 +2,7 @@
 // someone who changed phones (J123).
 import { useRef } from 'react'
 import { useWords } from '../core/text/t.ts'
-import { isNative } from '../install/native.ts'
+import { isNative } from '../core/device/native.ts'
 import { getReminders } from '../reminders/settings.ts'
 import { importPeople, type Opened } from './people.ts'
 import { PROFILE_WORDS } from './profileWords.ts'

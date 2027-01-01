@@ -1,5 +1,5 @@
 // The English words of the person's profile page. The Thai is in profileWords.th.ts.
-import { PRIVACY_NOTE } from './privacyNote.ts'
+import { PRIVACY_NOTE } from '../chart/privacyNote.ts'
 import type { ProfileWords } from './profileWords.types.ts'
 import { TH } from './profileWords.th.ts'
 

@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import { MonthControls, MonthGrid } from '../../calendar/MonthCalendar.tsx'
 import { MONTHS_EN, MONTHS_TH, SHORT_MONTHS_EN, SHORT_MONTHS_TH } from '../../i18n/dates.ts'
-import NumberInput from '../../shared/NumberInput.tsx'
+import NumberInput from '../../core/ui/NumberInput.tsx'
 import {
   MAX_YEAR,
   MIN_YEAR,
@@ -19,7 +19,7 @@ import {
 } from '../../core/almanac/index.ts'
 import { atDefaults, defaultSettings, resetCalendar, resetLoses, type Settings } from './calendarSettings.ts'
 import { analyseMyChart, myChartText, useMyChart } from './myChart.ts'
-import type { Verdict } from './flow.ts'
+import type { Verdict } from '../../core/fourpillars/flow.ts'
 import { personDay } from './dayPage.ts'
 import type { Personal } from './rateDay.ts'
 import { DayDetail } from './DayPage.tsx'

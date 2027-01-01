@@ -2,10 +2,10 @@
 // No art terms, no Chinese script, no percentages: these are read by people
 // who have never seen a birth chart. The detailed text keeps the terms.
 import type { Element, Stem, TenGod } from '../../core/ganzhi/index.ts'
-import type { PatternKey } from './pattern.ts'
-import type { PillarKey } from './pillars.ts'
-import type { Verdict } from './flow.ts'
-import type { Structure } from './strength.ts'
+import type { PatternKey } from '../../core/fourpillars/pattern.ts'
+import type { PillarKey } from '../../core/fourpillars/pillars.ts'
+import type { Verdict } from '../../core/fourpillars/flow.ts'
+import type { Structure } from '../../core/fourpillars/strength.ts'
 import { DAY_MASTER } from './texts.ts'
 import { andList as list, lowerFirst } from '../../core/text/index.ts'
 

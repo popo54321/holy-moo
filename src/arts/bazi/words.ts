@@ -6,9 +6,9 @@
 import type { Lang } from '../../i18n/lang.ts'
 import { LIFE_STAGE_EN } from '../../chart/engine/chart.ts'
 import { BRANCH_INFO, TEN_GOD_EN, type Branch, type Element, type TenGod } from '../../core/ganzhi/index.ts'
-import { STAR_INFO } from './stars.ts'
-import { STRENGTH_NOTE } from './strength.ts'
-import type { PillarKey } from './pillars.ts'
+import { STAR_INFO } from '../../core/fourpillars/stars.ts'
+import { STRENGTH_NOTE } from '../../core/fourpillars/strength.ts'
+import type { PillarKey } from '../../core/fourpillars/pillars.ts'
 import { DAY_MASTER, ELEMENT_LIFE, PATTERN_TEXT, TEN_GOD_THEME, VERDICT_TEXT } from './texts.ts'
 import {
   AREA_PLAIN, AREA_SHORT, ELEMENT_PLAIN, MISSING_HELPS_PLAIN, MISSING_ROLE_PLAIN, PATTERN_COSTS, PATTERN_PLAIN, POLARITY_PLAIN, ROLE_PLAIN, STAR_PLAIN, PALACE_PLAIN, STEM_TIP, VERDICT_PLAIN, WORK_COSTS, WORK_PLAIN,

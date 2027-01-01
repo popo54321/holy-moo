@@ -10,10 +10,10 @@ import { BRANCH_INFO, STEMS, tenGod, clashes, type Branch, type Stem, type TenGo
 import { isAdult } from '../../core/time/age.ts'
 import type { AreaSigns, ArtDaily, DailyArea } from '../daily.types.ts'
 import { BEST_SIDE, BEST_STAR, HOW, SAY, SIDE_DAY, type DayStar } from './dailyTexts.ts'
-import { meetPillar } from './flow.ts'
+import { meetPillar } from '../../core/fourpillars/flow.ts'
 import { sidesThatHelp } from './reading.ts'
-import { starBranches } from './stars.ts'
-import { STRUCTURE_OF, type Structure } from './strength.ts'
+import { starBranches } from '../../core/fourpillars/stars.ts'
+import { STRUCTURE_OF, type Structure } from '../../core/fourpillars/strength.ts'
 
 /** The day's stars in the order they are used for "best": the rarer ones first. */
 const STARS: DayStar[] = ['驛馬', '文昌', '桃花', '祿神', '將星', '天乙貴人']

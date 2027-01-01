@@ -23,7 +23,7 @@ import CalendarPage from '../pages/calendar/CalendarPage.tsx'
 import ReadPage from '../pages/readings/ReadPage.tsx'
 import YearAheadPage from '../pages/yearahead/YearAheadPage.tsx'
 
-vi.mock('../shared/useInSteps.ts', () => import('../shared/atOnce.ts'))
+vi.mock('../core/ui/useInSteps.ts', () => import('../core/ui/atOnce.ts'))
 
 const testPerson = gdPerson(computeChart({ date: { year: 1994, month: 4, day: 15 }, time: { hour: 9, minute: 31 }, timeZone: 'Asia/Bangkok', longitude: 100.5, latitude: 13.75, gender: 'male', useTrueSolarTime: false, ziHourRule: 'next-day' }), 'Test')
 

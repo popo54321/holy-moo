@@ -7,7 +7,7 @@ import { askTab } from '../../shared/main/tabMemory.ts'
 import { keepSubject } from '../../shared/read/readMemory.ts'
 import ReadPage from './ReadPage.tsx'
 
-vi.mock('../../shared/useInSteps.ts', () => import('../../shared/atOnce.ts'))
+vi.mock('../../core/ui/useInSteps.ts', () => import('../../core/ui/atOnce.ts'))
 
 beforeAll(() => {
   window.scrollTo = () => {}

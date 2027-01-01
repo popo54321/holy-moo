@@ -5,19 +5,19 @@
 // Everything follows the app-wide choice of what to see (J16). On a computer (ROADMAP J21) the
 // day's panel sits beside the month instead of over it, today's day opens there at the start, and
 // the arrow keys move from day to day (Esc closes the day). The arrow keys work on any screen.
-import { Chips } from '../../shared/answer/Chips.tsx'
+import { Chips } from '../../core/ui/answer/Chips.tsx'
 import { personLabel } from '../../people/people.ts'
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react'
 import type { ArtId, CultureId } from '../../arts/ids.ts'
 import { ART_BASE } from '../../arts/base.ts'
 import { LuckyDays } from '../../arts/japaneseDays.tsx'
 import { usePerson } from '../../people/usePerson.ts'
-import { pick, tr, useLang, type Lang } from '../../i18n/lang.ts'
+import { pick, tr, useLang } from '../../i18n/lang.ts'
 import { useFollowed } from '../../shared/lens/customs.ts'
 import { datesInSteps } from '../../sections/festivals/dates.ts'
 import { kindOf } from '../../sections/festivals/upcoming.ts'
 import { useTold } from '../../sections/festivals/useTold.ts'
-import { useInSteps } from '../../shared/useInSteps.ts'
+import { useInSteps } from '../../core/ui/useInSteps.ts'
 import { toldWith } from '../../systems/regions.ts'
 import { useLens } from '../../shared/lens/lens.ts'
 import { monthPlanInSteps, type PlanDay } from '../../planner/month.ts'
@@ -25,24 +25,26 @@ import { HowItWorks } from '../../planner/MonthGrid.tsx'
 import { themeOf } from '../../planner/theme.ts'
 import { PLANNER_WORDS } from '../../planner/words.ts'
 import { daysInMonth, isoOf, shiftMonth as shift, thisMonth, todayIso, weekdayOf, ymdOf } from '../../core/time/index.ts'
-import { gridKey, tradMonth, type TradDay } from '../../calendar/month/dates.ts'
-import { festivalCultures, monthFestivals, shortName, type DayFestival } from '../../calendar/month/festivals.ts'
-import { dotOf, type Dot } from '../../calendar/month/choice.ts'
+import { gridKey, tradMonth } from '../../calendar/month/dates.ts'
+import { festivalCultures, monthFestivals, type DayFestival } from '../../calendar/month/festivals.ts'
+import { dotOf } from '../../calendar/month/choice.ts'
 import { MONTH_GRID_WORDS } from '../../calendar/month/words.ts'
-import { AGREE_WORDS, type RowResult } from '../../core/agree/index.ts'
+import type { RowResult } from '../../core/agree/index.ts'
 import { CALENDAR_PAGE_WORDS } from './words.ts'
 import DaySheet from './DaySheet.tsx'
 import { AskAi } from '../../shared/askai/AskAi.tsx'
 import { stepDay } from './dayKeys.ts'
-import { currentLayout, useLayout } from '../../app/layout.ts'
-import { openPanels } from '../../app/back.ts'
+import { currentLayout, useLayout } from '../../shared/layout.ts'
+import { openPanels } from '../../core/ui/back.ts'
 import './month.css'
-import { DatesFrom, HolyList, MonthTally } from '../../shared/read/CalendarParts.tsx'
-import { holyDaysOf } from '../../shared/read/holyDays.ts'
+import { DatesFrom, HolyList, MonthTally } from './CalendarParts.tsx'
+import { holyDaysOf } from './holyDays.ts'
 import { READ_WORDS } from '../../shared/read/words.ts'
 import type { Purpose } from '../../calendar/purposes.ts'
 import { yearIn } from '../../i18n/years.ts'
 import { dayMonth, monthYear } from '../../i18n/dates.ts'
+import { Cell } from './MonthCell.tsx'
+import { clashes, saidOf } from './dayFacts.ts'
 
 const NO_DAYS: ReadonlySet<string> = new Set()
 
@@ -321,69 +323,5 @@ export default function PlainMonth({ head, culture, cultures, setCulture, dotArt
         />
       )}
     </section>
-  )
-}
-
-interface DayFacts {
-  iso: string
-  trad?: TradDay
-  fests: DayFestival[]
-  dot?: Dot
-  plan?: PlanDay
-  today: boolean
-  lang: Lang
-}
-
-const clashes = (plan?: PlanDay) => !!plan?.links.some((l) => l.kind === 'clash')
-
-/** All the small marks of a day's cell in words, the date first. */
-function saidOf({ iso, trad, fests, dot, plan, today, lang }: DayFacts): string[] {
-  const dw = pick(CALENDAR_PAGE_WORDS, lang)
-  const verdict = pick(AGREE_WORDS, lang).verdict
-  return [
-    dayMonth(iso, lang),
-    today ? dw.today : '',
-    trad?.full.text ?? '',
-    trad?.labelSaid ?? '',
-    ...fests.map((f) => (f.name ?? f.festival.names)[lang]),
-    dot ? verdict[dot === 'bad' ? 'avoid' : dot] : '',
-    clashes(plan) ? dw.clashMark : '',
-  ].filter(Boolean)
-}
-
-function Cell({ iso, weekday, trad, fests, dot, plan, today, selected, said, lang, onOpen, holy }: DayFacts & {
-  weekday: number
-  /** A Buddhist holy day, shown with a lotus of its own. */
-  holy: boolean
-  selected: boolean
-  said: string[]
-  onOpen: () => void
-}) {
-  const day = Number(iso.slice(8))
-  const starting = fests.filter((f) => f.starts)
-  const label = starting.length ? shortName(starting[0], lang) : holy && trad?.mark === 'key' && trad.label === pick(MONTH_GRID_WORDS, lang).holyDay ? undefined : trad?.label
-  const clash = clashes(plan)
-  const cls = ['mg-day', weekday === 0 ? 'sun' : '', today ? 'today' : '', selected ? 'selected' : '', trad?.mark ? `mark-${trad.mark}` : ''].filter(Boolean).join(' ')
-  return (
-    <button className={cls} data-iso={iso} onClick={onOpen} aria-label={said.join(', ')} title={said.slice(1).join(' · ')}>
-      {clash && <span className="mg-clash" aria-hidden="true" />}
-      <span className="mg-top">
-        <span className="mg-num">{day}</span>
-        {dot && <span className={`mg-dot ${dot}`} aria-hidden="true" />}
-      </span>
-      {holy && (
-        <span className="mp-holy" aria-hidden="true">
-          🪷
-        </span>
-      )}
-      {trad && <span className="mg-trad">{trad.short}</span>}
-      {trad?.word && <span className="mg-word">{trad.word}</span>}
-      {label && (
-        <span className={`mg-label${starting.length ? ' fest' : trad?.labelBad ? ' bad' : ''}${!starting.length && trad?.word ? ' wrap' : ''}`}>
-          {label}
-          {starting.length > 1 && ` +${starting.length - 1}`}
-        </span>
-      )}
-    </button>
   )
 }

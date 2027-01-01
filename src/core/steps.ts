@@ -1,5 +1,5 @@
 // Long work done in short steps, as a generator that yields wherever it may be stopped, so a cheap phone
-// can draw and scroll in between. React pages run it with shared/useInSteps.ts.
+// can draw and scroll in between. React pages run it with core/ui/useInSteps.ts.
 
 /** How long one step may keep the phone busy, in milliseconds, before it lets the page draw. */
 export const BUSY = 12

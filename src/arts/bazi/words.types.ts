@@ -1,11 +1,11 @@
 // The shapes of the words in words.ts, as types only. The Thai words import them
 // from here, so the English and Thai files don't import each other.
 import type { Branch, Element, Stem, TenGod } from '../../core/ganzhi/index.ts'
-import type { OwnPattern, PatternKey } from './pattern.ts'
-import type { HelpResult, OtherWay } from './helping.ts'
-import type { StrengthCase, StrengthLabel, Structure } from './strength.ts'
-import type { PillarKey } from './pillars.ts'
-import type { Verdict } from './flow.ts'
+import type { OwnPattern, PatternKey } from '../../core/fourpillars/pattern.ts'
+import type { HelpResult, OtherWay } from '../../core/fourpillars/helping.ts'
+import type { StrengthCase, StrengthLabel, Structure } from '../../core/fourpillars/strength.ts'
+import type { PillarKey } from '../../core/fourpillars/pillars.ts'
+import type { Verdict } from '../../core/fourpillars/flow.ts'
 
 export type SeasonState = '旺' | '相' | '休' | '囚' | '死'
 

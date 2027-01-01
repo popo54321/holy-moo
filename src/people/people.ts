@@ -170,7 +170,7 @@ export function startWith(form: FormState, given: readonly Given[] = []): void {
   else append({ id: newId(), ...fill })
 }
 
-/** One more person, from the blank form (src/shared/day/AddPerson.tsx): the one being read stays the one being read. */
+/** One more person, from the blank form (src/people/AddPerson.tsx): the one being read stays the one being read. */
 export function addBeside(form: FormState, given: readonly Given[] = []): string {
   const p: Person = {
     id: newId(),

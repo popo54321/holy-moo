@@ -3,12 +3,12 @@
 // finding things: what is saved is cultures and arts (lens.ts), never a region.
 import type { ReactNode } from 'react'
 import { pick, type Lang } from '../../i18n/lang.ts'
-import { useDialog } from '../sheet/useDialog.ts'
+import { useDialog } from '../../core/ui/sheet/useDialog.ts'
 import { lensArts, useLens } from './lens.ts'
 import { mainLensLabel } from './lensLabel.ts'
 import { LENS_WORDS } from './words.ts'
 import { useMain } from '../main/main.ts'
-import SeeChoices from '../day/SeeChoices.tsx'
+import SeeChoices from './SeeChoices.tsx'
 import './lens.css'
 
 /** The choices themselves: in the panel, and on the Settings page. */

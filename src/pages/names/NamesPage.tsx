@@ -3,8 +3,8 @@
 // day. Everything is worked out in the browser (check.ts). Checking and finding names was taken out
 // on 22 December 2026 (Po: names are too subjective and personal).
 import { personLabel } from '../../people/people.ts'
-import { Chips } from '../../shared/answer/Chips.tsx'
-import { AdjustRow } from '../../shared/answer/AdjustRow.tsx'
+import { Chips } from '../../core/ui/answer/Chips.tsx'
+import { AdjustRow } from '../../core/ui/answer/AdjustRow.tsx'
 import { useEffect, useState } from 'react'
 import { useWords } from '../../core/text/t.ts'
 import { useLang } from '../../i18n/lang.ts'
@@ -15,7 +15,7 @@ import { BANK_SOURCES, HOUSE_SOURCES, PHONE_SOURCES, PLATE_SOURCES } from '../..
 import NumberChecker from '../../shared/numbers/NumberChecker.tsx'
 import { NUMBER_WORDS } from '../../shared/numbers/words.ts'
 import { openGoodDay } from '../house/links.ts'
-import { ShelfIntro, Sources } from '../shelf/Shelf.tsx'
+import { ShelfIntro, Sources } from '../../shared/entries/Shelf.tsx'
 import { BIRTH_DAYS, type DayPlanet } from '../../sections/names/check.ts'
 import { CompareList } from './CompareList.tsx'
 import { Elsewhere } from './Elsewhere.tsx'

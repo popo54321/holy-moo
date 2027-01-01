@@ -1,7 +1,7 @@
 // A chant another page asks the chants page to open with, and a vow a place asks the vows page to
 // begin.
 import { EMPTY_VOW, type VowForm } from '../../people/vows.ts'
-import { makeAsk } from '../../shared/makeAsk.ts'
+import { makeAsk } from '../../core/ui/makeAsk.ts'
 
 const { ask: askChant, peek: peekChantAsk, clear: clearChantAsk } = makeAsk<string>()
 const { ask: askVow, peek: peekVowAsk, clear: clearVowAsk } = makeAsk<VowForm>()

@@ -3,9 +3,9 @@ import type { Element, Stem, Branch, PillarInput, BaziChartInput, LuckPillarInpu
 import { STEM_INFO, BRANCH_INFO, pillarText, splitGanZhi, yearPillar, tenGod as sharedTenGod, type TenGod as SharedTenGod } from '../../../core/ganzhi/index.ts'
 import { LunarUtil, Solar } from 'lunar-typescript'
 import { lifeStage } from '../../../chart/engine/chart.ts'
-import { analyseChart } from '../analysis.ts'
-import { palaces } from '../palaces.ts'
-import { meetPillar, meetYear } from '../flow.ts'
+import { analyseChart } from '../../../core/fourpillars/analysis.ts'
+import { palaces } from '../../../core/fourpillars/palaces.ts'
+import { meetPillar, meetYear } from '../../../core/fourpillars/flow.ts'
 import { dateAtOffset, todayIso } from '../../../core/time/index.ts'
 
 export type TenGod =

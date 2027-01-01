@@ -21,14 +21,14 @@ const KEPT: Record<string, string[]> = {
   'pray/sources.ts': ['วาเลนไทน์'],
 }
 
-const FILES = import.meta.glob<string>(['./**/*.{ts,tsx}', '../pages/**/*.{ts,tsx}', '!../**/*.{test,fixture}.*'], { query: '?raw', import: 'default', eager: true })
+const FILES = import.meta.glob<string>(['./**/*.{ts,tsx}', '../pages/**/*.{ts,tsx}', '../shared/{entries,shelf,lens}/**/*.{ts,tsx}', '!../**/*.{test,fixture}.*'], { query: '?raw', import: 'default', eager: true })
 
 describe('no Abrahamic religions', () => {
   it('has none of their words in a section or a page', () => {
     expect(Object.keys(FILES).length).toBeGreaterThan(100)
     const found: string[] = []
     for (const [path, source] of Object.entries(FILES)) {
-      const name = path.replace(/^\.\/|^\.\.\/pages\//, '')
+      const name = path.replace(/^\.\/|^\.\.\/(?:pages|shared)\//, '')
       const text = source.replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|\s)\/\/.*$/gm, '')
       for (const m of [...text.matchAll(EN), ...text.matchAll(TH)]) if (!KEPT[name]?.includes(m[0].toLowerCase())) found.push(`${name}: ${m[0]}`)
     }

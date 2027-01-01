@@ -1,8 +1,8 @@
 // Bazi in the Life periods view (src/lifeperiods/): its long stretches of life.
-import { meetPillar } from './flow.ts'
+import { meetPillar } from '../../core/fourpillars/flow.ts'
 import { PLAIN_LUCK } from './plainLuck.ts'
 import { decYmd, VERDICT_TONE } from '../../lifeperiods/scale.ts'
-import { simplePillars, type SimplePillar } from './pillars.ts'
+import { simplePillars, type SimplePillar } from '../../core/fourpillars/pillars.ts'
 import type { ChartResult } from '../../chart/engine/chart.ts'
 import type { ArtPeriods, LpContext, LpStretch } from '../../lifeperiods/types.ts'
 

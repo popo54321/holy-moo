@@ -6,7 +6,7 @@ import { act } from 'react'
 import App from '../App.tsx'
 import html from '../../index.html?raw'
 import { TEST_PERSON, box, choose, drawLoaded, reset, savePeople } from '../testing/page.tsx'
-import { TABS } from './tabs.tsx'
+import { TABS } from './tabs.ts'
 import { APP_WORDS } from './words.ts'
 
 describe('a new page', () => {

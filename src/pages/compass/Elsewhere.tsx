@@ -8,7 +8,7 @@ import type { DirectionCustom } from '../../sections/compass/elsewhereTypes.ts'
 import { COMPASS_WORLD } from '../../sections/compass/handle.ts'
 import { palaceName } from '../../sections/compass/reading.ts'
 import { useSplit, useWorld } from '../../shared/lens/useWorld.ts'
-import { CustomFold } from '../shelf/CustomFold.tsx'
+import { CustomFold } from '../../shared/entries/CustomFold.tsx'
 import { COMPASS_WORDS } from './words.ts'
 
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1)

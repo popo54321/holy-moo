@@ -9,7 +9,7 @@ import { usePersonChart } from '../../people/usePerson.ts'
 import { agree, disturbedNow, personDirections, type DirectionRow, type PersonDirections } from '../../sections/house/directions.ts'
 import { openGoodDay, openHouseChart } from './links.ts'
 import { HOUSE_WORDS } from './words.ts'
-import { Fold } from '../../shared/answer/Fold.tsx'
+import { Fold } from '../../core/ui/answer/Fold.tsx'
 import { AskAi } from '../../shared/askai/AskAi.tsx'
 import { SHELF_NEW_WORDS } from '../../shared/shelf/words.ts'
 

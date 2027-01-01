@@ -5,8 +5,8 @@
 import type { ChartResult } from '../chart/engine/chart.ts'
 import { pick, type Lang } from '../i18n/lang.ts'
 import { baziReading } from '../arts/bazi/reading.ts'
-import { stretchNow } from '../arts/bazi/luckNow.ts'
-import { meetPillar } from '../arts/bazi/flow.ts'
+import { stretchNow } from '../core/fourpillars/luckNow.ts'
+import { meetPillar } from '../core/fourpillars/flow.ts'
 import { kuaProfile } from '../arts/flyingstars/flyingstars.ts'
 import { loadHomes } from '../arts/flyingstars/home.ts'
 import { nineStarChart, solarYearMonth } from '../arts/ninestar/ninestar.ts'
@@ -20,7 +20,7 @@ import { lunarOf, ziweiChart } from '../arts/ziwei/chart.ts'
 import { periodFor } from '../arts/ziwei/flow.ts'
 import type { Reading } from '../reading/types.ts'
 import { TOGETHER_WORDS, type TogetherWords } from './togetherWords.ts'
-import { simplePillars } from '../arts/bazi/pillars.ts'
+import { simplePillars } from '../core/fourpillars/pillars.ts'
 
 export interface TogetherOptions {
   today?: Date

@@ -3,7 +3,7 @@
 import type { ChartResult } from '../../chart/engine/chart.ts'
 import { bornAt, slotHours } from '../../chart/engine/border.ts'
 import { chooseChart } from '../../people/people.ts'
-import { Fold } from '../../shared/answer/Fold.tsx'
+import { Fold } from '../../core/ui/answer/Fold.tsx'
 import { hhmm } from '../../core/time/index.ts'
 import { pick, useLang } from '../../i18n/lang.ts'
 import { ziweiBorders, type Border, type BorderChoice } from './borders.ts'

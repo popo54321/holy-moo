@@ -5,8 +5,8 @@
 // nothing being typed is lost. Saved people stay: the app's storage does not change.
 // Only when the Android shell itself changed (version.json's minNative) is a new APK needed.
 import { BUILD } from './updates.ts'
-import { isNative } from './native.ts'
-import { LIVE_WEB_APP } from './android.ts'
+import { isNative } from '../core/device/native.ts'
+import { LIVE_WEB_APP } from '../core/device/android.ts'
 
 export interface SiteManifest {
   time: string

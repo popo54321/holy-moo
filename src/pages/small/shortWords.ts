@@ -1,5 +1,5 @@
 // The words of the Short readings page and of the frame round every small art (ROADMAP J98).
-import type { SmallNeed, SmallQuestion } from '../../sections/small/registry.ts'
+import type { SmallNeed, SmallQuestion } from './registry.ts'
 import { andList } from '../../core/text/list.ts'
 import { thaiList } from '../../i18n/thai.ts'
 

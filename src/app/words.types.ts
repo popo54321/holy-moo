@@ -8,8 +8,6 @@ export interface AppWords {
   /** The round button that scrolls back to the top on a phone. */
   toTop: string
   tagline: string
-  loading: string
-  entertainmentOnly: string
   allInBrowser: string
   home: string
   homeNote: string

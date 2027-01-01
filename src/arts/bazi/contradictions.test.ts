@@ -9,7 +9,7 @@ import { getCalendar } from '../../core/almanac/index.ts'
 import { DayDetail } from './DayPage.tsx'
 import { MISSING_ROLE_PLAIN, PATTERN_PLAIN, WORK_PLAIN } from './plain.ts'
 import { baziReading } from './reading.ts'
-import { STRUCTURE_OF, type Structure } from './strength.ts'
+import { STRUCTURE_OF, type Structure } from '../../core/fourpillars/strength.ts'
 import { EN } from './words.ts'
 import { TH } from './words.th.ts'
 

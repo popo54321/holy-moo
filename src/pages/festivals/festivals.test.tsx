@@ -17,7 +17,7 @@ import { clearGoodDaysAsk, peekGoodDaysAsk } from '../gooddays/handoff.ts'
 import { kindOf } from '../../sections/festivals/upcoming.ts'
 import { last } from '../../shared/main/tabMemory.ts'
 
-vi.mock('../../shared/useInSteps.ts', () => import('../../shared/atOnce.ts'))
+vi.mock('../../core/ui/useInSteps.ts', () => import('../../core/ui/atOnce.ts'))
 
 let went: string[] = []
 beforeAll(() => {

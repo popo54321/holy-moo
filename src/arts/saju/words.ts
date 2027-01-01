@@ -4,8 +4,8 @@
 // Hanja in the detailed reading in both languages; plain mode has none.
 import type { Lang } from '../../i18n/lang.ts'
 import { DAY_MASTER } from '../bazi/texts.ts'
-import type { PillarKey } from '../bazi/pillars.ts'
-import type { Structure } from '../bazi/strength.ts'
+import type { PillarKey } from '../../core/fourpillars/pillars.ts'
+import type { Structure } from '../../core/fourpillars/strength.ts'
 import { BRANCH_INFO, type Branch, type TenGod, type Element } from '../../core/ganzhi/index.ts'
 import { BRANCH_TTI, GROUP_KO, elKo, godKo, gzKo, stageKo } from './korean.ts'
 import {

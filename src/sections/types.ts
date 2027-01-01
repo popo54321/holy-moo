@@ -3,7 +3,6 @@
 // sections built from the step 13 placeholders (all built by 21 December 2026).
 // Each is one folder plus one line in registry.ts. Types only, so any file
 // may import this.
-import type { ComponentType, LazyExoticComponent } from 'react'
 import type { Tr } from '../i18n/lang.ts'
 
 /** The sections. 'fortune' (fortune telling) was removed on 16 December 2026 and 'herbs' (herbs and remedies) on 17 December 2026; never reuse either. */
@@ -17,7 +16,7 @@ export interface TabProps {
   tabs: readonly TabEntry[]
 }
 
-/** One tab: a page with its own address. The bottom bar groups the tabs into five places (src/app/places.ts). */
+/** One tab: a page with its own address. Which page it opens is in src/app/pages.tsx. The bottom bar groups the tabs into five places (src/app/places.ts). */
 export interface TabEntry {
   /** The id in the address (#today); never change one, as people keep links to them. */
   id: string
@@ -27,8 +26,6 @@ export interface TabEntry {
   note: Tr
   /** The icon beside the tab's link on the home page. */
   icon: string
-  /** The page, loaded when the tab is first opened. */
-  Page: LazyExoticComponent<ComponentType<TabProps>>
   /** Old addresses that still open this tab: '#chart' opens Readings. */
   aliases?: readonly string[]
 }

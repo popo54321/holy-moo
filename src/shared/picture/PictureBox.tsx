@@ -3,7 +3,7 @@
 // only straight from one.
 import { useEffect, useState } from 'react'
 import { useWords } from '../../core/text/t.ts'
-import { isNative } from '../../install/native.ts'
+import { isNative } from '../../core/device/native.ts'
 import { canSharePicture, savePicture, sharePicture } from './send.ts'
 import { PICTURE_WORDS } from './words.ts'
 import './picture.css'

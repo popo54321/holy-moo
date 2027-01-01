@@ -1,4 +1,4 @@
-// The English words of the app shell (App.tsx and app/tabs.tsx). The Thai is in words.th.ts.
+// The English words of the app shell (App.tsx and app/tabs.ts). The Thai is in words.th.ts.
 import type { AppWords } from './words.types.ts'
 import { TH } from './words.th.ts'
 
@@ -7,8 +7,6 @@ const EN: AppWords = {
   homeTitle: 'Holy Moo: good fortune from every tradition',
   toTop: 'Back to the top',
   tagline: 'Good fortune from every tradition',
-  loading: 'Loading…',
-  entertainmentOnly: 'For entertainment only. This app cannot predict the future.',
   allInBrowser: 'Everything is calculated in your browser.',
   home: 'Home',
   homeNote: 'Your luck today and every section',

@@ -12,8 +12,8 @@ import { useBoth, useWords } from '../../core/text/t.ts'
 import { TIPS } from '../../sections/house/data.ts'
 import { type HouseTip, type HouseTopic } from '../../sections/house/types.ts'
 import type { TabProps } from '../../sections/types.ts'
-import { Lines, OriginPicker, Part, Picker, ShelfAdjust, ShelfCard, ShelfDetail, ShelfIntro, ShelfList, Sources } from '../shelf/Shelf.tsx'
-import { useOpenEntry } from '../shelf/useOpenEntry.ts'
+import { Lines, OriginPicker, Part, Picker, ShelfAdjust, ShelfCard, ShelfDetail, ShelfIntro, ShelfList, Sources } from '../../shared/entries/Shelf.tsx'
+import { useOpenEntry } from '../../shared/entries/useOpenEntry.ts'
 import { DirectionsFirst, MovingDay, UsingDirections } from './Directions.tsx'
 import { openGoodDay } from './links.ts'
 import { openNames } from '../names/handoff.ts'
@@ -22,8 +22,8 @@ import { HOUSE_WORLD } from '../../sections/world.ts'
 import { useFollowed } from '../../shared/lens/customs.ts'
 import { restOf, useWorld } from '../../shared/lens/useWorld.ts'
 import { originsIn, type OriginId } from '../../systems/regions.ts'
-import { useFolds } from '../shelf/useFolds.ts'
-import { WorldFold } from '../shelf/WorldFold.tsx'
+import { useFolds } from '../../shared/entries/useFolds.ts'
+import { WorldFold } from '../../shared/entries/WorldFold.tsx'
 import { HOUSE_WORDS } from './words.ts'
 import './house.css'
 import { Suspense } from 'react'
@@ -34,7 +34,7 @@ import { ShelfNotice, ShortShelf } from '../../shared/shelf/ListParts.tsx'
 import { useTabs } from '../../shared/shelf/useTabs.ts'
 import { SHELF_NEW_WORDS } from '../../shared/shelf/words.ts'
 
-const MyHomes = lazyPage(() => import('../../shared/shelf/MyHomes.tsx'))
+const MyHomes = lazyPage(() => import('./MyHomes.tsx'))
 
 function TipDetail({ tip, onBack, go }: { tip: HouseTip; onBack: () => void; go: (tab: string) => void }) {
   const w = useWords(HOUSE_WORDS)

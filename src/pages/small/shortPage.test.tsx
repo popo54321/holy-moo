@@ -7,14 +7,14 @@ import { box, clear, draw } from '../../testing/page.tsx'
 import { DEFAULT_FORM } from '../../chart/formState.ts'
 import { setLang } from '../../i18n/lang.ts'
 import { _resetPeopleCache, addPerson, setActive } from '../../people/people.ts'
-import { SMALL_ARTS, type SmallArt } from '../../sections/small/registry.ts'
+import { SMALL_ARTS, type SmallArt } from './registry.ts'
 import { _resetFollowed, setFollowed } from '../../shared/lens/customs.ts'
 import { setLens } from '../../shared/lens/lens.ts'
 import ReadPage from '../readings/ReadPage.tsx'
 import YearAheadPage from '../yearahead/YearAheadPage.tsx'
 import ShortPage from './ShortPage.tsx'
 
-vi.mock('../../shared/useInSteps.ts', () => import('../../shared/atOnce.ts'))
+vi.mock('../../core/ui/useInSteps.ts', () => import('../../core/ui/atOnce.ts'))
 
 const go = vi.fn()
 beforeAll(() => {

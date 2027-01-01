@@ -1,9 +1,9 @@
 // The shapes of the words in words.ts, as types only. The Thai words import them
 // from here, so the English and Thai files don't import each other.
-import type { Pattern } from '../bazi/pattern.ts'
-import type { PillarKey } from '../bazi/pillars.ts'
-import type { Structure } from '../bazi/strength.ts'
-import type { Verdict } from '../bazi/flow.ts'
+import type { Pattern } from '../../core/fourpillars/pattern.ts'
+import type { PillarKey } from '../../core/fourpillars/pillars.ts'
+import type { Structure } from '../../core/fourpillars/strength.ts'
+import type { Verdict } from '../../core/fourpillars/flow.ts'
 import type { Branch, Element, Stem, TenGod } from '../../core/ganzhi/index.ts'
 import type { Yongsin } from './chart.types.ts'
 import type { DaeunPillar, SeunYear } from './daeun.types.ts'

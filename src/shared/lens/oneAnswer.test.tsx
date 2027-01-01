@@ -44,7 +44,7 @@ import { askTab } from '../main/tabMemory.ts'
 import { askSubject, keepSubject } from '../read/readMemory.ts'
 import { _resetLensCache, setLens, type Lens } from './lens.ts'
 
-vi.mock('../useInSteps.ts', () => import('../atOnce.ts'))
+vi.mock('../../core/ui/useInSteps.ts', () => import('../../core/ui/atOnce.ts'))
 
 beforeAll(() => {
   window.scrollTo = () => {}

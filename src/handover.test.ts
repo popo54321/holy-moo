@@ -52,3 +52,13 @@ it('a comment that sends the reader to HANDOVER names a heading it has', () => {
   expect(asked.length).toBeGreaterThan(20)
   expect([...new Set(asked)].filter((h) => !headings.includes(h))).toEqual([])
 })
+
+it('a file of src/ that a script opens or the code names is there', () => {
+  const gone = code.flatMap((e) => {
+    const file = join(e.parentPath, e.name)
+    if (!/^(src|scripts)\//.test(file)) return []
+    return [...read(file).matchAll(/(?<![\w.])\/?(src\/[\w./-]+\.(?:tsx?|css))/g)].filter((m) => !isThere(m[1])).map((m) => `${file}: ${m[1]}`)
+  })
+  // That one is a file of iztro's, whose worked examples the test uses.
+  expect(gone).toEqual(['src/arts/ziwei/ziwei.test.ts: src/star/location.ts'])
+})

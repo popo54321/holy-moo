@@ -4,7 +4,7 @@
 import type { Element, TenGod } from '../../core/ganzhi/index.ts'
 import type { Tr } from '../../i18n/lang.ts'
 import { ELEMENT_NAME } from '../bazi/lucky.ts'
-import type { Structure } from '../bazi/strength.ts'
+import type { Structure } from '../../core/fourpillars/strength.ts'
 import type { DailyArea } from '../daily.types.ts'
 
 const t = (en: string, th: string): Tr => ({ en, th })

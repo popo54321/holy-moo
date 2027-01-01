@@ -19,7 +19,7 @@ import './readings.css'
 import { READINGS_PAGE_WORDS as W } from './words.ts'
 import { goTo } from '../../core/ui/goTo.ts'
 import { Native } from '../../shared/Native.tsx'
-import { Fold } from '../../shared/answer/Fold.tsx'
+import { Fold } from '../../core/ui/answer/Fold.tsx'
 
 /** One art's full existing view. */
 function ArtView({ id, chart, name, personId }: { id: ArtId; chart: ChartResult; name?: string; personId: string }): ReactNode {

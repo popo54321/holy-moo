@@ -6,7 +6,7 @@ import type { ChartResult } from '../../chart/engine/chart.ts'
 import { STEM_INFO, type Branch, type Element, type Stem, type TenGod } from '../../core/ganzhi/index.ts'
 import { isAdult } from '../../core/time/age.ts'
 import { todayYmd } from '../../core/time/index.ts'
-import type { PillarKey } from './pillars.ts'
+import type { PillarKey } from '../../core/fourpillars/pillars.ts'
 
 export const PEOPLE = ['mother', 'father', 'siblings', 'partner', 'children'] as const
 export type PersonKey = (typeof PEOPLE)[number]

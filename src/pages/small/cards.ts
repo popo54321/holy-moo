@@ -1,5 +1,5 @@
 // The files of the small arts' cards (J98), each fetched on its own.
-import type { SmallArt, SmallCard } from '../../sections/small/registry.ts'
+import type { SmallArt, SmallCard } from './registry.ts'
 
 /** The cards fetched on this visit, so one opens at once the second time. */
 const loaded = new WeakMap<SmallArt['load'], SmallCard>()

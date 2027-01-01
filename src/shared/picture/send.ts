@@ -1,6 +1,6 @@
 // Hands a finished picture over: Android's share sheet in the app, the browser's own where it takes
 // pictures, and a download everywhere else.
-import { isNative, shareFile } from '../../install/native.ts'
+import { isNative, shareFile } from '../../core/device/native.ts'
 
 const fileOf = (blob: Blob, name: string) => new File([blob], name, { type: 'image/png' })
 

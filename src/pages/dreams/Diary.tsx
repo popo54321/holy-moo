@@ -9,7 +9,7 @@ import { deleteEntry, diaryOf, draftOf, dropDraft, keepDraft, saveEntry, useDiar
 import { activePerson, downloadPeople, personLabel, usePeople } from '../../people/people.ts'
 import { DREAMS } from '../../sections/dreams/data.ts'
 import type { Dream } from '../../sections/dreams/types.ts'
-import { Part, ShelfDetail } from '../shelf/Shelf.tsx'
+import { Part, ShelfDetail } from '../../shared/entries/Shelf.tsx'
 import { Care } from './Care.tsx'
 import { diaryDate } from './diaryDate.ts'
 import { careInDiary } from './near.ts'

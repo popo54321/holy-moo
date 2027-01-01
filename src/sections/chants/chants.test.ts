@@ -13,7 +13,7 @@ import { CHANT_GROUPS } from './types.ts'
 const THAI = /[฀-๿]/
 /** Text with the spaces and closing marks taken out, to compare chants that break lines differently. */
 const bare = (t: string) => t.replace(/[\sฯ]/g, '')
-const FILES = import.meta.glob<string>(['../pray/*.ts', '../birth/*.ts', '../../pages/**/*.{ts,tsx}', '!../../**/*.test.*'], { query: '?raw', import: 'default', eager: true })
+const FILES = import.meta.glob<string>(['../pray/*.ts', '../birth/*.ts', '../../pages/**/*.{ts,tsx}', '../../shared/entries/*.{ts,tsx}', '!../../**/*.test.*'], { query: '?raw', import: 'default', eager: true })
 
 function pairs(v: unknown, out: { en: string; th: string }[] = []): { en: string; th: string }[] {
   if (Array.isArray(v)) for (const x of v) pairs(x, out)

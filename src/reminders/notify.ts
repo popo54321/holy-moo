@@ -5,7 +5,7 @@
 // away the old one. After two weeks without opening the app they stop, so they can't pile up.
 import type { LocalNotificationsPlugin } from '@capacitor/local-notifications'
 import { Capacitor } from '@capacitor/core'
-import { isNative } from '../install/native.ts'
+import { isNative } from '../core/device/native.ts'
 import { todayYmd, type YMD } from '../core/time/index.ts'
 import { getThaiRegion } from '../shared/thaiRegion/thaiRegion.ts'
 import { pick } from '../i18n/lang.ts'

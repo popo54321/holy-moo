@@ -1,6 +1,6 @@
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
-import { TABS } from '../../app/tabs.tsx'
+import { TABS } from '../../app/tabs.ts'
 import { SECTIONS } from '../../sections/registry.ts'
 import { SectionPicture } from './pictures.tsx'
 

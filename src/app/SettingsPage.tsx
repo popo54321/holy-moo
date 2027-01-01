@@ -1,7 +1,7 @@
 // The Settings page (ROADMAP J17): the language (moved here from the header), the years (พ.ศ. or ค.ศ.), what to see
 // (the same choices as the header's pill) and the "App and updates" card.
 import { useEffect } from 'react'
-import { Chips } from '../shared/answer/Chips.tsx'
+import { Chips } from '../core/ui/answer/Chips.tsx'
 import { pick, useLang } from '../i18n/lang.ts'
 import { eraYear, useYears } from '../i18n/years.ts'
 import { useLens } from '../shared/lens/lens.ts'
@@ -11,7 +11,7 @@ import { LENS_WORDS } from '../shared/lens/words.ts'
 import AppCard, { APP_CARD_ID } from '../install/AppCard.tsx'
 import { clearAppCard, peekAppCard } from '../install/appCardAsk.ts'
 import { goTo } from '../core/ui/goTo.ts'
-import LangButtons from './LangButtons.tsx'
+import LangButtons from '../shared/LangButtons.tsx'
 import { APP_WORDS } from './words.ts'
 
 export default function SettingsPage() {

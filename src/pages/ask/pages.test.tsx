@@ -18,7 +18,7 @@ import { askPlanning, askQuestion, clearPlan } from './handoff.ts'
 import { QUESTIONS } from './questions.ts'
 import { ASK, type SubId } from './words.ts'
 
-vi.mock('../../shared/useInSteps.ts', () => import('../../shared/atOnce.ts'))
+vi.mock('../../core/ui/useInSteps.ts', () => import('../../core/ui/atOnce.ts'))
 
 const go = vi.fn<(tab: string) => void>()
 beforeEach(() => {

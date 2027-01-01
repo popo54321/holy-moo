@@ -1,5 +1,5 @@
 /* The computer layout (ROADMAP J21), 1024 px and wider, and the tablet touches. App.tsx puts
-   .layout-computer or .layout-tablet on .app (src/app/layout.ts chooses, from the same widths),
+   .layout-computer or .layout-tablet on .app (src/shared/layout.ts chooses, from the same widths),
    so phones, phones asking for the desktop site (html.phone-fix) and the Android phone app keep
    the phone layout untouched. Colours are the shared tokens in index.css (4.5:1). */
 

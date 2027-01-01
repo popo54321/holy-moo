@@ -23,7 +23,7 @@
 
 ## Home
 
-`#home` and `#today` are one page with two tabs (`src/shared/day/OneToday.tsx`): "My day" (`MyDay.tsx`) and the whole of Today. Both addresses work, and `HomePage.tsx` only opens the first tab.
+`#home` and `#today` are one page with two tabs (`src/pages/today/OneToday.tsx`): "My day" (`MyDay.tsx`) and the whole of Today. Both addresses work, and `HomePage.tsx` only opens the first tab.
 
 - **My day, from the top:** the cow's hello, the day in a sentence, money, work and love, what to wear, the hours as a graph, the good hours still to come, the next วันพระ. Then "What the others say", one fold with the rest of the card (`YourDayRows.tsx` and the reasons), the wide button to Good days, "What's on your mind?", the season, and one line about the app and its updates.
 - **Good days' button** (`AllGoodDays.tsx`) is wide and filled, and names no single matter: it opens a big section (Po, 29 December 2026). "What's on your mind?" (`OnYourMind.tsx`) opens `#ask`, a dream or a place to pray.
@@ -33,7 +33,7 @@
 - **A Wednesday birth with no time** is asked "day or night?" once (`WednesdayCard.tsx`), because the colours turn on it. The answer is kept as a guessed time.
 - **App and updates** is on Settings. Home's line calls `askAppCard()` (`src/install/appCardAsk.ts`), so Settings opens at the card.
 
-- **Where the card's facts come from:** `dayAnswer.ts`, as Today's do, with Today's saved purpose, place and hidden arts, so the two can't disagree. Words: `yourDayWords.ts` / `.th.ts` and `src/shared/day/words.ts`.
+- **Where the card's facts come from:** `dayAnswer.ts`, as Today's do, with Today's saved purpose, place and hidden arts, so the two can't disagree. Words: `yourDayWords.ts` / `.th.ts` and `myDayWords.ts`.
 - **What it says:** `dayCard.ts`, facts only.
   - `dayActs`: the best-scoring topic the arts call good gives "Do today"; the worst topic they call avoid gives "Leave for another day". Ties take turns by day of the month. When every topic is the same the lines are general. A purpose picked on Today comes first. Health is the last thing told to wait, and its line says to see a doctor as usual if ill. The lines are ordinary advice we wrote, two for each topic; they are not quoted from any art.
   - `dayHours`: the good stretches still to come (two at most), from the same `combinedSlots` as Today. Stretches under 10 minutes apart are told as one.
@@ -59,7 +59,7 @@ Until somebody's birth date is saved, every page and link shows one welcome scre
 
 ## Long sums never freeze a page
 
-`src/core/steps.ts` and `useInSteps`: `yearAheadInSteps`, `monthPlanInSteps`, `datesInSteps`; the calendar's dots use `readInSteps`. Tests that look at a whole page mock `useInSteps.ts` with `shared/atOnce.ts`. `src/core/almanac/lunarYears.ts` keeps every lunar year the calendar library works out;the library itself keeps one.
+`src/core/steps.ts` and `useInSteps`: `yearAheadInSteps`, `monthPlanInSteps`, `datesInSteps`; the calendar's dots use `readInSteps`. Tests that look at a whole page mock `useInSteps.ts` with `core/ui/atOnce.ts`. `src/core/almanac/lunarYears.ts` keeps every lunar year the calendar library works out;the library itself keeps one.
 - `useProgress` shows how far such work is. `useInSteps` runs a generator after the page has drawn, about 12 ms at a time. `readInSteps` in `calendar/gooddays/agree.ts` stops after each art and topic.
 
 ## Limits

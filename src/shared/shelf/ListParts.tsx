@@ -1,10 +1,10 @@
 // The list pages' shared parts: a small top, a search whose results come up under the box,
 // topics that start with the ones used most, and lists that start short. Shelf.tsx draws these in place of its own.
 import { useState, type ReactNode } from 'react'
-import { useLayout } from '../../app/layout.ts'
+import { useLayout } from '../layout.ts'
 import { useWords } from '../../core/text/t.ts'
 import { Cow, type CowPose } from '../../mascot/Cow.tsx'
-import { lastOpened } from '../../pages/shelf/lastOpened.ts'
+import { lastOpened } from '../entries/lastOpened.ts'
 import { ShortList } from '../main/ShortList.tsx'
 import { SHELF_NEW_WORDS } from './words.ts'
 import './shelf.css'
