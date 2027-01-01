@@ -11,7 +11,7 @@ vi.mock('../../i18n/lang.ts', async (orig) => {
   return { ...real, useLang: () => [real.getLang(), real.setLang] as const }
 })
 // Drawn to a string, so the days are read at once and not a few at a time.
-vi.mock('../../shared/useInSteps.ts', () => import('../../shared/atOnce.ts'))
+vi.mock('../../core/ui/useInSteps.ts', () => import('../../core/ui/atOnce.ts'))
 import { renderToString } from 'react-dom/server'
 import { inLang } from '../../golden/fixtures.ts'
 import GoodDaysView from './GoodDaysView.tsx'

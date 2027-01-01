@@ -6,7 +6,7 @@ import { createRoot } from 'react-dom/client'
 import { afterEach, expect, it, vi } from 'vitest'
 import { NEW_FORM } from '../chart/formState.ts'
 import { KEYS } from '../core/store/index.ts'
-import ProfilePage from './ProfilePage.tsx'
+import ProfilePage from '../pages/people/ProfilePage.tsx'
 import { _resetPeopleCache, activePerson, getPeople } from './people.ts'
 
 const Ann = { id: 'a', form: { ...NEW_FORM, name: 'Ann', date: '1994-04-15' }, updated: '2026-12-01T00:00:00.000Z' }

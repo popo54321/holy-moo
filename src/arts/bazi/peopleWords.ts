@@ -6,7 +6,7 @@ import { thaiList } from '../../i18n/thai.ts'
 import type { Element, TenGod } from '../../core/ganzhi/index.ts'
 import type { Lang } from '../../i18n/lang.ts'
 import type { ChartPerson, PersonKey } from './people.ts'
-import type { PillarKey } from './pillars.ts'
+import type { PillarKey } from '../../core/fourpillars/pillars.ts'
 
 type Two = { helps: string; costs: string }
 

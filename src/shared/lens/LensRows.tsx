@@ -1,5 +1,5 @@
 // The rows of the "What to see" list: one thing to tick, a culture with its arts, a region, the Short readings and
-// "Combine the arts". LensPanel.tsx puts them together, and so does the list with the main tradition (src/shared/day/SeeChoices.tsx).
+// "Combine the arts". LensPanel.tsx puts them together, and so does the list with the main tradition (src/shared/lens/SeeChoices.tsx).
 import { useState } from 'react'
 import type { ArtId, CultureId } from '../../arts/ids.ts'
 import { tr, pick, type Lang } from '../../i18n/lang.ts'

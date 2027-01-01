@@ -9,7 +9,7 @@ import { askText, birthLine } from '../askai/askText.ts'
 import { SendText } from '../askai/SendText.tsx'
 import { sectionText } from '../askai/sectionText.ts'
 import { ASK_AI_WORDS } from '../askai/words.ts'
-import { Sheet } from '../sheet/Sheet.tsx'
+import { Sheet } from '../../core/ui/sheet/Sheet.tsx'
 import { holderOf, partNames, partOf, withinOf, type AskEntry } from './askStore.ts'
 import { ASK_FOOT_WORDS } from './askWords.ts'
 

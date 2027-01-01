@@ -3,8 +3,8 @@
 // words. The Chinese terms stay as small grey notes or under "Details".
 import type { Element } from '../../core/ganzhi/index.ts'
 import type { Lang } from '../../i18n/lang.ts'
-import type { HelpResult } from './helping.ts'
-import type { StrengthLabel, Structure } from './strength.ts'
+import type { HelpResult } from '../../core/fourpillars/helping.ts'
+import type { StrengthLabel, Structure } from '../../core/fourpillars/strength.ts'
 import { ELEMENT_PLAIN } from './plain.ts'
 
 export interface PlainAnalysisWords {

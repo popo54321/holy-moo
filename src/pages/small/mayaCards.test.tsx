@@ -7,13 +7,13 @@ import { createRoot } from 'react-dom/client'
 import { DEFAULT_FORM } from '../../chart/formState.ts'
 import { setLang } from '../../i18n/lang.ts'
 import { chartFor } from '../../people/personChart.ts'
-import type * as FoldFile from '../../shared/answer/Fold.tsx'
+import type * as FoldFile from '../../core/ui/answer/Fold.tsx'
 import { MayaDay } from './MayaDay.tsx'
 import { MayaToday } from './MayaToday.tsx'
 import { MayaYear } from './MayaYear.tsx'
 
 // Folds are drawn open here, so the whole card is read.
-vi.mock('../../shared/answer/Fold.tsx', async (load) => {
+vi.mock('../../core/ui/answer/Fold.tsx', async (load) => {
   const { Fold } = await load<typeof FoldFile>()
   return { Fold: (p: ComponentProps<typeof Fold>) => <Fold {...p} eager /> }
 })

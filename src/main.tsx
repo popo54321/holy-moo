@@ -4,7 +4,7 @@ import './styles.ts'
 import App from './App.tsx'
 import { setUpInstall } from './install/install.ts'
 import { getLang } from './i18n/lang.ts'
-import { isNative, setUpNative } from './install/native.ts'
+import { isNative, setUpNative } from './core/device/native.ts'
 import { setUpPhoneFix } from './install/phoneFix.ts'
 
 // Before anything is drawn: the phone layout even when the phone asks for the desktop site.

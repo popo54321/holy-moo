@@ -11,7 +11,7 @@ import { BRANCHES, DESTRUCTION, PUNISHMENT, SELF_PUNISH, SIX_CLASH, SIX_COMBINE,
 import { getSolarTerms } from '../../core/almanac/solarTerms.ts'
 import type { YMD } from '../../core/time/date.ts'
 import { S, THAI_FROM } from '../../arts/thai/thai.ts'
-import { clashYears, yearClash } from '../../arts/bazi/yearClash.ts'
+import { clashYears, yearClash } from '../../core/fourpillars/yearClash.ts'
 
 /** Years the page can show. */
 export const CHONG_YEARS = { from: 1901, to: 2099 } as const

@@ -3,7 +3,7 @@
 // birth-time choices, and the copy button under the Bazi chart speaks the reader's language.
 import { afterEach, describe, expect, it } from 'vitest'
 import { box, draw, reset } from '../testing/page.tsx'
-import ProfilePage from './ProfilePage.tsx'
+import ProfilePage from '../pages/people/ProfilePage.tsx'
 import { CopyForClaudeButton } from '../arts/bazi/CopyForClaudeButton.tsx'
 import { _resetLensCache } from '../shared/lens/lens.ts'
 import { setLang, type Lang } from '../i18n/lang.ts'

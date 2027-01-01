@@ -8,7 +8,7 @@ import { box, clear, draw } from '../testing/page.tsx'
 import App from '../App.tsx'
 import { NEW_FORM } from '../chart/formState.ts'
 import { _resetPeopleCache, startWith } from '../people/people.ts'
-import { COMPUTER_MIN, TABLET_MIN, currentLayout, layoutFor } from './layout.ts'
+import { COMPUTER_MIN, TABLET_MIN, currentLayout, layoutFor } from '../shared/layout.ts'
 import { MORE_ORDER } from './places.ts'
 import { ZOOM_CLASS } from '../install/phoneFix.ts'
 

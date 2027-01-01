@@ -5,10 +5,10 @@
 // 財 = ธาตุทรัพย์, 官 = ธาตุอำนาจ, 印 = ธาตุอุปถัมภ์, 食傷 = ธาตุแสดงออก,
 // 比劫 = ธาตุเพื่อน (the same words as src/lucky/lucky.ts).
 import { ANIMAL_TH, type Element, type Stem, type TenGod } from '../../core/ganzhi/index.ts'
-import type { PatternKey } from './pattern.ts'
-import type { PillarKey } from './pillars.ts'
-import type { StrengthLabel, Structure } from './strength.ts'
-import type { Verdict } from './flow.ts'
+import type { PatternKey } from '../../core/fourpillars/pattern.ts'
+import type { PillarKey } from '../../core/fourpillars/pillars.ts'
+import type { StrengthLabel, Structure } from '../../core/fourpillars/strength.ts'
+import type { Verdict } from '../../core/fourpillars/flow.ts'
 import { thaiList, thaiYear } from '../../i18n/thai.ts'
 import type { BaziWords, Nature, Polarity, RelFacts, SeasonState, WayPicked, YearTurn } from './words.types.ts'
 

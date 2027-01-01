@@ -4,11 +4,11 @@ import { act } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { setLang } from '../i18n/lang.ts'
-import { ANDROID_GET_PAGE } from './android.ts'
+import { ANDROID_GET_PAGE } from '../core/device/android.ts'
 import { INSTALL_WORDS } from './words.ts'
 
 const phone = vi.hoisted(() => ({ native: true, version: '2.1.0', saved: 0, asked: 0 }))
-vi.mock('./native.ts', async (load) => ({ ...(await load<typeof import('./native.ts')>()), isNative: () => phone.native }))
+vi.mock('../core/device/native.ts', async (load) => ({ ...(await load<typeof import('../core/device/native.ts')>()), isNative: () => phone.native }))
 vi.mock('./updates.ts', async (load) => ({ ...(await load<typeof import('./updates.ts')>()), BUILD: { time: '', commit: '', build: '20261220T000000-aaaaaaa' } }))
 vi.mock('../people/people.ts', async (load) => ({ ...(await load<typeof import('../people/people.ts')>()), downloadPeople: () => void phone.saved++ }))
 vi.mock('@capacitor/app', () => ({ App: { getInfo: async () => ({ version: phone.version }), addListener: () => {} } }))

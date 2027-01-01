@@ -1,6 +1,6 @@
 // A part of the app that failed to load: how to know it, and fetching good files. The errors are the
 // browser's own, so the words differ by browser (Chrome, Firefox, Safari, and Vite's for style sheets).
-import { isNative } from './native.ts'
+import { isNative } from '../core/device/native.ts'
 
 /** True for the browser's "could not load that part of the app" errors. */
 export function isMissingFileError(e: unknown): boolean {

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { chartPairs, findFrames, fullPunishments, interact, PAIR_KINDS, pairRelations, parseChart, parsePillar, tenGod, type Branch, type Pillar } from '.'
-import { natalInteractions } from '../../arts/bazi/natal.ts'
-import type { PillarKey, SimplePillar } from '../../arts/bazi/pillars.ts'
+import { natalInteractions } from '../fourpillars/natal.ts'
+import type { PillarKey, SimplePillar } from '../fourpillars/pillars.ts'
 import { relationsOf } from '../../arts/saju/relations.ts'
 import { tenGod as exportTenGod } from '../../arts/bazi/claude/derive.ts'
 

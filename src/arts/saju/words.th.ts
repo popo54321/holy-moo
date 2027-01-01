@@ -2,9 +2,9 @@
 // Korean terms stay in Hangul and Hanja in the detailed reading, as in English;
 // plain mode is everyday Thai with no foreign script.
 import { thaiList, thaiYear } from '../../i18n/thai.ts'
-import type { PillarKey } from '../bazi/pillars.ts'
-import type { Structure } from '../bazi/strength.ts'
-import type { Verdict } from '../bazi/flow.ts'
+import type { PillarKey } from '../../core/fourpillars/pillars.ts'
+import type { Structure } from '../../core/fourpillars/strength.ts'
+import type { Verdict } from '../../core/fourpillars/flow.ts'
 import { STEM_INFO, type Branch, type Element, type Stem, type TenGod } from '../../core/ganzhi/index.ts'
 import { BRANCH_TTI, GROUP_KO, elKo, godKo, gzKo, stageKo } from './korean.ts'
 import type { FlowLink, RelationKo, SajuRelation } from './relations.ts'

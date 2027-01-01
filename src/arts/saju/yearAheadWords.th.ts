@@ -1,7 +1,7 @@
 // Korean Saju's Year ahead words in Thai (see yearAheadWords.ts).
 import { MONTHS_TH } from '../../i18n/dates.ts'
 import { thaiList as list } from '../../i18n/thai.ts'
-import type { Verdict } from '../bazi/flow.ts'
+import type { Verdict } from '../../core/fourpillars/flow.ts'
 import type { Samjae } from './sinsal.ts'
 import { TH as SAJU_TH } from './words.th.ts'
 import type { SajuFlowFacts, SajuYaWords } from './yearAheadWords.ts'

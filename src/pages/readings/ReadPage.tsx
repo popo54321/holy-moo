@@ -3,7 +3,7 @@
 // card of main results, with each art's full reading one tap away; then lucky colours,
 // life periods and the small arts (เลข ๗ ตัว, the Maya day), each folded up. With several cultures
 // a row of links jumps to each; "Using your elements" sits under the Chinese card (ROADMAP J47).
-import ReadNew from '../../shared/read/ReadNew.tsx'
+import ReadNew from './ReadNew.tsx'
 import '../../chart/chart.css'
 import '../../people/people.css'
 import './readings.css'

@@ -2,15 +2,15 @@
 // by the person's own chart (useful elements and clashes), and picks its best hours. Good days (goodDays.ts)
 // and the calendar's day page (dayPage.ts) read it.
 import { BRANCHES, BRANCH_INFO, STEM_INFO, clashes, type Branch, type Stem } from '../../core/ganzhi/index.ts'
-import type { SimplePillar } from './pillars.ts'
-import { STRUCTURE_OF, type StrengthResult } from './strength.ts'
-import { meetPillar } from './flow.ts'
+import type { SimplePillar } from '../../core/fourpillars/pillars.ts'
+import { STRUCTURE_OF, type StrengthResult } from '../../core/fourpillars/strength.ts'
+import { meetPillar } from '../../core/fourpillars/flow.ts'
 import type { Almanac, AlmanacHour } from '../../core/almanac/almanac.ts'
 import type { Purpose } from '../../calendar/purposes.ts'
 import type { SlotRating } from '../../core/tone/index.ts'
 import { dayRules } from './dayTaboos.ts'
 import type { ChineseDayFacts } from './goodDaysWords.ts'
-import { yearClash } from './yearClash.ts'
+import { yearClash } from '../../core/fourpillars/yearClash.ts'
 
 interface DayRating {
   /** -99 on a day that is ruled out. */

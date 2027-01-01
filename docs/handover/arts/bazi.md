@@ -4,7 +4,7 @@ Code: `src/arts/bazi/`, `src/core/almanac/` (黃曆; also run by `node scripts/c
 
 ## The helping element
 
-`helpingElement` in `src/arts/bazi/helping.ts`, kept on every chart as `analysis.help`. It has the same fields as the old `analysis.strength` and more: `roots`, `settledBy`, `chart` (`ordinary`, `follow`, `self`), `climate`, `other` (the second way to read the chart) and `before` (the first element by points alone).
+`helpingElement` in `src/core/fourpillars/helping.ts`, kept on every chart as `analysis.help`. It has the same fields as the old `analysis.strength` and more: `roots`, `settledBy`, `chart` (`ordinary`, `follow`, `self`), `climate`, `other` (the second way to read the chart) and `before` (the first element by points alone).
 - **Bazi and every shared page read `analysis.help`. Only Korean Saju reads `analysis.strength`**, which is still the points alone, and only Saju calls `assessPillar`. `helping.test.ts` fails if another file does either. So changes to Bazi can't move Saju.
 - Points between 40% and 60%: roots decide. From 3 strong, under 2 weak, in between the season. A birth month that feeds the Day Master counts as a strong root. That is our addition: without it, 甲申 丙子 乙酉 丙戌 (滴天髓闡微) would be called weak and sent more Water in midwinter.
 - A follow chart leads with its strongest side only when nothing supports it and the birth hour is known. One helper or a hidden root gives `other`, and the ordinary reading stays first. When money, rank and output are within 10 points, the one in season leads, or else money, then rank (從象, 從勢). Output charts take output then money, and support harms them most (順局). `self` charts go against both rank and money (從旺).
@@ -23,7 +23,7 @@ Code: `src/arts/bazi/`, `src/core/almanac/` (黃曆; also run by `node scripts/c
 - `luckNow.ts` finds the ten-year stretch by its start date; use it, never the year alone. Labels run "2021 to 2031".
 - `pattern.ts` has the blade pattern for yang stems only (戊 己 in 巳 午 stay Resource). Kui Gang is 庚辰 庚戌 壬辰 戊戌, without 壬戌. Golden God is a 甲 day with the hours 乙丑 己巳 癸酉.
 - `starBranches` in `stars.ts` gives the branches of a star for a birth, for any coming year or day. Use it for nobleman, 桃花, 驛馬 and the rest; don't copy the tables.
-  - `arts/bazi/pillars.ts`: `simplePillars(chart)` gives the bare pillars.
+  - `core/fourpillars/pillars.ts`: `simplePillars(chart)` gives the bare pillars.
 - `HelpChangeNote.tsx` tells people last saved before 22 December 2026 that their first element changed. It can go in a few months; keep its key's name in the list.
 
 ## Years, months and "when"

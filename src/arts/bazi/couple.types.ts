@@ -1,7 +1,7 @@
 // What a couple's years are told from (couple.ts), as types only, so the words don't import the sums.
 import type { Branch } from '../../core/ganzhi/index.ts'
 import type { BrideMonth } from './brideMonths.ts'
-import type { Verdict } from './flow.ts'
+import type { Verdict } from '../../core/fourpillars/flow.ts'
 
 export interface CoupleYear {
   year: number

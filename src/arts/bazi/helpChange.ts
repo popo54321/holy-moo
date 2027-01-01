@@ -1,7 +1,7 @@
 // Whether a person's first helping element changed with J81, why, and who has been told
 // (HelpChangeNote.tsx).
 import { KEYS, createStore, readJson, writeJson } from '../../core/store/index.ts'
-import type { HelpResult } from './helping.ts'
+import type { HelpResult } from '../../core/fourpillars/helping.ts'
 
 export type Why = 'cold' | 'hot' | 'follow' | 'self' | 'strong' | 'weak'
 

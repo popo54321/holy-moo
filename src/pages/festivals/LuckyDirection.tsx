@@ -5,7 +5,7 @@ import { yearIn } from '../../i18n/years.ts'
 import { useWords } from '../../core/text/t.ts'
 import { ON_TARGET, luckyDirection, turnTo } from '../../sections/festivals/luckyDirection.ts'
 import { useCompass } from '../compass/useCompass.ts'
-import { Part } from '../shelf/Shelf.tsx'
+import { Part } from '../../shared/entries/Shelf.tsx'
 import { LUCKY_DIRECTION_WORDS } from './luckyDirectionWords.ts'
 import './luckyDirection.css'
 

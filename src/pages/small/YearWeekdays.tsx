@@ -4,10 +4,10 @@ import { shortDate } from '../../i18n/dates.ts'
 import { pick, useLang } from '../../i18n/lang.ts'
 import { isGood, YEAR_DAYS, yearOn, yearWeekdays, type YearWeekdays as Year } from '../../sections/small/yearWeekdays.ts'
 import { YEAR_WEEKDAYS_SOURCES, YEAR_WEEKDAYS_WORDS } from '../../sections/small/yearWeekdaysWords.ts'
-import { Fold } from '../../shared/answer/Fold.tsx'
+import { Fold } from '../../core/ui/answer/Fold.tsx'
 import { AskAi } from '../../shared/askai/AskAi.tsx'
 import { SharePicture } from '../../shared/picture/SharePicture.tsx'
-import { Sources } from '../shelf/Shelf.tsx'
+import { Sources } from '../../shared/entries/Shelf.tsx'
 import './small.css'
 
 function Four({ year }: { year: Year }) {

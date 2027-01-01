@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import { computeChart } from '../../chart/engine/chart.ts'
-import { assessPillar, flowYears } from './flow.ts'
+import { assessPillar, flowYears } from '../../core/fourpillars/flow.ts'
 import { PLAIN_LUCK, plainFacts } from './plainLuck.ts'
-import { simplePillars } from './pillars.ts'
+import { simplePillars } from '../../core/fourpillars/pillars.ts'
 
 const chart = computeChart({ useTrueSolarTime: false, ziHourRule: 'next-day', date: { year: 1994, month: 4, day: 15 }, time: { hour: 9, minute: 31 }, timeZone: 'Asia/Bangkok', longitude: 100.5, gender: 'male' })
 const simple = simplePillars(chart)

@@ -1,7 +1,7 @@
 // "Ask AI one question", the first card on the Export page (ROADMAP J96): a subject, a time, and a
 // short text to paste into an AI chat, shown in full before it is copied. oneQuestion.ts writes it.
 import { useId, useMemo, useState } from 'react'
-import { Chips } from '../../shared/answer/Chips.tsx'
+import { Chips } from '../../core/ui/answer/Chips.tsx'
 import { useNameEntry } from '../../arts/personData.ts'
 import { useWords } from '../../core/text/index.ts'
 import { useLang } from '../../i18n/lang.ts'
@@ -13,14 +13,14 @@ import { SendText } from '../../shared/askai/SendText.tsx'
 import { ASK_AI_WORDS } from '../../shared/askai/words.ts'
 import { useLens } from '../../shared/lens/lens.ts'
 import { useTradition } from '../../shared/tradition.ts'
-import { useInSteps } from '../../shared/useInSteps.ts'
+import { useInSteps } from '../../core/ui/useInSteps.ts'
 import { subjectReader, SUBJECTS, type SubjectId } from '../../systems/subjects.ts'
 import { SUBJECT_WORDS } from '../../systems/subjectWords.ts'
 import { load } from '../today/dayParts.ts'
 import { oneQuestionSteps, oneQuestionText, QUESTION_MAX, TIMES, type TimeId } from './oneQuestion.ts'
 import { ONE_QUESTION_WORDS } from './oneQuestionWords.ts'
 import '../../people/people.css'
-import '../../shared/answer/answer.css'
+import '../../core/ui/answer/answer.css'
 
 export default function OneQuestion({ who }: { who: PersonResult }) {
   const w = useWords(ONE_QUESTION_WORDS)

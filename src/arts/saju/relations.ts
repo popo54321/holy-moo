@@ -2,7 +2,7 @@
 // (relationsOf), and how an outside pillar (a 대운 or 세운) meets the natal pillars. The pair tables
 // and finders are the shared ones in core/ganzhi; only the words and the order are Saju's own.
 import { WONJIN, chartPairs, findFrames, fullPunishments, pairKey, type Branch, type PairKind } from '../../core/ganzhi/index.ts'
-import type { PillarKey, SimplePillar } from '../bazi/pillars.ts'
+import type { PillarKey, SimplePillar } from '../../core/fourpillars/pillars.ts'
 
 export type RelationKo = '천간합' | '천간충' | '육합' | '충' | '형' | '자형' | '파' | '해' | '원진' | '삼합' | '반합' | '방합' | '삼형'
 export interface SajuRelation {

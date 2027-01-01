@@ -4,8 +4,8 @@ import { dayPillar } from '../../core/lunisolar/index.ts'
 import { addDays } from '../../core/time/index.ts'
 import { PURPOSES } from '../../calendar/purposes.ts'
 import { rateDay } from './rateDay.ts'
-import { analyseChart } from './analysis.ts'
-import type { SimplePillar } from './pillars.ts'
+import { analyseChart } from '../../core/fourpillars/analysis.ts'
+import type { SimplePillar } from '../../core/fourpillars/pillars.ts'
 
 const testPerson: SimplePillar[] = [
   { key: 'year', stem: '甲', branch: '戌' },

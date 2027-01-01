@@ -8,7 +8,7 @@ import { INSTALL_WORDS } from './words.ts'
 import { setLang } from '../i18n/lang.ts'
 
 const saved = vi.hoisted(() => vi.fn())
-vi.mock('./native.ts', async (load) => ({ ...(await load<typeof import('./native.ts')>()), isNative: () => true }))
+vi.mock('../core/device/native.ts', async (load) => ({ ...(await load<typeof import('../core/device/native.ts')>()), isNative: () => true }))
 vi.mock('./androidUpdate.ts', () => ({ nativeUpdateState: () => ({ state: 'needsApk', progress: null }), onNativeUpdate: () => () => {}, takeUpdatedNote: () => false }))
 vi.mock('../people/people.ts', async (load) => ({ ...(await load<typeof import('../people/people.ts')>()), downloadPeople: saved }))
 

@@ -4,7 +4,7 @@ import { gdPerson } from '../../calendar/gooddays/person.ts'
 import { computeChart } from '../../chart/engine/chart.ts'
 import { MATCH_PAGE_WORDS } from '../../pages/match/words.ts'
 import { charmed, coupleFacts } from './couple.ts'
-import { meetYear } from './flow.ts'
+import { meetYear } from '../../core/fourpillars/flow.ts'
 import { baziMatch } from './match.ts'
 
 const today = new Date('2026-12-22T05:00:00Z')

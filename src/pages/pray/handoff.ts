@@ -1,6 +1,6 @@
 // A place another page asks Places to pray to open with (the ปีชง and birthday pages' links): an id
 // from src/sections/pray/data.ts.
-import { makeAsk } from '../../shared/makeAsk.ts'
+import { makeAsk } from '../../core/ui/makeAsk.ts'
 
 const { ask, peek: peekPlaceAsk, clear: clearPlaceAsk } = makeAsk<string>()
 export { ask as askPlace, peekPlaceAsk, clearPlaceAsk }

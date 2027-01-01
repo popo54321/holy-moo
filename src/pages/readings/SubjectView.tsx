@@ -1,7 +1,7 @@
 // The Readings page by subject (ROADMAP J37): love, work, money, health or family, answer first. With
 // "Combine the arts" on (or one art chosen) one answer stands at the top; otherwise each art answers
 // on its own. The sentences come from src/systems/subjects.ts, with each art's reasons behind "Why".
-import { Chips } from '../../shared/answer/Chips.tsx'
+import { Chips } from '../../core/ui/answer/Chips.tsx'
 import { yearsFor } from '../../i18n/yearText.ts'
 import { useEffect, useMemo, useState } from 'react'
 import type { ChartResult } from '../../chart/engine/chart.ts'
@@ -13,7 +13,7 @@ import { andList } from '../../core/text/index.ts'
 import { monthYear } from '../../i18n/dates.ts'
 import { pick, useLang } from '../../i18n/lang.ts'
 import { thaiList } from '../../i18n/thai.ts'
-import { Fold } from '../../shared/answer/Fold.tsx'
+import { Fold } from '../../core/ui/answer/Fold.tsx'
 import { EachOnItsOwn } from '../../shared/lens/LensSwitch.tsx'
 import { useLens } from '../../shared/lens/lens.ts'
 import { useTradition } from '../../shared/tradition.ts'
@@ -26,7 +26,7 @@ import { yearAhead, type YearAhead } from '../../yearahead/yearAhead.ts'
 import { askGoodDays } from '../gooddays/handoff.ts'
 import { AskAi } from '../../shared/askai/AskAi.tsx'
 import { READ_WORDS } from '../../shared/read/words.ts'
-import { OtherSubject } from '../../shared/read/OtherSubject.tsx'
+import { OtherSubject } from './OtherSubject.tsx'
 import './subjects.css'
 
 interface SubjectViewProps {

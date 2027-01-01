@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { ANDROID_PACKAGE } from './android.ts'
+import { ANDROID_PACKAGE } from '../core/device/android.ts'
 import { CHANGELOG } from './changelog.ts'
 import { appKind, buildDate, checkForUpdate, type BuildStamp } from './updates.ts'
 

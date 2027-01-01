@@ -8,7 +8,7 @@
 import { search, searchIndex, type SearchIndex, type SearchOptions } from '../../core/text/search.ts'
 import { DEITIES, DEITY_IDS, deitiesOf } from '../../sections/pray/deities.ts'
 import { COUNTRIES, COUNTRY_TABLE } from '../../sections/pray/countries.ts'
-import { alsoCalled } from '../../shared/shelf/provinces.ts'
+import { alsoCalled } from '../../sections/pray/provinces.ts'
 import { PRAY_WISHES, type Place, type PlaceKind, type PrayWish } from '../../sections/pray/types.ts'
 
 /** How people say what they want to ask for. */

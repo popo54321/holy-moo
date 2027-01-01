@@ -21,7 +21,7 @@ import { DAILY_WORDS } from './dailyWords.ts'
 import type { AreaLevel } from './dailyWords.types.ts'
 import type { Saved } from './dayParts.ts'
 import TodayPage from './TodayPage.tsx'
-import MyDay from '../../shared/day/MyDay.tsx'
+import MyDay from './MyDay.tsx'
 
 const saved: Saved = { purpose: 'any', place: 'bangkok', waking: false, hidden: [] }
 type Who = Parameters<typeof dayAnswer>[0]['who']

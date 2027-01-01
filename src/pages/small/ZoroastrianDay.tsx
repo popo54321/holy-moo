@@ -8,7 +8,7 @@ import DateField from '../../core/ui/DateField.tsx'
 import type { Person } from '../../people/people.ts'
 import { ZORO_CALENDARS, ZORO_DAYS, ZORO_SOURCES, zoroDay, type ZoroCalendar } from '../../sections/small/zoroastrian.ts'
 import { AskAi } from '../../shared/askai/AskAi.tsx'
-import { Fold } from '../../shared/answer/Fold.tsx'
+import { Fold } from '../../core/ui/answer/Fold.tsx'
 import { SmallAbout } from './SmallAbout.tsx'
 import './small.css'
 

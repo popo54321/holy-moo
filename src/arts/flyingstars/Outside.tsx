@@ -8,7 +8,7 @@ import { OUTSIDE_KINDS, type OutsideKind } from './home.types.ts'
 import { outsideFacts, outsideWish, toggleOutside } from './place.ts'
 import { PLACE_WORDS } from './placeWords.ts'
 import { FLYINGSTARS_WORDS } from './words.ts'
-import { Chips } from '../../shared/answer/Chips.tsx'
+import { Chips } from '../../core/ui/answer/Chips.tsx'
 import { AskAi } from '../../shared/askai/AskAi.tsx'
 import { cap } from '../../core/text/index.ts'
 

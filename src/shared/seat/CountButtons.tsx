@@ -2,7 +2,7 @@
 // one that goes with their birth details, and the choice is for this look only.
 import type { Count } from '../../core/tibetan/seat.ts'
 import { pick, useLang } from '../../i18n/lang.ts'
-import { Chips } from '../answer/Chips.tsx'
+import { Chips } from '../../core/ui/answer/Chips.tsx'
 import { COUNT_WORDS } from './countWords.ts'
 import './seat.css'
 

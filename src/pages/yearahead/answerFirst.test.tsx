@@ -13,7 +13,7 @@ import { _resetPeopleCache } from '../../people/people.ts'
 import { setTradition } from '../../shared/tradition.ts'
 import { _resetLensCache } from '../../shared/lens/lens.ts'
 
-vi.mock('../../shared/useInSteps.ts', () => import('../../shared/atOnce.ts'))
+vi.mock('../../core/ui/useInSteps.ts', () => import('../../core/ui/atOnce.ts'))
 
 afterEach(reset)
 

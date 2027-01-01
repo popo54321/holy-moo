@@ -177,7 +177,7 @@ fieldset { min-width: 0; }
   gap: 0.5rem;
 }
 
-/* Back to the top (shared/BackToTop.tsx): phones only, bottom right, just above the
+/* Back to the top (app/BackToTop.tsx): phones only, bottom right, just above the
    bottom bar, so clear of the home bar on an iPhone and the gesture bar on Android. */
 .to-top {
   display: none;

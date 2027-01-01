@@ -4,7 +4,7 @@
 import { STEM_CLASH, STEM_COMBINE, pairKey, tenGod, type Element, type TenGod } from '../../core/ganzhi/index.ts'
 import { charmed, coupleNow } from './couple.ts'
 import { COUPLE_WORDS } from './coupleWords.ts'
-import { weightedPoints } from './strength.ts'
+import { weightedPoints } from '../../core/fourpillars/strength.ts'
 import { tr, pick, type Lang } from '../../i18n/lang.ts'
 import { baziMatchNames } from './matchNames.ts'
 import { MATCH_WORDS } from '../../match/words.ts'

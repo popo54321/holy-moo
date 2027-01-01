@@ -9,8 +9,8 @@ import { CowFace } from '../mascot/Cow.tsx'
 import { moreTabs, placeOf, PLACES } from './places.ts'
 import PersonAvatar from './PersonAvatar.tsx'
 import { APP_WORDS } from './words.ts'
-import { grouped, ON_TOP } from '../shared/day/moreGroups.ts'
-import { DAY_WORDS } from '../shared/day/words.ts'
+import { grouped, ON_TOP } from './moreGroups.ts'
+import { MORE_WORDS } from './moreWords.ts'
 
 interface SideBarProps {
   tab: string
@@ -21,7 +21,7 @@ interface SideBarProps {
 export default function SideBar({ tab, tabs, go }: SideBarProps) {
   const [lang] = useLang()
   const w = pick(APP_WORDS, lang)
-  const dw = pick(DAY_WORDS, lang)
+  const dw = pick(MORE_WORDS, lang)
   const here = placeOf(tab)?.id
   // The list can be longer than the window: the marked page stays in view.
   const nav = useRef<HTMLElement>(null)

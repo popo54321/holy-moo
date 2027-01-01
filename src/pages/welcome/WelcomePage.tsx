@@ -4,8 +4,8 @@
 // anyone who gave only a date (J117). Then it asks which traditions to see (Po, 25 December 2026), unless
 // that was chosen before. Nobody is saved until the last button, so no page shows in between.
 import { useEffect, useRef, useState } from 'react'
-import { useBackCloses } from '../../app/back.ts'
-import LangButtons from '../../app/LangButtons.tsx'
+import { useBackCloses } from '../../core/ui/back.ts'
+import LangButtons from '../../shared/LangButtons.tsx'
 import { BirthDate, BirthName, BirthPlace, BirthSex, BirthTime, type Given } from '../../chart/BirthFields.tsx'
 import { formToInput, type FormState } from '../../chart/formState.ts'
 import { useWords } from '../../core/text/t.ts'
@@ -18,7 +18,7 @@ import '../../chart/chart.css'
 import '../../people/people.css'
 import './welcome.css'
 import { WELCOME_WORDS } from './words.ts'
-import { ChooseMain } from '../../shared/day/ChooseMain.tsx'
+import { ChooseMain } from './ChooseMain.tsx'
 
 /** Why the time zone or map position typed by hand can't be used, in the reader's words. */
 function placeProblem(form: FormState): string | undefined {

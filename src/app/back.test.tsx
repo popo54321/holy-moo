@@ -5,14 +5,14 @@
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest'
 import { act, useState } from 'react'
 import { box, draw } from '../testing/page.tsx'
-import { backStep, depthOf, depthState, panelsIn, panelsMoved, useBackCloses } from './back.ts'
+import { backStep, depthOf, depthState, panelsIn, panelsMoved, useBackCloses } from '../core/ui/back.ts'
 import { initialOf } from './initial.ts'
 import { NEW_FORM } from '../chart/formState.ts'
 import { _resetPeopleCache, startWith } from '../people/people.ts'
 import { MORE_ORDER, moreTabs, placeOf } from './places.ts'
 
 const native = vi.hoisted(() => ({ on: false, back: null as null | (() => void), exit: vi.fn() }))
-vi.mock('../install/native.ts', async (load) => ({ ...(await load<typeof import('../install/native.ts')>()), isNative: () => native.on }))
+vi.mock('../core/device/native.ts', async (load) => ({ ...(await load<typeof import('../core/device/native.ts')>()), isNative: () => native.on }))
 vi.mock('@capacitor/app', () => ({
   App: {
     addListener: async (event: string, fn: () => void) => {

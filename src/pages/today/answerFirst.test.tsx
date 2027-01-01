@@ -11,7 +11,7 @@ import { TEST_PERSON, box, draw, reset, savePeople } from '../../testing/page.ts
 import TodayPage from './TodayPage.tsx'
 import { _resetPeopleCache } from '../../people/people.ts'
 import { _resetLensCache } from '../../shared/lens/lens.ts'
-import { closeNewestPanel } from '../../app/back.ts'
+import { closeNewestPanel } from '../../core/ui/back.ts'
 import { KEYS } from '../../core/store/keys.ts'
 
 afterEach(reset)

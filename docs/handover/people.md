@@ -20,7 +20,7 @@ One person for every page: the avatar in the header sets `activeId` in `bazi.peo
 **Town search** (`src/chart/engine/places.ts`). The letters typed decide the language asked (the service finds Thai letters only with `language=th`); each town's name in the other language comes from a second request by its number. A place keeps `name` in English and may have `th`; show it with `placeNameIn(place, lang)` or `placeLabel`. Known towns: `BUILT_IN_PLACES`, `thaiTowns.ts` (77 provinces and holiday towns, with short names such as โคราช) and `worldTowns.ts` (654 towns, 16.5 KB zipped, its own file, loaded when the box is first touched). They answer alone when the service can't be reached or takes over 8 seconds, and the box says so. The service gets the letters typed or a town's number, a language, a count and a format: no birth details, name, saved place, cookie or referrer. `places.test.ts` holds this.
 
 - An empty person beside a real one (after "Add person") still gives pages their "enter birth details" state, so those words stay.
-- `src/people/OpenPeopleFile.tsx` (button and message) and `src/app/LangButtons.tsx` serve the welcome screen, Birth details and Settings.
+- `src/people/OpenPeopleFile.tsx` (button and message) and `src/shared/LangButtons.tsx` serve the welcome screen, Birth details and Settings.
 
 ## What people type in
 

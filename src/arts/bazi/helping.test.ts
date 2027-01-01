@@ -5,11 +5,11 @@ import { describe, expect, it } from 'vitest'
 import { computeChart, type ChartInput } from '../../chart/engine/chart.ts'
 import { splitGanZhi, type Branch, type Element, type Stem } from '../../core/ganzhi/index.ts'
 import { plainProblems } from '../../reading/plainCheck.ts'
-import { meetMonth, meetPillar, meetYear, nextGoodYear, stretchOfYear } from './flow.ts'
-import { helpingElement } from './helping.ts'
+import { meetMonth, meetPillar, meetYear, nextGoodYear, stretchOfYear } from '../../core/fourpillars/flow.ts'
+import { helpingElement } from '../../core/fourpillars/helping.ts'
 import { chineseLuck } from './lucky.ts'
 import { PLAIN_LUCK, plainFacts } from './plainLuck.ts'
-import { simplePillars, type SimplePillar } from './pillars.ts'
+import { simplePillars, type SimplePillar } from '../../core/fourpillars/pillars.ts'
 import { baziReading } from './reading.ts'
 
 const today = new Date('2026-12-22T05:00:00Z')
@@ -207,7 +207,7 @@ describe('Bazi and Korean Saju keep apart', () => {
     const src = join(import.meta.dirname, '../..')
     const wrong = files(src).filter((f) => {
       const path = f.slice(src.length + 1).replaceAll('\\', '/')
-      if (path.startsWith('arts/saju/') || path === 'arts/bazi/flow.ts') return false
+      if (path.startsWith('arts/saju/') || path === 'core/fourpillars/flow.ts') return false
       return /\bassessPillar\b|\banalysis\.strength\b/.test(readFileSync(f, 'utf8'))
     })
     expect(wrong).toEqual([])

@@ -2,7 +2,7 @@
 // reading's Thai word set (words.th.ts) and the plain words from PLAIN_LUCK.
 import { thaiList as list } from '../../i18n/thai.ts'
 import { areasOf } from './areas.ts'
-import type { Verdict } from './flow.ts'
+import type { Verdict } from '../../core/fourpillars/flow.ts'
 import { BEHIND, PLAIN_LUCK, type PlainFacts } from './plainLuck.ts'
 import { splitAreas, type BaziYaWords } from './yearAheadWords.ts'
 import { TH as BAZI_TH } from './words.th.ts'

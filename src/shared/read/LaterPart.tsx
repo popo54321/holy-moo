@@ -1,7 +1,7 @@
 // A part of a long shelf page: closed to its title.
 import type { ComponentProps } from 'react'
-import { Part } from '../../pages/shelf/Shelf.tsx'
-import { Fold } from '../answer/Fold.tsx'
+import { Part } from '../entries/Shelf.tsx'
+import { Fold } from '../../core/ui/answer/Fold.tsx'
 import './read.css'
 
 export function LaterPart(props: ComponentProps<typeof Part>) {

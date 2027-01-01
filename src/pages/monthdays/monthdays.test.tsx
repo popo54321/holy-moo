@@ -13,7 +13,7 @@ import { clearGoodDaysAsk, peekGoodDaysAsk } from '../gooddays/handoff.ts'
 import MonthDaysPage from './MonthDaysPage.tsx'
 import { MONTH_PURPOSES, kalaDates, monthList } from './monthList.ts'
 
-vi.mock('../../shared/useInSteps.ts', () => import('../../shared/atOnce.ts'))
+vi.mock('../../core/ui/useInSteps.ts', () => import('../../core/ui/atOnce.ts'))
 
 let went = ''
 beforeAll(() => {

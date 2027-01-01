@@ -2,7 +2,7 @@
 // the old Chinese book apart, the chosen tradition first or alone. One calm line says when a mole
 // is a doctor's business. The data is in src/sections/signs/moles.ts.
 import { useEffect, useRef, useState, type MouseEvent } from 'react'
-import { Chips } from '../../shared/answer/Chips.tsx'
+import { Chips } from '../../core/ui/answer/Chips.tsx'
 import { pick, useLang } from '../../i18n/lang.ts'
 import { useWords } from '../../core/text/t.ts'
 import { MOLES, MOLE_BOOKS, MOLE_DOCTOR, MOLE_SOURCES, moleById, nearestMole, type MolePlace, type MoleReading } from '../../sections/signs/moles.ts'
@@ -11,12 +11,12 @@ import { useCultureFilter } from '../../shared/lens/useCultureFilter.ts'
 import { useFollowed } from '../../shared/lens/customs.ts'
 import { useWorld } from '../../shared/lens/useWorld.ts'
 import { SIGNS_WORLD } from '../../sections/world.ts'
-import { useFolds } from '../shelf/useFolds.ts'
-import { WorldFold } from '../shelf/WorldFold.tsx'
+import { useFolds } from '../../shared/entries/useFolds.ts'
+import { WorldFold } from '../../shared/entries/WorldFold.tsx'
 import LensNote from '../../shared/lens/LensNote.tsx'
-import { Fold } from '../../shared/answer/Fold.tsx'
-import { Part, Sources } from '../shelf/Shelf.tsx'
-import { SHELF_WORDS } from '../shelf/words.ts'
+import { Fold } from '../../core/ui/answer/Fold.tsx'
+import { Part, Sources } from '../../shared/entries/Shelf.tsx'
+import { SHELF_WORDS } from '../../shared/entries/words.ts'
 import { SIGNS_WORDS } from './words.ts'
 
 const HEIGHT = { face: 280, body: 420 } as const

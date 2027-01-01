@@ -19,9 +19,9 @@ It is built with Vite, React and TypeScript. The live site is https://popo54321.
 
 ## Where it stands now
 
-As of 29 December 2026:
+As of 1 January 2027:
 
-- **Live:** the web app was last changed by #239 on 29 December.
+- **Live:** the web app was last changed by #243 on 1 January 2027, in its code only. What people see last changed with #239 on 29 December.
 - **Android:** version 2.2.1 came out on 25 December (release `android-v2.2.1`). It must be installed by hand once, over the old app. After that most updates arrive by themselves (#229, #138).
 - **Contents:** thirteen arts, 25 short readings, and sections for charms, places, chants, dreams, signs, the home, festivals, numbers, a compass, reminders and wallpaper (`README.md`).
 - **Work waiting:** nothing. The friendlier version went live on 29 December (#238). Jobs J1 to J126 are done and the job board is empty. Three questions are open for Po (`docs/prototype-six-testers.md`). Of 230, 224 were merged and 6 were closed without merging.
@@ -38,6 +38,20 @@ As of 29 December 2026:
 ## Latest changes
 
 Newest first. Every pull request or push adds an entry here, with what was asked, added, changed, removed and kept, the decisions and their reasons, and what was and wasn't checked.
+
+### 2027-01-01: The code in four layers
+
+- **Asked for (Po):** look at the app as a software architect would, give it the best code structure, refactor and polish the code, "while front end stay exactly the same" (#243).
+- **Found:** the code was already tidy inside each file, with no unused code and almost nothing written twice. The fault was between the folders: 104 imports went the wrong way, from shared parts and section data up into the pages.
+- **Changed:**
+  - `src/` has four layers, lowest first: ground, knowledge, pages, shell. A file may use its own layer and those below it (`HANDOVER.md`, "Folders, and who may import whom").
+  - About 100 files moved. A part that only one page draws now lives with that page. Plain controls are in `src/core/ui/`, and what Bazi and Korean Saju both use is in `src/core/fourpillars/`.
+  - The sections no longer know their pages. `src/app/pages.tsx` says which page each tab opens.
+  - Large files were split: the app's frame, My day, the homes in feng shui, and the pages for festivals, places, signs, dreams, the compass, questions and the calendar. The one word list that six places shared is now six lists.
+- **Added:** tests that fail when a file uses a layer above it, when an art opens another art's folder in a new way, when a tab has no page, and when a script or a comment names a file that is gone.
+- **Kept:** every feature, text, colour, address and storage key. The arts' readings and word tables stay long, because each is one list read from top to bottom.
+- **Decisions:** the arts and the engines that combine them stay in one layer, because each needs the other by design. Seven pairs of arts still open each other's folder; the list is in `src/structure.test.ts` and may not grow. No new Android version, because nothing in `android/` changed. One comment there still gives the old place of `native.ts`, and can be put right with the next Android version.
+- **Checked:** the built style sheet is the same byte for byte. All 30 pages, in Thai and English, on a phone's and a computer's width, gave the same page content as the version before. 166 views opened with no internet, with no problems. **Not checked:** a real phone.
 
 ### 2026-12-29: The Android key is saved, and its job removed
 

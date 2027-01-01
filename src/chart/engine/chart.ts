@@ -1,6 +1,6 @@
 import { LunarUtil, Solar } from 'lunar-typescript'
-import { analyseChart, type ChartAnalysis } from '../../arts/bazi/analysis.ts'
-import { palaces as palacesOf, type Palace } from '../../arts/bazi/palaces.ts'
+import { analyseChart, type ChartAnalysis } from '../../core/fourpillars/analysis.ts'
+import { palaces as palacesOf, type Palace } from '../../core/fourpillars/palaces.ts'
 import {
   BRANCHES,
   BRANCH_INFO,
@@ -244,7 +244,7 @@ export function computeChart(given: ChartInput): ChartResult {
 }
 
 function scoreElements(pillars: Pillar[], analysis: ChartAnalysis): ElementScore[] {
-  // Visible count: the stems and branches you can see. Weighted: the 10-point scheme in arts/bazi/analysis.ts.
+  // Visible count: the stems and branches you can see. Weighted: the 10-point scheme in core/fourpillars/analysis.ts.
   const count = Object.fromEntries(ELEMENTS.map((e) => [e, 0])) as Record<Element, number>
   for (const p of pillars) {
     count[p.stemElement] += 1

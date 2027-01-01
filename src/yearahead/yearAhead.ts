@@ -95,7 +95,7 @@ type Asked = [p: GdPerson, start: YearMonth, count?: number, lang?: Lang, own?: 
 /** The twelve months read by the arts given (the choice of what to see), or by the first nine. */
 export const yearAhead = (...asked: Asked): YearAhead => whole(yearAheadInSteps(...asked))
 
-/** The same, stopping after each art's word on a month or a year, for the page (shared/useInSteps.ts). */
+/** The same, stopping after each art's word on a month or a year, for the page (core/ui/useInSteps.ts). */
 export function* yearAheadInSteps(...[p, start, count = 12, lang = 'en', own = null, only = firstNine(ORDER.yearAhead)]: Asked): Generator<void, YearAhead> {
   const order = ORDER.yearAhead.filter((id) => only.includes(id))
   const w = pick(YA_WORDS, lang)

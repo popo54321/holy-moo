@@ -1,7 +1,7 @@
 // The person the Good days finder reads for: every art's own view of one birth chart.
 import type { ChartResult } from '../../chart/engine/chart.ts'
-import { simplePillars, type SimplePillar } from '../../arts/bazi/pillars.ts'
-import type { HelpResult } from '../../arts/bazi/helping.ts'
+import { simplePillars, type SimplePillar } from '../../core/fourpillars/pillars.ts'
+import type { HelpResult } from '../../core/fourpillars/helping.ts'
 import { yearPillar, type Branch } from '../../core/ganzhi/index.ts'
 import { thaiOf, type DayPlanet } from '../../arts/thai/thai.ts'
 import { westernFromChart, type WesternChart } from '../../arts/western/western.ts'

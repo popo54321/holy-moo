@@ -8,7 +8,7 @@ import type { Purpose } from '../../calendar/purposes.ts'
 import { purposeTopics } from '../../core/agree/index.ts'
 import { pad2, ymdOf } from '../../core/time/index.ts'
 import type { Lang } from '../../i18n/lang.ts'
-import { useInSteps } from '../../shared/useInSteps.ts'
+import { useInSteps } from '../../core/ui/useInSteps.ts'
 import { yearAheadInSteps } from '../../yearahead/yearAhead.ts'
 
 export function useSlow(person: GdPerson | null, art: ArtId | null, purpose: Purpose, from: string, span: number, lang: Lang): ReadonlySet<string> | undefined {

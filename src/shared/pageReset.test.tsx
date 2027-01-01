@@ -4,7 +4,7 @@ import { act } from 'react'
 import { box, draw } from '../testing/page.tsx'
 import { expect, it, vi } from 'vitest'
 import { KEYS, readJson } from '../core/store/index.ts'
-import PageGuard from './PageGuard.tsx'
+import PageGuard from '../app/PageGuard.tsx'
 
 function Calendar() {
   if (readJson<unknown>(KEYS.thaiCalendar, null)) throw new Error('bad month')

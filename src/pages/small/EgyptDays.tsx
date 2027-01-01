@@ -7,7 +7,7 @@ import { todayYmd } from '../../core/time/today.ts'
 import type { Person } from '../../people/people.ts'
 import { EGYPT_SOURCES, egyptianDay, egyptianLine, nextGood, type EgyptianDay } from '../../sections/small/egypt.ts'
 import { AskAi } from '../../shared/askai/AskAi.tsx'
-import { Fold } from '../../shared/answer/Fold.tsx'
+import { Fold } from '../../core/ui/answer/Fold.tsx'
 import { SmallAbout } from './SmallAbout.tsx'
 import './small.css'
 

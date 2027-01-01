@@ -1,7 +1,7 @@
-import { Suspense, useEffect, useMemo, useRef, useState } from 'react'
+import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { applyAtlas } from './systems/themes.ts'
-import PageGuard from './shared/PageGuard.tsx'
-import BackToTop from './shared/BackToTop.tsx'
+import PageGuard from './app/PageGuard.tsx'
+import BackToTop from './app/BackToTop.tsx'
 import { FileNote, type FileAnswer } from './people/OpenPeopleFile.tsx'
 import { noOneYet, usePeople } from './people/people.ts'
 import { useSyncMe } from './people/useSyncMe.ts'
@@ -10,8 +10,11 @@ import { lensArts, useLens } from './shared/lens/lens.ts'
 import ArtsReady from './shared/arts/ArtsReady.tsx'
 import { useLang, pick, tr } from './i18n/lang.ts'
 import { useYears } from './i18n/years.ts'
-import { HOME, TABS, tabOf } from './app/tabs.tsx'
+import { HOME, TABS, tabOf } from './app/tabs.ts'
+import { useTab } from './app/useTab.ts'
+import { PAGES } from './app/pages.tsx'
 import { APP_WORDS as UI_WORDS } from './app/words.ts'
+import { COMMON_WORDS } from './shared/commonWords.ts'
 import Arrived from './app/Arrived.tsx'
 import BottomBar from './app/BottomBar.tsx'
 import SubTabs from './app/SubTabs.tsx'
@@ -19,38 +22,37 @@ import PersonAvatar from './app/PersonAvatar.tsx'
 import SavedNotes from './app/SavedNotes.tsx'
 import SideBar from './app/SideBar.tsx'
 import { Loading } from './shared/Loading.tsx'
-import { useLayout } from './app/layout.ts'
-import { backStep, closeNewestPanel, depthOf, depthState, matchPanels, openPanels, panelsIn, panelsMoved } from './app/back.ts'
-import { isNative } from './install/native.ts'
+import { useLayout } from './shared/layout.ts'
 import { CowFace } from './mascot/Cow.tsx'
 import { lazyPage } from './core/ui/lazyPage.ts'
 import { AskPageFoot } from './shared/shelf/AskFoot.tsx'
-import { AddedNote, WhoNow } from './shared/day/AddPerson.tsx'
-import { forgetAdding } from './shared/day/adding.ts'
+import { AddedNote, WhoNow } from './people/AddPerson.tsx'
 
 const WelcomePage = lazyPage(() => import('./pages/welcome/WelcomePage.tsx'))
 
 // The tabs, their pages and their looks all come from the registry: the shell's own tabs
-// in src/app/tabs.tsx and each section's in src/sections/ (see HANDOVER "How to add a
+// in src/app/tabs.ts and each section's in src/sections/, and the pages in src/app/pages.tsx (see HANDOVER "How to add a
 // section"). The bottom bar groups them into five places (src/app/places.ts, ROADMAP
 // J17). On a computer (1024 px and wider) a sidebar holds the same places instead
-// (src/app/SideBar.tsx, src/app/layout.ts, ROADMAP J21). Each page loads when its tab
+// (src/app/SideBar.tsx, src/shared/layout.ts, ROADMAP J21). Each page loads when its tab
 // is first opened (src/core/ui/lazyPage.ts).
 
 /** The pages that show no heading of their own: a screen reader gets one. */
 const UNNAMED = ['read', 'people', 'calendar']
 
-const fromHash = () => tabOf(location.hash).id
-
 export default function App() {
-  const [tab, setTab] = useState<string>(fromHash)
   // Until somebody's birth date is saved, the welcome screen stands in for every page (J123). The
   // address stays, so the page a link asked for opens after it, and no history entry is added.
   const people = usePeople()
   const locked = noOneYet(people)
   // What came of a people file opened on the welcome screen, said again above the first page after it.
   const [answer, setAnswer] = useState<FileAnswer | null>(null)
+  const mainRef = useRef<HTMLElement>(null)
+  const begun = useRef(false)
   useSyncMe()
+  const moved = useCallback(() => setAnswer(null), [])
+  const focusPage = useCallback(() => mainRef.current?.focus({ preventScroll: true }), [])
+  const { tab, choose } = useTab({ locked, moved, focusPage })
   const [lang] = useLang()
   // A new choice of what to see opens each page afresh, so its own filters start from it (ROADMAP J16).
   const { lens } = useLens()
@@ -62,101 +64,8 @@ export default function App() {
   const chosen = useMemo(() => lensArts(lens), [lens])
   const mainKey = tab === 'settings' ? lang : `${lang}|${lens}|${years}`
   const current = tabOf(tab)
+  const Page = PAGES[current.id]
   useEffect(applyAtlas, [])
-
-  // How many screens deep this visit is, kept in each history entry (src/app/back.ts).
-  const depth = useRef(0)
-  const tabNow = useRef(tab)
-  useEffect(() => {
-    tabNow.current = tab
-    // The blank form for one more person belongs to this visit of Birth details.
-    if (tab !== 'people') forgetAdding()
-  }, [tab])
-  useEffect(() => {
-    const known = depthOf(history.state)
-    if (known === null) history.replaceState(depthState(0), '')
-    depth.current = known ?? 0
-    // The page was loaded again on a panel's entry: the panel is gone.
-    matchPanels()
-    // The browser's Back and Forward buttons, and links such as <a href="#today">.
-    const onMove = () => {
-      const n = depthOf(history.state)
-      if (n === null) {
-        // A plain link added this entry: number it as one more screen.
-        depth.current += 1
-        history.replaceState(depthState(depth.current), '')
-      } else depth.current = n
-      panelsMoved()
-      const next = fromHash()
-      if (next !== tabNow.current) {
-        tabNow.current = next
-        setTab(next)
-        setAnswer(null)
-        window.scrollTo({ top: 0 })
-      }
-    }
-    window.addEventListener('popstate', onMove)
-    window.addEventListener('hashchange', onMove)
-    return () => {
-      window.removeEventListener('popstate', onMove)
-      window.removeEventListener('hashchange', onMove)
-    }
-  }, [])
-  const choose = (id: string) => {
-    if (!TABS.some((t) => t.id === id)) return
-    if (id !== tabNow.current) {
-      depth.current += 1
-      // From an open panel, the new screen takes the place of the panel's entry.
-      history[panelsIn(history.state) ? 'replaceState' : 'pushState'](depthState(depth.current), '', `#${id}`)
-      tabNow.current = id
-      setTab(id)
-      setAnswer(null)
-    }
-    window.scrollTo({ top: 0 })
-  }
-  const mainRef = useRef<HTMLElement>(null)
-  const begun = useRef(false)
-  const wasLocked = useRef(locked)
-  useEffect(() => {
-    if (wasLocked.current === locked) return
-    wasLocked.current = locked
-    // The last person has been removed: whoever comes next starts at Home, not on the page left behind.
-    if (locked) {
-      history.replaceState(depthState(depth.current), '', `#${HOME}`)
-      window.dispatchEvent(new Event('hashchange'))
-    }
-    window.scrollTo({ top: 0 })
-    mainRef.current?.focus({ preventScroll: true })
-  }, [locked])
-  // Android's back button: close a panel, go back a screen, then the home page, then close the app.
-  const back = useRef(() => {})
-  useEffect(() => {
-    back.current = () => {
-      const step = backStep({ panels: openPanels(), depth: locked ? 0 : depth.current, tab: locked ? HOME : tabNow.current, home: HOME })
-      if (step === 'close') closeNewestPanel()
-      else if (step === 'back') history.back()
-      else if (step === 'home') {
-        history.replaceState(depthState(depth.current), '', `#${HOME}`)
-        tabNow.current = HOME
-        setTab(HOME)
-        window.scrollTo({ top: 0 })
-      } else void import('@capacitor/app').then(({ App: NativeApp }) => NativeApp.exitApp())
-    }
-  })
-  useEffect(() => {
-    if (!isNative()) return
-    let off: (() => void) | null = null
-    let gone = false
-    void import('@capacitor/app').then(async ({ App: NativeApp }) => {
-      const handle = await NativeApp.addListener('backButton', () => back.current())
-      if (gone) void handle.remove()
-      else off = () => void handle.remove()
-    })
-    return () => {
-      gone = true
-      off?.()
-    }
-  }, [])
 
   const w = pick(UI_WORDS, lang)
   const title = locked || tab === HOME ? w.homeTitle : `${tr(current.label, lang)} · Holy Moo`
@@ -169,7 +78,7 @@ export default function App() {
       <Suspense fallback={<Loading />}>
         <ArtsReady arts={chosen}>
           {UNNAMED.includes(tab) && <h2 className="said-only">{tr(current.label, lang)}</h2>}
-          <current.Page go={choose} tabs={TABS} />
+          <Page go={choose} tabs={TABS} />
           <AskPageFoot />
           <Arrived begunRef={begun} />
         </ArtsReady>
@@ -178,7 +87,7 @@ export default function App() {
   )
   const footer = (
     <footer className="app-footer">
-      <b>{w.entertainmentOnly}</b>{' '}
+      <b>{pick(COMMON_WORDS, lang).entertainmentOnly}</b>{' '}
       {w.allInBrowser}
     </footer>
   )

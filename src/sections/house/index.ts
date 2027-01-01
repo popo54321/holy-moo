@@ -2,7 +2,6 @@
 // with the person's own good directions and links to the Flying Stars house
 // chart and Good days. One tab, #house (not #home, which is the home page),
 // loaded when first opened.
-import { lazyPage } from '../../core/ui/lazyPage.ts'
 import type { SectionModule } from '../types.ts'
 
 export const house: SectionModule = {
@@ -16,7 +15,6 @@ export const house: SectionModule = {
       label: { en: 'Lucky home', th: 'บ้านมงคล' },
       icon: '🏠',
       note: { en: 'Thai and Chinese beliefs for a lucky home, and more from around the world', th: 'ความเชื่อเรื่องบ้านของไทย จีน และที่อื่นในโลก' },
-      Page: lazyPage(() => import('../../pages/house/HousePage.tsx')),
     },
   ],
 }

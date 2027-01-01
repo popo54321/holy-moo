@@ -7,10 +7,10 @@ import { solarYearMonth } from '../../core/luoshu/index.ts'
 import { isAdult } from '../../core/time/age.ts'
 import { todayYmd } from '../../core/time/index.ts'
 import type { ChartResult } from '../../chart/engine/chart.ts'
-import { meetYear, stretchOfYear, type FlowAssessment, type Verdict } from './flow.ts'
-import { simplePillars, type SimplePillar } from './pillars.ts'
-import { starBranches } from './stars.ts'
-import { STRUCTURE_OF, controllerOf, generatorOf, type Structure } from './strength.ts'
+import { meetYear, stretchOfYear, type FlowAssessment, type Verdict } from '../../core/fourpillars/flow.ts'
+import { simplePillars, type SimplePillar } from '../../core/fourpillars/pillars.ts'
+import { starBranches } from '../../core/fourpillars/stars.ts'
+import { STRUCTURE_OF, controllerOf, generatorOf, type Structure } from '../../core/fourpillars/strength.ts'
 
 const WHEN_SUBJECTS = ['love', 'money', 'work', 'study', 'move'] as const
 export type WhenSubject = (typeof WHEN_SUBJECTS)[number]

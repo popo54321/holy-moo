@@ -8,9 +8,9 @@ import type { FormState } from './formState.ts'
 import { useT, useWords } from '../core/text/index.ts'
 import { useLang } from '../i18n/lang.ts'
 import DateField from '../core/ui/DateField.tsx'
-import { PRIVACY_NOTE } from '../people/privacyNote.ts'
+import { PRIVACY_NOTE } from './privacyNote.ts'
 import { FORM_WORDS as W } from './formWords.ts'
-import RoughTime from '../shared/day/RoughTime.tsx'
+import RoughTime from './RoughTime.tsx'
 
 /** What the reading takes for granted until the person says it (`Person.dateOnly`). */
 export type Given = 'sex' | 'place'

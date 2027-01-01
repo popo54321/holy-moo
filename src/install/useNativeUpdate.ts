@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import type { NativeUpdateState } from './androidUpdate.ts'
-import { isNative } from './native.ts'
+import { isNative } from '../core/device/native.ts'
 
 /** How the Android app's own update stands. Nothing on the web. */
 export function useNativeUpdate(): { state: NativeUpdateState; percent: number } {

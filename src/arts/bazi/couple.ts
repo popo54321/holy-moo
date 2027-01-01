@@ -9,7 +9,7 @@ import { brideMonths } from './brideMonths.ts'
 import { COUPLE_WORDS } from './coupleWords.ts'
 import type { CoupleFacts, CoupleYear } from './couple.types.ts'
 import type { Lang } from '../../i18n/lang.ts'
-import { starBranches } from './stars.ts'
+import { starBranches } from '../../core/fourpillars/stars.ts'
 import { firstYear, whenOf, yearsAhead } from './when.ts'
 
 const SHOWN = 3

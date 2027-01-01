@@ -8,7 +8,7 @@ import { pairDays, rankPairs, type PairDay } from '../../calendar/gooddays/pair.
 import type { GdPerson } from '../../calendar/gooddays/person.ts'
 import type { ArtDay, DayCtx } from '../../calendar/gooddays/types.ts'
 import { addDays, weekdayOf, ymdOf } from '../../core/time/index.ts'
-import { useProgress } from '../../shared/useInSteps.ts'
+import { useProgress } from '../../core/ui/useInSteps.ts'
 import { byCulture, onePick, pairPick, weaker, withTimeFirst, type DayPick, type OthersOf, type Reading } from './dayFacts.ts'
 
 export interface DaysRead {

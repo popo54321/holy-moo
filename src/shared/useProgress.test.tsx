@@ -4,7 +4,7 @@
 import { afterEach, expect, it, vi } from 'vitest'
 import { act } from 'react'
 import { clear, draw } from '../testing/page.tsx'
-import { useProgress } from './useInSteps.ts'
+import { useProgress } from '../core/ui/useInSteps.ts'
 
 afterEach(() => vi.restoreAllMocks())
 

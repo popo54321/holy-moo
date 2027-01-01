@@ -1,7 +1,6 @@
 // Dream meanings (ทำนายฝัน, ROADMAP J4): pick or type what you dreamt, and read
 // what the Thai, Chinese and Western dream books say it means, with the lucky
 // numbers the Thai books give. One tab, loaded when first opened.
-import { lazyPage } from '../../core/ui/lazyPage.ts'
 import type { SectionModule } from '../types.ts'
 
 export const dreams: SectionModule = {
@@ -15,7 +14,6 @@ export const dreams: SectionModule = {
       label: { en: 'Dream meanings', th: 'ทำนายฝัน' },
       icon: '💭',
       note: { en: 'Look up a dream and its lucky numbers', th: 'หาความหมายของฝันและเลขมงคล' },
-      Page: lazyPage(() => import('../../pages/dreams/DreamsPage.tsx')),
     },
   ],
 }

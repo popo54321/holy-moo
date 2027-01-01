@@ -1,4 +1,4 @@
-import { Chips } from '../../shared/answer/Chips.tsx'
+import { Chips } from '../../core/ui/answer/Chips.tsx'
 import { shortDate } from '../../i18n/dates.ts'
 import { isoOf, type YMD } from '../../core/time/index.ts'
 import { MAX_YEARS, PRESETS } from '../../export/calendar/range.ts'

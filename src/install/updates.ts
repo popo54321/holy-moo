@@ -3,8 +3,8 @@
 // same stamp to version.json. The service worker never stores version.json, so fetching it
 // always gives the newest build on the site. The page itself is fetched fresh when online
 // (public/sw.js), so updating is a reload.
-import { ANDROID_PACKAGE } from './android.ts'
-import { isNative, isStandalone } from './native.ts'
+import { ANDROID_PACKAGE } from '../core/device/android.ts'
+import { isNative, isStandalone } from '../core/device/native.ts'
 import { dateAtOffset } from '../core/time/index.ts'
 import { monthYear } from '../i18n/dates.ts'
 

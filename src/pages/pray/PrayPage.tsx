@@ -13,178 +13,38 @@ import { useCultureFilter } from '../../shared/lens/useCultureFilter.ts'
 import { PRAY_WORLD } from '../../sections/world.ts'
 import { useFollowed } from '../../shared/lens/customs.ts'
 import { sortWorld, useWorld } from '../../shared/lens/useWorld.ts'
-import { useFolds } from '../shelf/useFolds.ts'
-import { ShelfResults } from '../shelf/ShelfResults.tsx'
-import { WorldFold } from '../shelf/WorldFold.tsx'
-import { keepTyped } from '../shelf/keepTyped.ts'
+import { useFolds } from '../../shared/entries/useFolds.ts'
+import { ShelfResults } from '../../shared/entries/ShelfResults.tsx'
+import { WorldFold } from '../../shared/entries/WorldFold.tsx'
+import { keepTyped } from '../../shared/entries/keepTyped.ts'
 import { PRAY_ORIGINS, traditionsOfPlace } from '../../sections/pray/traditions.ts'
 import { useLang } from '../../i18n/lang.ts'
 import { useBoth, useWords } from '../../core/text/t.ts'
 import { DEITIES, DEITY_IDS, deitiesOf, type DeityId } from '../../sections/pray/deities.ts'
-import { FIRST_VISIT, visitKindOf } from '../../sections/pray/firstVisit.ts'
 import { firstLine } from '../../sections/pray/firstLine.ts'
-import { thanksOf } from '../../sections/pray/thanks.ts'
-import { BIRTH_CHEDIS } from '../../sections/birth/chedis.ts'
-import { Fold } from '../../shared/answer/Fold.tsx'
 import { PLACES } from '../../sections/pray/data.ts'
 import { PRAY_WISHES, type Country, type Place, type PrayWish } from '../../sections/pray/types.ts'
-import type { Both } from '../../sections/content.types.ts'
 import type { TabProps } from '../../sections/types.ts'
-import { PlaceChants } from '../chants/PlaceChants.tsx'
-import { Lines, OriginPicker, Part, Picker, ShelfAdjust, ShelfCard, ShelfDetail, ShelfIntro, ShelfSearch, Sources, Topics } from '../shelf/Shelf.tsx'
-import { useOpenEntry } from '../shelf/useOpenEntry.ts'
-import { filterPlaces, mapLink, placeCountries, wishCounts } from './filters.ts'
+import { OriginPicker, Picker, ShelfAdjust, ShelfCard, ShelfIntro, ShelfSearch, Topics } from '../../shared/entries/Shelf.tsx'
+import { useOpenEntry } from '../../shared/entries/useOpenEntry.ts'
+import { filterPlaces, placeCountries, wishCounts } from './filters.ts'
 import { clearPlaceAsk, peekPlaceAsk } from './handoff.ts'
 import { searchPlaces } from './search.ts'
 import { PRAY_WORDS } from './words.ts'
 import './pray.css'
 import { ORIGIN_NAMES, originsIn, type OriginId } from '../../systems/regions.ts'
 import { PageTabs } from '../../shared/main/PageTabs.tsx'
-import { ByProvince } from '../../shared/shelf/ByProvince.tsx'
+import { ByProvince } from './ByProvince.tsx'
 import { ShelfNotice } from '../../shared/shelf/ListParts.tsx'
-import { askArea } from '../../shared/shelf/provinceAsk.ts'
-import { provinceNamed } from '../../shared/shelf/provinces.ts'
+import { askArea } from './provinceAsk.ts'
+import { provinceNamed } from '../../sections/pray/provinces.ts'
 import { useTabs } from '../../shared/shelf/useTabs.ts'
 import { SHELF_NEW_WORDS } from '../../shared/shelf/words.ts'
-
-/** An icon per topic, beside its name on the topic buttons. */
-const WISH_ICON: Record<PrayWish, string> = {
-  love: '💗',
-  work: '💼',
-  money: '💰',
-  luck: '🍀',
-  study: '📚',
-  health: '🩺',
-  children: '👶',
-  safety: '🧳',
-  protection: '🛡️',
-  court: '⚖️',
-  house: '🏠',
-  visa: '✈️',
-  charm: '✨',
-  anything: '🙏',
-}
-
-/** The twelve birth-year relic towers. */
-const BIRTH_YEAR = new Set(Object.values(BIRTH_CHEDIS).map((c) => c.place))
+import { PlaceDetail } from './PlaceDetail.tsx'
+import { WISH_ICON } from './wishIcons.ts'
 
 /** Offered when a search finds nothing. */
 const COMMON: DeityId[] = ['ganesha', 'guanyin', 'wessuwan', 'brahma', 'lakshmi']
-
-function PlaceDetail({ p, all, onBack, onDeity, go }: { p: Place; /** Every place, the world's too. */ all: readonly Place[]; onBack: () => void; onDeity: (id: DeityId) => void; go?: TabProps['go'] }) {
-  const [lang] = useLang()
-  const w = useWords(PRAY_WORDS)
-  const t = useBoth()
-  const other = lang === 'th' ? p.names.en : p.names.th
-  const thanks = thanksOf(p)
-  const visit = visitKindOf(p)
-  // Nobody is worshipped at a lucky spot, so its page doesn't say "pray" (J102).
-  const spot = p.kind === 'folk-spot'
-  const facts = ([['hours', p.hours], ['fee', p.fee], ['getThere', p.getThere]] as const).filter((x): x is readonly ['hours' | 'fee' | 'getThere', Both] => !!x[1])
-  // The gods with other places to see as well.
-  const shared = deitiesOf(p.id).filter((id) => all.some((x) => x.id !== p.id && deitiesOf(x.id).includes(id)))
-  const local = p.names.local?.map((n) => n.text) ?? []
-  return (
-    <ShelfDetail title={t(p.names)} sub={`${w.kind[p.kind]} · ${t(p.region)}, ${w.countries[p.country]} · ${w.alsoCalled}: ${[other, ...local].join(' · ')}`} onBack={onBack} origins={traditionsOfPlace(p)}>
-      <Part title={w.why}>
-        <p>{t(p.why)}</p>
-        {BIRTH_YEAR.has(p.id) && (
-          <>
-            <p>{w.birthYear}</p>
-            {go && (
-              <p>
-                <button type="button" className="btn secondary pray-birth-year" onClick={() => go('birthday')}>
-                  {w.findBirthYear}
-                </button>
-              </p>
-            )}
-          </>
-        )}
-        {p.askFor.length > 0 && (
-          <p className="pray-wishes">
-            {p.askFor.map((x) => (
-              <span key={x} className="shelf-tag small">
-                {WISH_ICON[x]} {w.wish[x]}
-              </span>
-            ))}
-          </p>
-        )}
-        <p className="small muted">{w.beliefNote}</p>
-      </Part>
-      <Part title={spot ? w.story : w.whoIsThere}>
-        <p>{t(p.deity)}</p>
-        {shared.length > 0 && (
-          <div className="btn-row shelf-offers">
-            {shared.map((id) => (
-              <button key={id} type="button" className="btn secondary" onClick={() => onDeity(id)}>
-                {w.morePlaces(t(DEITIES[id].names))}
-              </button>
-            ))}
-          </div>
-        )}
-      </Part>
-      {visit && (
-        <Fold title={w.firstVisit[visit]}>
-          <div className="card pray-first">
-            <ol>
-              {FIRST_VISIT[visit].steps.map((s) => (
-                <li key={s.en}>{t(s)}</li>
-              ))}
-            </ol>
-            <p className="small muted">{w.firstVisitNote}</p>
-          </div>
-        </Fold>
-      )}
-      <Part title={spot ? w.whatToDo : w.howToPray}>
-        <ol>
-          {p.howToPray.map((s) => (
-            <li key={s.en}>{t(s)}</li>
-          ))}
-        </ol>
-      </Part>
-      {go && <PlaceChants place={p} go={go} />}
-      {p.offerings.length > 0 && (
-        <Part title={spot ? w.toBring : w.offerings}>
-          <Lines items={p.offerings.map(t)} />
-        </Part>
-      )}
-      <Part title={w.etiquette}>
-        <Lines items={p.etiquette.map(t)} />
-      </Part>
-      {p.dont && (
-        <Part title={w.dont}>
-          <Lines items={p.dont.map(t)} />
-        </Part>
-      )}
-      {thanks.lines.length > 0 && (
-        <Part title={w.thanks}>
-          <Lines items={thanks.lines.map(t)} />
-          {thanks.common && <p className="small muted">{w.thanksCommon}</p>}
-        </Part>
-      )}
-      <Part title={w.beforeYouGo} tone="care">
-        {facts.length > 0 && (
-          <dl className="pray-facts">
-            {facts.map(([id, text]) => (
-              <div key={id}>
-                <dt>{w[id]}</dt>
-                <dd>{t(text)}</dd>
-              </div>
-            ))}
-          </dl>
-        )}
-        {p.visitNote && <p>{t(p.visitNote)}</p>}
-        <p className="small">{spot ? w.spotNotice : w.notice}</p>
-        <p>
-          <a className="btn secondary pray-map" href={mapLink(p)} target="_blank" rel="noreferrer">
-            {w.map}
-          </a>
-        </p>
-      </Part>
-      <Sources sources={[...p.sources, ...(visit ? FIRST_VISIT[visit].sources : []), ...thanks.sources]} />
-    </ShelfDetail>
-  )
-}
 
 export default function PrayPage({ go }: Partial<TabProps>) {
   const [lang] = useLang()

@@ -3,7 +3,7 @@
 // Japanese or both. The sums are in src/sections/birth/ages.ts.
 import { useState } from 'react'
 import { todayYmd, type YMD } from '../../core/time/index.ts'
-import { Chips } from '../../shared/answer/Chips.tsx'
+import { Chips } from '../../core/ui/answer/Chips.tsx'
 import { pick, useLang } from '../../i18n/lang.ts'
 import { shortDate, yearIn } from '../../i18n/dates.ts'
 import { useWords } from '../../core/text/t.ts'
@@ -11,8 +11,8 @@ import { BENJAPHET_AGES, YAKUDOSHI, runningAge, goingOn, thaiAgeNow, thaiAgeSpan
 import { AGE_SOURCES, JAPAN_AGE_DO, THAI_AGE_DO } from '../../sections/birth/agesText.ts'
 import { AgesElsewhere, HappyAges } from './Customs.tsx'
 import { lensCultures, useLens } from '../../shared/lens/lens.ts'
-import { Fold } from '../../shared/answer/Fold.tsx'
-import { Lines, Part, Sources } from '../shelf/Shelf.tsx'
+import { Fold } from '../../core/ui/answer/Fold.tsx'
+import { Lines, Part, Sources } from '../../shared/entries/Shelf.tsx'
 import { useBirthPerson } from './helpers.ts'
 import { BIRTH_WORDS } from './words.ts'
 

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { leavesApp } from './native.ts'
+import { leavesApp } from '../core/device/native.ts'
 
 describe('Android app links', () => {
   it('sends links to other sites to the phone browser, and keeps the app’s own pages', () => {
@@ -14,7 +14,7 @@ describe('Android app links', () => {
 
 describe('a download from inside the Android app', () => {
   it('is left to Android, which opens the whole browser; other sites keep the small window', async () => {
-    const { isDownloadPage, ANDROID_GET_PAGE, ANDROID_RELEASES_PAGE, LIVE_WEB_APP } = await import('./android.ts')
+    const { isDownloadPage, ANDROID_GET_PAGE, ANDROID_RELEASES_PAGE, LIVE_WEB_APP } = await import('../core/device/android.ts')
     expect(isDownloadPage(ANDROID_GET_PAGE)).toBe(true)
     expect(isDownloadPage(ANDROID_RELEASES_PAGE)).toBe(true)
     expect(isDownloadPage(LIVE_WEB_APP)).toBe(false)

@@ -4,7 +4,7 @@
 // notes, or in brackets after the plain words of a select option.
 import { describe, expect, it } from 'vitest'
 import { renderToString } from 'react-dom/server'
-import ProfilePage from './ProfilePage.tsx'
+import ProfilePage from '../pages/people/ProfilePage.tsx'
 import ChartForm from '../chart/ChartForm.tsx'
 import { DEFAULT_FORM } from '../chart/formState.ts'
 import { birthCount } from './personChart.ts'

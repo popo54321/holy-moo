@@ -8,11 +8,11 @@ import { personLabel, setActive } from '../people/people.ts'
 import { useActivePerson } from '../people/usePerson.ts'
 import { PEOPLE_WORDS } from '../people/words.ts'
 import { CowFace } from '../mascot/Cow.tsx'
-import { useDialog } from '../shared/sheet/useDialog.ts'
+import { useDialog } from '../core/ui/sheet/useDialog.ts'
 import { initialOf } from './initial.ts'
 import { APP_WORDS } from './words.ts'
-import { addSecond } from '../shared/day/adding.ts'
-import { DAY_WORDS } from '../shared/day/words.ts'
+import { addSecond } from '../people/adding.ts'
+import { ADD_PERSON_WORDS } from '../people/addPersonWords.ts'
 
 export default function PersonAvatar({ onEdit, withName = false }: { onEdit: () => void; withName?: boolean }) {
   const [lang] = useLang()
@@ -78,7 +78,7 @@ export default function PersonAvatar({ onEdit, withName = false }: { onEdit: () 
                     addSecond()
                   }}
                 >
-                  + {pick(DAY_WORDS, lang).addPerson}
+                  + {pick(ADD_PERSON_WORDS, lang).addPerson}
                 </button>
               <button
                 type="button"

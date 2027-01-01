@@ -1,7 +1,7 @@
 // The shapes of the words in togetherWords.ts, as types only. The Thai words import them
 // from here, so the English and Thai files don't import each other.
 import type { Point, Sign } from '../astro/ephemeris.ts'
-import type { Verdict } from '../arts/bazi/flow.ts'
+import type { Verdict } from '../core/fourpillars/flow.ts'
 import type { Element, Stem } from '../core/ganzhi/index.ts'
 import type { Palace, Star } from '../arts/flyingstars/flyingstars.ts'
 import type { FlyingStarsTogetherWords } from '../arts/flyingstars/togetherWords.ts'

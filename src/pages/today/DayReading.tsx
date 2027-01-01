@@ -54,9 +54,9 @@ import { TODAY_PAGE_WORDS as W } from './words.ts'
 import { Native } from '../../shared/Native.tsx'
 import { useMain } from '../../shared/main/main.ts'
 import { Others } from '../../shared/main/Others.tsx'
-import { saysOf } from '../../shared/day/says.ts'
-import { DAY_WORDS } from '../../shared/day/words.ts'
-import { Fold } from '../../shared/answer/Fold.tsx'
+import { saysOf } from './says.ts'
+import { MY_DAY_WORDS } from './myDayWords.ts'
+import { Fold } from '../../core/ui/answer/Fold.tsx'
 
 /**
  * The person's reading for one day: every art's verdict, the hours, lucky
@@ -252,7 +252,7 @@ export function DayReading({ iso: day, head, after, wide = false, askAll = false
           {/* The main tradition's hours, and the others' in a fold. */}
           {lead && shown.arts.map((a) => <TodayArt key={a.art} a={a} aim={aim} waking={saved.waking} now={minute} today={live} />)}
           {lead ? (
-            <Fold title={pick(DAY_WORDS, lang).othersByHour} eager>
+            <Fold title={pick(MY_DAY_WORDS, lang).othersByHour} eager>
               {hoursOf(arts.filter((a) => a.art !== lead))}
             </Fold>
           ) : (

@@ -1,7 +1,7 @@
 // Every section, and the header's order of the tabs. A new section is one folder
 // here plus one line in SECTIONS; its tabs, its tile on the home page and its
 // look then come with it, with nothing else rewritten.
-import { charts } from './charts/index.tsx'
+import { charts } from './charts/index.ts'
 import { charms } from './charms/index.ts'
 import { pray } from './pray/index.ts'
 import { house } from './house/index.ts'

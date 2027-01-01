@@ -55,7 +55,7 @@ import CalendarPage from '../pages/calendar/CalendarPage.tsx'
 import GoodDaysView from '../pages/gooddays/GoodDaysView.tsx'
 import ExportPage from '../pages/export/ExportPage.tsx'
 
-vi.mock('../shared/useInSteps.ts', () => import('../shared/atOnce.ts'))
+vi.mock('../core/ui/useInSteps.ts', () => import('../core/ui/atOnce.ts'))
 
 beforeAll(() => {
   window.scrollTo = () => {}

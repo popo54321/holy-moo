@@ -1,7 +1,6 @@
 // Lucky numbers (เบอร์มงคล ทะเบียนรถ, ROADMAP J6, J27): score a phone number, a car plate, a house
 // number or a bank account the common Thai ways. One tab, loaded when first opened. Its tab id is 'names'. It
 // opens from More in the bottom bar (ROADMAP J17) and from its home tile.
-import { lazyPage } from '../../core/ui/lazyPage.ts'
 import type { SectionModule } from '../types.ts'
 
 export const names: SectionModule = {
@@ -15,7 +14,6 @@ export const names: SectionModule = {
       label: { en: 'Lucky numbers', th: 'เบอร์มงคล' },
       icon: '🔢',
       note: { en: 'Your phone number, car plate, house and bank account, the Thai way', th: 'เบอร์โทร ทะเบียนรถ บ้านเลขที่ และเลขบัญชี' },
-      Page: lazyPage(() => import('../../pages/names/NamesPage.tsx')),
     },
   ],
 }

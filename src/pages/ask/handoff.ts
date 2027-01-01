@@ -1,5 +1,5 @@
 // The question another page asks the question page to open on ("Should I change jobs?" on a Home card).
-import { makeAsk } from '../../shared/makeAsk.ts'
+import { makeAsk } from '../../core/ui/makeAsk.ts'
 
 export type QuestionId = 'job' | 'business' | 'money' | 'home' | 'together' | 'bigday' | 'health'
 

@@ -1,9 +1,9 @@
 // Korean Saju's 대운 (大運, ten-year luck) and 세운 (歲運, the year's pillar): how each outside
-// pillar meets the chart, judged against the 용신 and 희신 (via arts/bazi/flow.ts), with its 십성,
+// pillar meets the chart, judged against the 용신 and 희신 (via core/fourpillars/flow.ts), with its 십성,
 // 12운성, 신살, relations and, for a year, 삼재. chart.ts builds the 대운 list with daeunOf.
 import { lifeStage, type ChartResult } from '../../chart/engine/chart.ts'
-import { simplePillars, type SimplePillar } from '../bazi/pillars.ts'
-import { assessPillar, type Verdict } from '../bazi/flow.ts'
+import { simplePillars, type SimplePillar } from '../../core/fourpillars/pillars.ts'
+import { assessPillar, type Verdict } from '../../core/fourpillars/flow.ts'
 import { BRANCH_INFO, STEM_INFO, tenGod, yearPillar, type Branch, type Element, type Stem } from '../../core/ganzhi/index.ts'
 import type { SajuChart, Yongsin } from './chart.types.ts'
 import { mainQi } from './korean.ts'

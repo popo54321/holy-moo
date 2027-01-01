@@ -13,7 +13,7 @@ import { createServer, preview } from 'vite'
 /** The app's own lists, so a new page or art is opened too. */
 async function lists() {
   const vite = await createServer({ server: { middlewareMode: true }, appType: 'custom', logLevel: 'error' })
-  const { TABS } = (await vite.ssrLoadModule('/src/app/tabs.tsx')) as { TABS: { id: string }[] }
+  const { TABS } = (await vite.ssrLoadModule('/src/app/tabs.ts')) as { TABS: { id: string }[] }
   const { ART_IDS } = (await vite.ssrLoadModule('/src/arts/base.ts')) as { ART_IDS: string[] }
   await vite.close()
   return { pages: TABS.map((t) => t.id), arts: ART_IDS }

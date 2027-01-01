@@ -12,9 +12,9 @@ import { TEST_PERSON, box, choose, draw, reset, savePeople } from '../../testing
 import { _resetPeopleCache } from '../../people/people.ts'
 import { _resetLensCache, type Lens } from '../../shared/lens/lens.ts'
 import CalendarPage from './CalendarPage.tsx'
-import { closeNewestPanel, openPanels } from '../../app/back.ts'
+import { closeNewestPanel, openPanels } from '../../core/ui/back.ts'
 
-vi.mock('../../shared/useInSteps.ts', () => import('../../shared/atOnce.ts'))
+vi.mock('../../core/ui/useInSteps.ts', () => import('../../core/ui/atOnce.ts'))
 
 afterEach(reset)
 

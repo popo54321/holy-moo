@@ -3,7 +3,7 @@
 // the person's lucky and quiet days by age (생기복덕, ageDays.ts).
 import { CLASH_USE, CLASH_YEAR_GOOD_USE, CLASH_YOU_USE, LUCKY_WEAK_USE, UNLUCKY_EASED_USE, godUse } from '../../calendar/gooddays/hourUse.ts'
 import { BRANCHES, STEMS, clashes, type Branch, type Stem } from '../../core/ganzhi/index.ts'
-import { NOBLEMAN } from '../bazi/stars.ts'
+import { NOBLEMAN } from '../../core/fourpillars/stars.ts'
 import { koreanMonth, type KoreanDay } from './almanac.ts'
 import { AGE_DAY_POINTS, ageDay } from './ageDays.ts'
 import { samjaeOf } from './sinsal.ts'

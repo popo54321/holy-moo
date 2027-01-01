@@ -16,7 +16,7 @@ import { sectionText } from '../../shared/askai/sectionText.ts'
 import SubjectView from '../readings/SubjectView.tsx'
 import YearAheadPage from './YearAheadPage.tsx'
 
-vi.mock('../../shared/useInSteps.ts', () => import('../../shared/atOnce.ts'))
+vi.mock('../../core/ui/useInSteps.ts', () => import('../../core/ui/atOnce.ts'))
 
 let noTime = ''
 let withTime = ''

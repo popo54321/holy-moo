@@ -10,10 +10,10 @@ import { longDate } from '../../i18n/dates.ts'
 import { pick, useLang } from '../../i18n/lang.ts'
 import { animalOf } from '../../match/branches.ts'
 import { CAREFUL_YEARS_SOURCES, CAREFUL_YEARS_WORDS } from '../../sections/small/carefulYearsWords.ts'
-import type { SmallCardProps } from '../../sections/small/registry.ts'
-import { Fold } from '../../shared/answer/Fold.tsx'
+import type { SmallCardProps } from './registry.ts'
+import { Fold } from '../../core/ui/answer/Fold.tsx'
 import { AskAi } from '../../shared/askai/AskAi.tsx'
-import { Lines, Sources } from '../shelf/Shelf.tsx'
+import { Lines, Sources } from '../../shared/entries/Shelf.tsx'
 import './small.css'
 
 export default function CarefulYears({ birth, chart }: SmallCardProps) {

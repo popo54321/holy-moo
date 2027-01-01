@@ -1,7 +1,7 @@
 // The words of a chant in large Thai letters, one line to a breath, with the sound in English
 // letters under each line for people who can't read Thai; and the buttons that set the size.
 import type { CSSProperties } from 'react'
-import { Chips } from '../../shared/answer/Chips.tsx'
+import { Chips } from '../../core/ui/answer/Chips.tsx'
 import { useWords } from '../../core/text/t.ts'
 import { useLang } from '../../i18n/lang.ts'
 import type { ChantPart } from '../../sections/chants/types.ts'

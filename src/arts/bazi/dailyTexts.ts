@@ -4,7 +4,7 @@
 import { STEM_INFO, type Branch, type Element, type Stem, type TenGod } from '../../core/ganzhi/index.ts'
 import type { Tr } from '../../i18n/lang.ts'
 import type { DailyArea } from '../daily.types.ts'
-import type { Structure } from './strength.ts'
+import type { Structure } from '../../core/fourpillars/strength.ts'
 import { BAZI_WORDS } from './words.ts'
 
 const t = (en: string, th: string): Tr => ({ en, th })

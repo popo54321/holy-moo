@@ -17,7 +17,7 @@ import { askGoodDays } from './handoff.ts'
 import GoodDaysView from './GoodDaysView.tsx'
 
 // The days are read at once here, so a choice can be checked the moment it is made.
-vi.mock('../../shared/useInSteps.ts', () => import('../../shared/atOnce.ts'))
+vi.mock('../../core/ui/useInSteps.ts', () => import('../../core/ui/atOnce.ts'))
 
 beforeAll(() => {
   vi.useFakeTimers({ toFake: ['Date'], now: new Date('2027-01-01T03:00:00Z') })

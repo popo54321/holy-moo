@@ -9,7 +9,7 @@ import { addDays, isoOf, weekdayOf, ymdOf } from '../../core/time/index.ts'
 import { useWords } from '../../core/text/t.ts'
 import { shortDate } from '../../i18n/dates.ts'
 import { tr } from '../../i18n/lang.ts'
-import { useInSteps } from '../../shared/useInSteps.ts'
+import { useInSteps } from '../../core/ui/useInSteps.ts'
 import { getThaiRegion } from '../../shared/thaiRegion/thaiRegion.ts'
 import { answerOfOne, dayAnswerSteps, placeOfSaved, type DayAnswer, type DayAsk } from './dayAnswer.ts'
 import { dailyOf } from './daily.ts'
@@ -18,7 +18,7 @@ import { WEEK } from './dayParts.ts'
 import DayOwn from './DayOwn.tsx'
 import { DAILY_WORDS } from './dailyWords.ts'
 import { YOUR_DAY_WORDS } from './yourDayWords.ts'
-import { colourName, dayColours } from '../../shared/day/colours.ts'
+import { colourName, dayColours } from './colours.ts'
 
 /** What the week is asked for: a day's question without its date. `art` is the one art shown when several answer apart. */
 interface WeekAsk extends Omit<DayAsk, 'iso'> {

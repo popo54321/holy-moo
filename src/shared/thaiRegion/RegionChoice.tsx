@@ -1,8 +1,8 @@
 // The buttons for the regional Thai customs, and what they mean: in Settings and in a fold on Good days
 // (ROADMAP J66). Only regions the app has rules for are offered.
-import { Chips } from '../answer/Chips.tsx'
+import { Chips } from '../../core/ui/answer/Chips.tsx'
 import { pick, type Lang } from '../../i18n/lang.ts'
-import { Fold } from '../answer/Fold.tsx'
+import { Fold } from '../../core/ui/answer/Fold.tsx'
 import { REGIONS, useThaiRegion } from './thaiRegion.ts'
 import { REGION_WORDS } from './words.ts'
 

@@ -2,7 +2,7 @@
 // each Na Yin image and a one-line help for each row, so the grid makes sense
 // without knowing Bazi. The Chinese terms stay as small notes.
 import type { Lang } from '../../i18n/lang.ts'
-import type { PillarKey } from './pillars.ts'
+import type { PillarKey } from '../../core/fourpillars/pillars.ts'
 
 export interface PlainChartWords {
   intro: string

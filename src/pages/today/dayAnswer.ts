@@ -64,7 +64,7 @@ export function dayAnswer(ask: DayAsk): DayAnswer {
   return { ctx, allArts, arts, oneAnswer, ag, grade: ag ? gradeOfRow(ag.head).grade : null }
 }
 
-/** The same answer, worked out in short steps (shared/useInSteps.ts): Home does it after it has drawn. */
+/** The same answer, worked out in short steps (core/ui/useInSteps.ts): Home does it after it has drawn. */
 export function* dayAnswerSteps(ask: DayAsk): Generator<void, DayAnswer> {
   yield* readInSteps(ctxOf(ask), idsOf(ask.lens).filter((a) => !ask.saved.hidden.includes(a)), true)
   return dayAnswer(ask)

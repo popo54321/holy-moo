@@ -4,7 +4,7 @@
 import { shortDate } from '../../i18n/dates.ts'
 import { pick, type Lang } from '../../i18n/lang.ts'
 import { AskAi } from '../../shared/askai/AskAi.tsx'
-import { Fold } from '../../shared/answer/Fold.tsx'
+import { Fold } from '../../core/ui/answer/Fold.tsx'
 import type { ArtYear, YearAhead } from '../../yearahead/types.ts'
 import { YA_WORDS } from '../../yearahead/words.ts'
 import { YEARAHEAD_PAGE_WORDS as W } from './words.ts'

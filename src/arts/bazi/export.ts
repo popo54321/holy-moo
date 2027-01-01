@@ -5,7 +5,7 @@ import { getCalendar, type CalendarDay } from '../../core/almanac/days.ts'
 import { zoneOffsetMinutes } from '../../chart/engine/time.ts'
 import { toExportChart } from '../../chart/engine/toExport.ts'
 import { baziReading } from './reading.ts'
-import { meetMonth, meetPillar, meetYear, type FlowAssessment } from './flow.ts'
+import { meetMonth, meetPillar, meetYear, type FlowAssessment } from '../../core/fourpillars/flow.ts'
 import { TEN_GOD_EN, pillarText, yearPillar, type Branch, type Stem } from '../../core/ganzhi/index.ts'
 import { formatChartForClaude } from './claude/formatForClaude.ts'
 import { byMonths, offsetLabel, type ExportCtx, type ExportPerson } from '../../export/calendar/context.ts'
@@ -13,7 +13,7 @@ import { dashList as list } from '../../core/text/index.ts'
 import { dayLabel } from '../../export/calendar/range.ts'
 import { isoOf } from '../../core/time/index.ts'
 import type { ArtExport } from '../../export/calendar/arts/types.ts'
-import { simplePillars } from './pillars.ts'
+import { simplePillars } from '../../core/fourpillars/pillars.ts'
 
 const flow = (p: ExportPerson, stem: Stem, branch: Branch): FlowAssessment => meetPillar(stem, branch, simplePillars(p.chart), p.chart.analysis.help)
 const flowYear = (p: ExportPerson, year: number) => meetYear(year, simplePillars(p.chart), p.chart.analysis.help, p.chart.luck.pillars)

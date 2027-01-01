@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { computeChart } from '../../chart/engine/chart.ts'
 import { isoOf } from '../../core/time/index.ts'
-import { SMALL_ARTS, smallArtsBeside } from './registry.ts'
+import { SMALL_ARTS, smallArtsBeside } from '../../pages/small/registry.ts'
 import { MONGOLIAN_SEATS, mongolianYear } from './mongolianSeat.ts'
 
 const chart = (year: number, month: number, day: number) => computeChart({ date: { year, month, day }, time: { hour: 12, minute: 0 }, timeZone: 'Asia/Bangkok', gender: 'male', useTrueSolarTime: false, ziHourRule: 'next-day' })

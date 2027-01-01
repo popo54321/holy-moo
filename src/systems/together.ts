@@ -5,7 +5,7 @@
 import type { Point, Sign } from '../astro/ephemeris.ts'
 import type { ChartResult } from '../chart/engine/chart.ts'
 import type { Lang } from '../i18n/lang.ts'
-import { stretchNow } from '../arts/bazi/luckNow.ts'
+import { stretchNow } from '../core/fourpillars/luckNow.ts'
 import type { Element } from '../core/ganzhi/index.ts'
 import { BAD_MANSIONS, GOOD_MANSIONS, type Palace } from '../arts/flyingstars/flyingstars.ts'
 import type { GroupId } from './groups.ts'

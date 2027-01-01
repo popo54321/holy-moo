@@ -2,7 +2,7 @@
 // device. The person's own follow "What to see". The colours of festivals and
 // of the days of the week (sets.ts, J107) stand apart from them and need no birth date.
 import { useCallback, useRef, useState } from 'react'
-import { Chips } from '../../shared/answer/Chips.tsx'
+import { Chips } from '../../core/ui/answer/Chips.tsx'
 import { artNameIn } from '../../calendar/gooddays/types.ts'
 import { useWords } from '../../core/text/t.ts'
 import { todayYmd, weekdayOf } from '../../core/time/index.ts'
@@ -15,7 +15,7 @@ import { usePersonChart } from '../../people/usePerson.ts'
 import { useFollowed } from '../../shared/lens/customs.ts'
 import { shownOrigins, useLens } from '../../shared/lens/lens.ts'
 import { PictureBox } from '../../shared/picture/PictureBox.tsx'
-import { Sources } from '../shelf/Shelf.tsx'
+import { Sources } from '../../shared/entries/Shelf.tsx'
 import { colourChoices, paintOf } from './colours.ts'
 import { PATTERNS, drawWallpaper, wallpaperSize, type Pattern } from './draw.ts'
 import { clashes, setsOn } from './sets.ts'

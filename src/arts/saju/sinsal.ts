@@ -2,8 +2,8 @@
 // off the pillars, and the 삼재 years, which are the 역마, 육해 and 화개 branches of the birth year's
 // group. chart.ts puts them on the chart, daeun.ts on each 대운 and 세운.
 import { STEM_INFO, chartPairs, type Branch } from '../../core/ganzhi/index.ts'
-import type { PillarKey, SimplePillar } from '../bazi/pillars.ts'
-import { HONGYAN, NOBLEMAN, WENCHANG, YANGREN } from '../bazi/stars.ts'
+import type { PillarKey, SimplePillar } from '../../core/fourpillars/pillars.ts'
+import { HONGYAN, NOBLEMAN, WENCHANG, YANGREN } from '../../core/fourpillars/stars.ts'
 import { branchAt, branchIndex } from './korean.ts'
 
 // ---------- 12신살 ----------

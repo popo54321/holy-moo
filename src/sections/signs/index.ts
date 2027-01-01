@@ -2,7 +2,6 @@
 // twitching eye or a house lizard calling, what each tradition says they mean,
 // the everyday dos and don'ts, and what people do to undo a bad sign. One tab,
 // loaded when first opened.
-import { lazyPage } from '../../core/ui/lazyPage.ts'
 import type { SectionModule } from '../types.ts'
 
 export const signs: SectionModule = {
@@ -16,7 +15,6 @@ export const signs: SectionModule = {
       label: { en: 'Signs', th: 'ลางบอกเหตุ' },
       icon: '🦎',
       note: { en: 'What everyday signs and moles mean in each tradition', th: 'ลางและไฝในแต่ละตำราหมายถึงอะไร' },
-      Page: lazyPage(() => import('../../pages/signs/SignsPage.tsx')),
     },
   ],
 }

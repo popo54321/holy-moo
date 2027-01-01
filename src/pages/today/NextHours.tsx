@@ -7,7 +7,7 @@ import type { TraditionId } from '../../core/agree/index.ts'
 import { useWords } from '../../core/text/t.ts'
 import { longDate } from '../../i18n/dates.ts'
 import type { Lang } from '../../i18n/lang.ts'
-import { useInSteps } from '../../shared/useInSteps.ts'
+import { useInSteps } from '../../core/ui/useInSteps.ts'
 import { nextGoodHoursWork } from './nextGoodHours.ts'
 import { YOUR_DAY_WORDS } from './yourDayWords.ts'
 

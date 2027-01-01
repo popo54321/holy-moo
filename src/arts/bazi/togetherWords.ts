@@ -4,9 +4,9 @@
 import type { Element, Stem } from '../../core/ganzhi/index.ts'
 import { andList as list } from '../../core/text/index.ts'
 import { ELEMENT_PLAIN } from './plain.ts'
-import type { Verdict } from './flow.ts'
-import type { HelpResult } from './helping.ts'
-import type { StrengthLabel } from './strength.ts'
+import type { Verdict } from '../../core/fourpillars/flow.ts'
+import type { HelpResult } from '../../core/fourpillars/helping.ts'
+import type { StrengthLabel } from '../../core/fourpillars/strength.ts'
 
 export interface BaziTogetherWords {
   dm: string

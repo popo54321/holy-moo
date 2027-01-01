@@ -1,5 +1,5 @@
 // The fold the three Maya cards share (ROADMAP J63): whose count it is, and what a page like this can't do.
-import { Fold } from '../../shared/answer/Fold.tsx'
+import { Fold } from '../../core/ui/answer/Fold.tsx'
 import { useMayaWords } from './mayaWords.ts'
 
 export function WhoseCount() {
